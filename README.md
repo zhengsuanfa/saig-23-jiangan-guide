@@ -2,7 +2,7 @@
 
 **SAIG #23　/　T04 文化创意与内容**　·　江岸区墨以文化
 
-[打开公开评委页](https://zhengsuanfa.github.io/saig-23-jiangan-guide/)　·　[题目及评分](BRIEF.md)　·　[下载实测材料](docs/kit.zip)　·　[Figma 画布](https://www.figma.com/design/o9pyJblk2NvUkRUOFDsgUY/数命科技?node-id=103-4)　·　[播放原型](https://www.figma.com/proto/o9pyJblk2NvUkRUOFDsgUY/数命科技?page-id=103%3A4&node-id=105-32&starting-point-node-id=105%3A32&scaling=scale-down)
+[仓库内评委手册](https://github.com/zhengsuanfa/saig-23-jiangan-guide/blob/main/JUDGE.md)　·　[题目及评分](BRIEF.md)　·　[下载实测材料](https://raw.githubusercontent.com/zhengsuanfa/saig-23-jiangan-guide/main/docs/kit.zip)　·　[Figma 画布](https://www.figma.com/design/o9pyJblk2NvUkRUOFDsgUY/数命科技?node-id=103-4)　·　[播放原型](https://www.figma.com/proto/o9pyJblk2NvUkRUOFDsgUY/数命科技?page-id=103%3A4&node-id=105-32&starting-point-node-id=105%3A32&scaling=scale-down)
 
 选一栋楼，听一段讲解，用中文或英文追问。每一条史实都应能点回原文，资料不足时坦率说明。
 
@@ -10,7 +10,7 @@
 
 ## 评委使用
 
-1. 打开上方评委页，按 01–05 讲解，原型不可用时直接在页面切换图片。
+1. 下载仓库、解压并打开 docs/index.html，或阅读上方评委手册，按 01–05 讲解，原型不可用时直接在页面切换图片。
 2. 下载材料，用独立运行的待测产品现场操作。展开预期核对，记录通过、未通过或未测，导出本地 JSON。
 3. 10 栋建筑，10 道中文、10 道英文，含 2 道证据不足题。题目可直接朗读；浏览器读题使用系统语音，不是产品问答。名录按网页所列版本，建筑画面均为 AI 示意。
 

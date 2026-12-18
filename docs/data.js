@@ -4,7 +4,7 @@ window.REVIEW={
  "slug": "saig-23-jiangan-guide",
  "brand": "江岸听街",
  "gh": "https://github.com/zhengsuanfa/saig-23-jiangan-guide",
- "site": "https://zhengsuanfa.github.io/saig-23-jiangan-guide/",
+ "site": "https://github.com/zhengsuanfa/saig-23-jiangan-guide/blob/main/JUDGE.md",
  "page": "103:4",
  "start": "105:32",
  "fig": "https://www.figma.com/design/o9pyJblk2NvUkRUOFDsgUY/数命科技?node-id=103-4",
