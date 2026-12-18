@@ -1,0 +1,95 @@
+{
+  "sources": [
+    [
+      "江岸区文化和旅游局 · 江岸区文物保护单位名录",
+      "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml"
+    ],
+    [
+      "武汉市政府门户网站 · 巴公房子复活记",
+      "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+    ]
+  ],
+  "buildings": [
+    {
+      "name": "巴公房子",
+      "englishSearchAlias": "Bagong House",
+      "address": "鄱阳街、洞庭街与兰陵路所围地块",
+      "protection": "省级",
+      "locator": "42",
+      "source": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml"
+    },
+    {
+      "name": "德明饭店",
+      "englishSearchAlias": "Déming Hotel",
+      "address": "胜利街245号",
+      "protection": "省级",
+      "locator": "18",
+      "source": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml"
+    },
+    {
+      "name": "汉口景明大楼",
+      "englishSearchAlias": "Jingming Building",
+      "address": "鄱阳街43号",
+      "protection": "国家级",
+      "locator": "5 近代建筑群",
+      "source": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml"
+    },
+    {
+      "name": "汉口新泰大楼",
+      "englishSearchAlias": "Xintai Building",
+      "address": "沿江大道150号",
+      "protection": "国家级",
+      "locator": "5 近代建筑群",
+      "source": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml"
+    },
+    {
+      "name": "汉口赞育药房",
+      "englishSearchAlias": "Zanyu Pharmacy",
+      "address": "洞庭街105号",
+      "protection": "省级",
+      "locator": "24",
+      "source": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml"
+    },
+    {
+      "name": "汉口电话局旧址",
+      "englishSearchAlias": "the former Hankou Telephone Bureau",
+      "address": "合作路51号",
+      "protection": "省级",
+      "locator": "26",
+      "source": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml"
+    },
+    {
+      "name": "汉口花旗银行大楼",
+      "englishSearchAlias": "the Citibank building in Hankou",
+      "address": "青岛路1号，亦列沿江大道142号",
+      "protection": "国家级",
+      "locator": "5 近代建筑群",
+      "source": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml"
+    },
+    {
+      "name": "汉口汇丰银行旧址",
+      "englishSearchAlias": "the former HSBC building in Hankou",
+      "address": "沿江大道143号",
+      "protection": "国家级",
+      "locator": "5 近代建筑群",
+      "source": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml"
+    },
+    {
+      "name": "横滨正金银行旧址",
+      "englishSearchAlias": "the former Yokohama Specie Bank building",
+      "address": "沿江大道144号",
+      "protection": "国家级",
+      "locator": "5 近代建筑群",
+      "source": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml"
+    },
+    {
+      "name": "汉口上海路天主堂",
+      "englishSearchAlias": "the Catholic church on Shanghai Road in Hankou",
+      "address": "上海路1号",
+      "protection": "省级",
+      "locator": "20",
+      "source": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml"
+    }
+  ],
+  "note": "英文为检索别名，非官方译名。地址与级别按名录，不将“时代”列当作建成年。"
+}

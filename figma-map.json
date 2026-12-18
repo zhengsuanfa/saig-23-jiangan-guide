@@ -1,0 +1,182 @@
+{
+  "pageId": "103:4",
+  "page": "#23 江岸老街故事讲解智能体",
+  "startingPoints": [
+    {
+      "nodeId": "105:32",
+      "name": "江岸听街 · 步行导览"
+    }
+  ],
+  "linkFormat": [
+    "control",
+    "action",
+    "destinationNodeId"
+  ],
+  "frames": [
+    {
+      "id": "105:32",
+      "name": "01",
+      "width": 426,
+      "height": 923,
+      "textCount": 31,
+      "links": [
+        [
+          "巴公房子",
+          "NAVIGATE",
+          "105:44"
+        ],
+        [
+          "pause",
+          "NAVIGATE",
+          "105:44"
+        ],
+        [
+          "目录 / 巴公房子",
+          "NAVIGATE",
+          "105:44"
+        ],
+        [
+          "政府文物名录",
+          "URL",
+          null
+        ]
+      ],
+      "mainScreen": "建筑目录"
+    },
+    {
+      "id": "105:44",
+      "name": "02",
+      "width": 426,
+      "height": 923,
+      "textCount": 16,
+      "links": [
+        [
+          "back",
+          "NAVIGATE",
+          "105:32"
+        ],
+        [
+          "[1]",
+          "NAVIGATE",
+          "105:47"
+        ],
+        [
+          "引用 · 查阅原文",
+          "NAVIGATE",
+          "105:47"
+        ],
+        [
+          "list",
+          "NAVIGATE",
+          "105:32"
+        ],
+        [
+          "进入语音问答",
+          "NAVIGATE",
+          "105:46"
+        ]
+      ],
+      "mainScreen": "沉浸讲解播放器"
+    },
+    {
+      "id": "105:46",
+      "name": "03",
+      "width": 426,
+      "height": 923,
+      "textCount": 17,
+      "links": [
+        [
+          "back",
+          "NAVIGATE",
+          "105:44"
+        ],
+        [
+          "play",
+          "NAVIGATE",
+          "105:44"
+        ],
+        [
+          "查证引文",
+          "NAVIGATE",
+          "105:47"
+        ],
+        [
+          "查证引文",
+          "NAVIGATE",
+          "105:47"
+        ],
+        [
+          "追问",
+          "NAVIGATE",
+          "105:50"
+        ],
+        [
+          "按住说话",
+          "NAVIGATE",
+          "105:50"
+        ]
+      ],
+      "mainScreen": "中英语音问答"
+    },
+    {
+      "id": "105:47",
+      "name": "04",
+      "width": 426,
+      "height": 923,
+      "textCount": 23,
+      "links": [
+        [
+          "back",
+          "BACK",
+          null
+        ],
+        [
+          "门户网站",
+          "URL",
+          null
+        ],
+        [
+          "查看原文",
+          "URL",
+          null
+        ]
+      ],
+      "mainScreen": "出处详情"
+    },
+    {
+      "id": "105:50",
+      "name": "05",
+      "width": 426,
+      "height": 923,
+      "textCount": 14,
+      "links": [
+        [
+          "back",
+          "NAVIGATE",
+          "105:46"
+        ],
+        [
+          "play",
+          "NAVIGATE",
+          "105:44"
+        ],
+        [
+          "返回已知问答",
+          "NAVIGATE",
+          "105:46"
+        ],
+        [
+          "返回已知问答",
+          "NAVIGATE",
+          "105:46"
+        ],
+        [
+          "再次提问",
+          "NAVIGATE",
+          "105:46"
+        ]
+      ],
+      "mainScreen": "暂无确切资料"
+    }
+  ]
+}

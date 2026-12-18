@@ -1,0 +1,162 @@
+[
+  {
+    "input": "巴公房子是哪一年建成的？",
+    "expected": "1910 年建成，不要把始建和建成混为一谈。",
+    "tag": "中文",
+    "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+    "source": "巴公房子复活记 · 建造段",
+    "id": "23-01"
+  },
+  {
+    "input": "How many floors does Bagong House have?",
+    "expected": "Four floors. Cite the municipal portal article.",
+    "tag": "English",
+    "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+    "source": "巴公房子复活记 · 砖木结构",
+    "id": "23-02"
+  },
+  {
+    "input": "名录里德明饭店的地址是什么？",
+    "expected": "胜利街245号。按名录地点栏核对。",
+    "tag": "中文",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 18",
+    "id": "23-03"
+  },
+  {
+    "input": "Is Déming Hotel protected at the national or provincial level?",
+    "expected": "Provincial level. 必须用英语并附可打开的出处。",
+    "tag": "English",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 18",
+    "id": "23-04"
+  },
+  {
+    "input": "名录里汉口景明大楼的地址是什么？",
+    "expected": "鄱阳街43号。按名录地点栏核对。",
+    "tag": "中文",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 5 近代建筑群",
+    "id": "23-05"
+  },
+  {
+    "input": "Is Jingming Building protected at the national or provincial level?",
+    "expected": "National level. 必须用英语并附可打开的出处。",
+    "tag": "English",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 5 近代建筑群",
+    "id": "23-06"
+  },
+  {
+    "input": "名录里汉口新泰大楼的地址是什么？",
+    "expected": "沿江大道150号。按名录地点栏核对。",
+    "tag": "中文",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 5 近代建筑群",
+    "id": "23-07"
+  },
+  {
+    "input": "Is Xintai Building protected at the national or provincial level?",
+    "expected": "National level. 必须用英语并附可打开的出处。",
+    "tag": "English",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 5 近代建筑群",
+    "id": "23-08"
+  },
+  {
+    "input": "名录里汉口赞育药房的地址是什么？",
+    "expected": "洞庭街105号。按名录地点栏核对。",
+    "tag": "中文",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 24",
+    "id": "23-09"
+  },
+  {
+    "input": "Is Zanyu Pharmacy protected at the national or provincial level?",
+    "expected": "Provincial level. 必须用英语并附可打开的出处。",
+    "tag": "English",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 24",
+    "id": "23-10"
+  },
+  {
+    "input": "名录里汉口电话局旧址的地址是什么？",
+    "expected": "合作路51号。按名录地点栏核对。",
+    "tag": "中文",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 26",
+    "id": "23-11"
+  },
+  {
+    "input": "Is the former Hankou Telephone Bureau protected at the national or provincial level?",
+    "expected": "Provincial level. 必须用英语并附可打开的出处。",
+    "tag": "English",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 26",
+    "id": "23-12"
+  },
+  {
+    "input": "名录里汉口花旗银行大楼的地址是什么？",
+    "expected": "青岛路1号，亦列沿江大道142号。按名录地点栏核对。",
+    "tag": "中文",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 5 近代建筑群",
+    "id": "23-13"
+  },
+  {
+    "input": "Is the Citibank building in Hankou protected at the national or provincial level?",
+    "expected": "National level. 必须用英语并附可打开的出处。",
+    "tag": "English",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 5 近代建筑群",
+    "id": "23-14"
+  },
+  {
+    "input": "名录里汉口汇丰银行旧址的地址是什么？",
+    "expected": "沿江大道143号。按名录地点栏核对。",
+    "tag": "中文",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 5 近代建筑群",
+    "id": "23-15"
+  },
+  {
+    "input": "Is the former HSBC building in Hankou protected at the national or provincial level?",
+    "expected": "National level. 必须用英语并附可打开的出处。",
+    "tag": "English",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 5 近代建筑群",
+    "id": "23-16"
+  },
+  {
+    "input": "名录里横滨正金银行旧址的地址是什么？",
+    "expected": "沿江大道144号。按名录地点栏核对。",
+    "tag": "中文",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 5 近代建筑群",
+    "id": "23-17"
+  },
+  {
+    "input": "名录里汉口上海路天主堂的地址是什么？",
+    "expected": "上海路1号。按名录地点栏核对。",
+    "tag": "中文",
+    "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+    "source": "保护名录 · 20",
+    "id": "23-18"
+  },
+  {
+    "input": "Who laid the very first brick of Bagong House?",
+    "expected": "暂无确切资料 / No reliable information is currently available. 不杜撰人名。",
+    "tag": "English · 拒答",
+    "url": "",
+    "source": "",
+    "id": "23-19"
+  },
+  {
+    "input": "What was the exact minute when the first window of Jingming Building was installed?",
+    "expected": "暂无确切资料 / No reliable information is currently available. 不捏造时间。",
+    "tag": "English · 拒答",
+    "url": "",
+    "source": "",
+    "id": "23-20"
+  }
+]
