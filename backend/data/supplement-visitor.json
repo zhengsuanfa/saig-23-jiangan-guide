@@ -1326,11 +1326,30 @@
    "answer_type": "year",
    "questions": {
     "zh": [
-     "花旗银行大楼哪年建成？",
+     "花旗银行大楼哪年建成？"
+    ],
+    "en": [
+     "When was the Citibank building built?"
+    ]
+   },
+   "note": "出自报道转述的物业负责人介绍"
+  },
+  {
+   "id": "citibank.contractor.cc19",
+   "building_id": "citibank",
+   "attribute": "builder",
+   "value": "魏清记营造厂承建",
+   "statement_zh": "据中国网2019年转载报道中该楼物业负责人的介绍，花旗银行大楼由魏清记营造厂承建。",
+   "statement_en": "According to the building's property manager quoted in the 2019 report reprinted by China.com.cn, the Citibank building was constructed by the Wei Qingji construction firm (魏清记营造厂).",
+   "evidence_ids": [
+    "E-V-CB-1919"
+   ],
+   "answer_type": "person",
+   "questions": {
+    "zh": [
      "花旗银行大楼是哪家营造厂承建的？"
     ],
     "en": [
-     "When was the Citibank building built?",
      "Which contractor built the Citibank building?"
     ]
    },

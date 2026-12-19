@@ -24,7 +24,7 @@
 | 03 问答 · 历史 / 清除 | GET/DELETE `/api/v1/conversations/:id`（X-Conversation-Token） | → turns | conversation, turn | 无令牌 401、错令牌 403 | A09 |
 | 05 暂无确切资料 · 你可以问 | POST `/api/v1/questions` | → unknown，无引用；建议问题可直接再问 | turn | 诱导编造、精确到时分、鬼故事、原因臆测 | U11, U27, E04 |
 | 05 暂无确切资料 · 拒答说明点名的槽位 | POST `/api/v1/questions` | 说明里点名的槽位必须与所问一致（现状用途/原始用途、高度/层数、入住人物…），识别不出或多个槽位时用通用拒答 | — | 楼名中的词（Hotel、药房）不作为槽位线索 | U30–U33 |
-| 03 问答 · 游客常问项 | POST `/api/v1/questions` | 建成年份、设计者、原/现用途、风格、层数/高度、曾用名、后来用途按资料直答；报道年份与名录“时代”栏不同时并列给出 | knowledge.json（supplement-visitor.json） | 英文别名（Panoff Mansion、Jianghan Hotel、St. Joseph's）、“X 是什么？”概览、询问人物私生活一律拒答 | U35–U41 |
+| 03 问答 · 游客常问项 | POST `/api/v1/questions` | 建成年份、设计者、原/现用途、风格、层数/高度、曾用名、后来用途按资料直答；报道年份与名录“时代”栏不同时并列给出 | knowledge.json（supplement-visitor.json） | 英文别名（Panoff Mansion、Jianghan Hotel、St. Joseph's）、“X 是什么？”概览、询问人物私生活一律拒答 | U35–U42 |
 | 04 出处 · 查看原文 / 复制 / 返回 | 外链 `target=_blank rel=noopener` | — | — | 返回回到提问位置，问答保留 | E03 |
 
 ## 评委页 /judge

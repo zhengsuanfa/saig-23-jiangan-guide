@@ -1,5 +1,5 @@
 {
- "kb_version": "kb-2ea27c72fe54",
+ "kb_version": "kb-ccb7cbd05cda",
  "built_on": "2026-12-19",
  "note": "英文名称为检索别名，不是官方译名。地址、级别、公布时间、时代均按名录原栏位分别存储；“时代”栏不等于建成年份。",
  "sources": [
@@ -2013,6 +2013,10 @@
     },
     {
      "alias": "横滨正金银行大楼",
+     "lang": "zh"
+    },
+    {
+     "alias": "正金",
      "lang": "zh"
     },
     {
@@ -5036,16 +5040,35 @@
    ],
    "questions": {
     "zh": [
-     "花旗银行大楼哪年建成？",
-     "花旗银行大楼是哪家营造厂承建的？"
+     "花旗银行大楼哪年建成？"
     ],
     "en": [
-     "When was the Citibank building built?",
-     "Which contractor built the Citibank building?"
+     "When was the Citibank building built?"
     ]
    },
    "note": "出自报道转述的物业负责人介绍",
    "answer_type": "year"
+  },
+  {
+   "id": "citibank.contractor.cc19",
+   "building_id": "citibank",
+   "attribute": "builder",
+   "value": "魏清记营造厂承建",
+   "statement_zh": "据中国网2019年转载报道中该楼物业负责人的介绍，花旗银行大楼由魏清记营造厂承建。",
+   "statement_en": "According to the building's property manager quoted in the 2019 report reprinted by China.com.cn, the Citibank building was constructed by the Wei Qingji construction firm (魏清记营造厂).",
+   "evidence_ids": [
+    "E-V-CB-1919"
+   ],
+   "questions": {
+    "zh": [
+     "花旗银行大楼是哪家营造厂承建的？"
+    ],
+    "en": [
+     "Which contractor built the Citibank building?"
+    ]
+   },
+   "note": "出自报道转述的物业负责人介绍",
+   "answer_type": "person"
   },
   {
    "id": "citibank.start.cc19",
@@ -6440,6 +6463,11 @@
     },
     {
      "kind": "fact",
+     "fact_id": "citibank.contractor.cc19",
+     "text": "据中国网2019年转载报道中该楼物业负责人的介绍，花旗银行大楼由魏清记营造厂承建。"
+    },
+    {
+     "kind": "fact",
      "fact_id": "citibank.architect.cc19",
      "text": "该报道称，在汉口的几十年内，景明洋行设计了一系列武汉著名近代建筑，其中包括花旗银行。"
     },
@@ -6536,6 +6564,11 @@
      "kind": "fact",
      "fact_id": "citibank.years.cc19",
      "text": "According to the building's property manager quoted in the report, it was built from 1919 to 1921 by the Wei Qingji construction firm (魏清记营造厂)."
+    },
+    {
+     "kind": "fact",
+     "fact_id": "citibank.contractor.cc19",
+     "text": "According to the building's property manager quoted in the 2019 report reprinted by China.com.cn, the Citibank building was constructed by the Wei Qingji construction firm (魏清记营造厂)."
     },
     {
      "kind": "fact",

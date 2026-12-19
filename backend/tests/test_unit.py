@@ -308,3 +308,12 @@ def test_U41_private_life_of_a_known_person_is_refused(kb):
     for q, lang in [("景明大楼的设计者结过婚吗？平时爱喝什么？", "zh"), ("Was the architect of the Citibank building married, and what was his favourite drink?", "en")]:
         r, c = _ask(kb, q, lang=lang)
         assert c.status == "unknown" and not r.facts, q
+
+
+def test_U42_contractor_cues_and_short_bank_name(kb):
+    r, c = _ask(kb, "汇丰那栋楼是哪家营造厂承建的？")
+    assert r.building_id == "hsbc" and [a[0] for a in r.attributes][:1] == ["builder"] and c.status == "direct"
+    r, c = _ask(kb, "What construction firm put up the old Citi Bank in Hankou?", lang="en")
+    assert r.building_id == "citibank" and c.status == "direct" and "Wei Qingji" in _text(c)
+    r, _ = _ask(kb, "正金那栋楼有几层？")
+    assert r.building_id == "yokohama"

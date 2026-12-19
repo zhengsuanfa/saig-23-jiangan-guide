@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-19T02:20:40+00:00",
- "kb_version": "kb-2ea27c72fe54",
+ "checked_at": "2026-12-19T02:30:14+00:00",
+ "kb_version": "kb-ccb7cbd05cda",
  "sources": [
   {
    "id": "S-JA-LIST",
@@ -181,49 +181,49 @@
    "id": "S-CJN-2013",
    "url": "http://web.archive.org/web/20170503214412/http://zt.cjn.cn:80/zt2013/wdy/fz/201305/t2270660.htm",
    "http_status": 200,
-   "page_sha256": "0b97d54b8db20c87069016caa9b253330705c4182fc357de48695f2b8ee90e8b",
+   "page_sha256": "8eda49f578a9e60445855ded342cd2e85461509963f44fb3c90ef194aaae69f6",
    "ok": true
   },
   {
    "id": "S-ZJ-HKZJ",
    "url": "https://web.archive.org/web/20250224052944/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/1091/category_id/417104.html",
    "http_status": 200,
-   "page_sha256": "f259db4df98cc730c95de97c81bf2620d849b5c4f688e987e7df45a922aabbc0",
+   "page_sha256": "4b41304c843ea3abc84a9c609e315fa25ab5d71ab8bfe7fca0120189e69be72e",
    "ok": true
   },
   {
    "id": "S-ZJ-RWZ",
    "url": "https://web.archive.org/web/20220123153430/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/243/category_id/89979.html",
    "http_status": 200,
-   "page_sha256": "c6de65a00befe84158a90340bf3e017dc663d288caa85703a5ccda3b85c4d830",
+   "page_sha256": "fb63db4f775759891a94866fcacb733f6512de3330b2cb1525f22983484a9321",
    "ok": true
   },
   {
    "id": "S-ZJ-JMDB-REL",
    "url": "https://web.archive.org/web/20250514075457/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/361065.html",
    "http_status": 200,
-   "page_sha256": "40e0d587bded028461291966767e6fff6d44a707f7fe78dbc3ce976024b5737b",
+   "page_sha256": "7dda07a7af5d0cf4e381c44b7837070fd89f548c278bf1106527043714c4f411",
    "ok": true
   },
   {
    "id": "S-ZJ-JMDB-BANK",
    "url": "https://web.archive.org/web/20250207120535/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/360623.html",
    "http_status": 200,
-   "page_sha256": "58aaa6dce7d1555c6eeb819c627e86627b774a44c6a0bdcaee7d82ccc8a7a7d9",
+   "page_sha256": "0edb70a6d2aee6c0947fc336bb6d6071bf97d563c32c464701559ce134704f52",
    "ok": true
   },
   {
    "id": "S-CJN-2013-HSBC",
    "url": "https://web.archive.org/web/20130901130635/http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270668.htm",
    "http_status": 200,
-   "page_sha256": "3c340cc03b19e3aa49ba2c578d18dcc1e49462ff2548df256905a384e881fe97",
+   "page_sha256": "8b1ea35a64058c96923aaa345762274c4e46f7dd487be5aedc0d44fff71cfcf1",
    "ok": true
   },
   {
    "id": "S-CJN-2013-YK",
    "url": "https://web.archive.org/web/20130901123303/http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270666.htm",
    "http_status": 200,
-   "page_sha256": "f08ba02507ac804416dc8c8bfc98b4f3edc6229561da5097cd02843b96e6cedf",
+   "page_sha256": "502b4b8e96a2d6a8bbf0615c20bfd59729edd6a8380dffa6717a8b7934731e40",
    "ok": true
   },
   {
