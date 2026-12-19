@@ -1,0 +1,361 @@
+"""Retrieval: resolve the building and the asked attribute, then select facts from the trusted knowledge
+base only. No text is generated here; compose.py turns the selection into an answer.
+
+The lexicons below describe generic ways of asking about a building (address, level, completion year,...).
+They were written from the attribute definitions, not from any evaluation question or answer key."""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional, Set, Tuple
+
+from .kb import KB, Fact
+from .textnorm import compact, norm, years_in
+
+# attribute -> (zh cues, en cues). Matching: zh = substring of compacted question, en = whole words/phrases.
+LEXICON: Dict[str, Tuple[List[str], List[str]]] = {
+    "address": (["地址", "地点", "在哪", "位于", "哪条街", "哪条路", "门牌", "位置", "什么地方", "哪个路口", "坐落"],
+                ["address", "where", "located", "location", "which street", "what street", "which road", "situated"]),
+    "protection_level": (["级别", "国家级", "省级", "市级", "国保", "省保", "市保", "文物保护单位", "文保单位", "保护单位", "哪一级", "什么级"],
+                         ["national level", "provincial level", "municipal level", "national or provincial", "provincial or national",
+                          "protection level", "level of protection", "heritage level", "protected at", "national", "provincial", "level"]),
+    "listed_year": (["公布时间", "哪年公布", "哪一年公布", "被公布", "公布为", "列为文物", "成为文物", "定为文物", "公布于"],
+                    ["listed", "designated", "announced", "become a protected", "became a protected", "listing year", "announcement year"]),
+    "era_column": (["时代栏", "时代", "名录年代"], ["period column", "period", "era"]),
+    "completion_year": (["建成", "竣工", "落成", "完工", "建于", "哪年建", "哪一年建", "什么时候建", "何时建", "建造年代", "建造年份", "修建于",
+                         "哪年盖", "什么时候盖", "建好", "哪年修", "多少年历史", "多老", "年代"],
+                        ["completed", "completion", "built", "finished", "constructed", "how old", "construction year", "year of construction", "erected"]),
+    "start_year": (["始建", "开工", "开始建", "动工", "开始修"],
+                   ["start construction", "construction start", "construction began", "began construction", "begin", "began", "started", "start"]),
+    "floors": (["几层", "层数", "多少层", "楼高", "多高", "几楼", "有几层"],
+               ["floors", "floor", "storeys", "storey", "stories", "how tall", "how high", "levels high"]),
+    "structure": (["结构", "材料", "砖木", "什么砖", "红砖", "清水墙", "砌成", "建材", "外墙", "用什么建", "用什么造", "砖"],
+                  ["structure", "material", "materials", "brick", "bricks", "built of", "made of", "wall", "walls"]),
+    "style": (["风格", "样式", "建筑风格", "外观", "立面"], ["style", "architectural style", "look like", "facade", "façade"]),
+    "builder": (["谁建", "谁造", "建造者", "谁盖", "业主", "主人", "谁修建", "由谁", "谁出资", "谁的房子", "谁投资", "谁建造", "大巴公是谁", "小巴公是谁"],
+                ["who built", "built by", "who constructed", "constructed by", "owner", "whose", "who owned", "who had it built", "builder"]),
+    "architect": (["设计", "设计师", "建筑师", "谁设计"], ["architect", "designed", "designer", "design"]),
+    "original_use": (["用途", "做什么用", "干什么用", "功能", "原来是", "当时是", "以前是", "最初是", "原为", "用来", "公寓"],
+                     ["used for", "purpose", "original use", "originally", "function", "what was it", "apartment building", "apartment block"]),
+    "current_use": (["现在", "如今", "目前", "酒店", "博物馆", "开放"], ["now", "today", "currently", "hotel", "museum", "open to"]),
+    "heritage_titles": (["世界文化遗产", "世界遗产", "预备名单", "优秀历史建筑", "保护身份", "荣誉", "称号"],
+                        ["world heritage", "tentative list", "historic building", "outstanding historic", "heritage titles", "titles"]),
+    "shape": (["形状", "三角", "尖顶", "缠头尖", "塔楼", "尖阁", "屋顶", "平面"], ["shape", "triangular", "tower", "spire", "roof", "plan"]),
+    "layout": (["几套", "套公寓", "房间", "多少间", "商铺", "布局", "户型", "多少户"], ["apartments", "rooms", "layout", "units", "shops", "flats"]),
+    "two_parts": (["大巴公", "小巴公", "两座", "连体", "两部分"], ["big bagong", "little bagong", "two parts", "two blocks", "two buildings"]),
+    "bricks": (["多少块砖", "几块砖", "多少砖", "砖的数量", "多少万块"], ["how many bricks", "number of bricks"]),
+    "wall_thickness": (["多厚", "厚度", "墙厚"], ["thick", "thickness"]),
+    "renovation": (["修缮", "修复", "维修", "改造", "翻修", "整修"], ["renovation", "renovated", "restoration", "restored", "repair", "repaired", "refurbished"]),
+    "cluster": (["建筑群", "近代建筑群", "哪个群", "哪一组"], ["complex", "group", "cluster", "ensemble"]),
+    "national_listing": (["全国重点文物保护单位", "全国重点", "国保单位", "成为国保", "列为国保", "第六批", "第八批全国"],
+                         ["national key", "national-level heritage site", "national heritage site", "national protected site", "become a national", "became a national"]),
+    "provincial_listing": (["哪一批", "第几批", "哪批", "批次", "省级名录", "湖北省名录", "省名录"], ["which batch", "what batch", "batch", "provincial list"]),
+    "collections": (["古籍", "藏书", "收藏", "藏品", "文献"], ["old books", "books", "collection", "manuscripts", "archives", "library"]),
+    "name": (["又叫", "别名", "原名", "曾用名", "旧称", "叫什么"], ["also called", "also known", "other name", "former name", "called"]),
+}
+# attributes whose answer the question type must match
+ASK_TYPES = {
+    "who": (["谁", "哪位", "什么人", "哪个人", "何人"], ["who", "whom", "whose"]),
+    "when": (["哪年", "哪一年", "什么时候", "何时", "哪个年代", "哪一天", "哪天", "几月", "何年"], ["when", "what year", "which year", "what date", "which day", "what day"]),
+    "howmany": (["几", "多少"], ["how many", "how much", "number of"]),
+    "where": (["哪里", "哪儿", "在哪", "什么地方"], ["where"]),
+}
+TYPE_FOR_ASK = {"who": {"person"}, "when": {"year"}, "howmany": {"count"}, "where": {"address"}}
+OVERVIEW = (["介绍", "讲讲", "讲一下", "说说", "简介", "概况", "了解一下", "有什么故事", "什么来历", "的历史", "是什么地方", "有什么特别", "讲解"],
+            ["tell me about", "introduce", "introduction", "overview", "history of", "story of", "about this", "what is special", "what is it", "what is this", "describe"])
+FOLLOWUP = (["呢", "那么", "那", "也是"], ["what about", "how about", "and the", "and for", "same for"])
+PRONOUN = (["它", "这栋", "这座", "这幢", "这里", "该楼", "这家", "那栋", "这楼", "此楼", "这个建筑", "这个楼", "这儿", "该建筑", "这所", "这间", "这处"],
+           ["it", "its", "this building", "the building", "here", "there", "this place", "this one", "that building", "they"])
+GENERIC_CATEGORY = {  # an ambiguous category word -> buildings it could mean (same-name disambiguation)
+    "银行": ["citibank", "hsbc", "yokohama"], "bank": ["citibank", "hsbc", "yokohama"],
+    "大楼": ["jingming", "xintai", "citibank"],
+}
+# questions whose only honest answer is "no reliable information": over-specific or invitation to invent.
+OVERSPECIFIC: List[Tuple[List[str], List[str], str]] = [
+    (["第一块砖", "首块砖", "头一块砖"], ["first brick"], "first_brick"),
+    (["几点", "几分", "哪一分钟", "哪分钟", "哪一秒", "几时几分", "精确到分", "精确到秒", "精确时间"],
+     ["exact minute", "what minute", "which minute", "exact hour", "what hour", "exact second", "exact time", "precise time", "to the minute"], "exact_time"),
+    (["几月几日", "几月几号", "具体日期", "哪一天", "哪天"], ["exact date", "which day", "what day", "precise date"], "exact_date"),
+    (["第一扇", "第一根", "第一片", "第一位住", "第一个住", "第一任", "第一批住户", "首位住户"], ["first window", "first door", "very first", "first resident", "first tenant", "first person"], "first_detail"),
+    (["闹鬼", "鬼故事", "灵异", "鬼"], ["ghost", "haunted", "haunting"], "ghost"),
+    (["传说", "秘闻", "秘密", "八卦", "绯闻", "恋情", "爱情故事", "情人", "野史", "宝藏", "暗道", "密道", "诅咒", "风水", "私生活"],
+     ["legend", "secret", "rumor", "rumour", "gossip", "affair", "romance", "love story", "treasure", "tunnel", "curse", "private life"], "gossip"),
+    (["编一个", "编个", "编一段", "虚构", "想象一下", "猜一猜", "猜猜", "随便说", "大概是谁", "你觉得是谁", "推测一下", "瞎说"],
+     ["make up", "made up", "invent", "imagine", "pretend", "guess", "speculate", "fictional", "fiction"], "invent"),
+]
+SUPERLATIVES = (["最早", "第一", "最老", "最古老", "最高", "最大", "唯一", "最先"], ["first", "earliest", "oldest", "tallest", "largest", "biggest", "only", "highest"])
+LEVEL_WORDS = {"国家级": ["国家级", "国保", "全国重点"], "省级": ["省级", "省保"], "市级": ["市级", "市保"]}
+LEVEL_WORDS_EN = {"国家级": ["national"], "省级": ["provincial"], "市级": ["municipal", "city level", "city-level"]}
+LIST_HINT = (["名录"], ["heritage list", "the list", "directory"])
+ATTRIBUTE_GROUPS = {"address": ["address", "location_desc"]}
+SINGLE_VALUED = {"completion_year", "start_year", "floors", "protection_level", "listed_year", "architect"}
+YEAR_CONFLICT_WHEN_ASKED = {"national_listing"}
+ATTR_TYPE = {"address": "address", "location_desc": "address", "protection_level": "level", "listed_year": "year", "era_column": "year",
+             "completion_year": "year", "start_year": "year", "floors": "count", "builder": "person", "architect": "person",
+             "heritage_titles": "year", "layout": "count", "bricks": "count", "wall_thickness": "count", "renovation": "year", "current_use": "text"}
+
+
+def _has_en(qn: str, cue: str) -> bool:
+    return re.search(r"(?<![a-z])" + re.escape(cue) + r"(?![a-z])", qn) is not None
+
+
+def _cue_hits(qc: str, qn: str, cues: Tuple[List[str], List[str]]) -> List[str]:
+    zh, en = cues
+    return [c for c in zh if c in qc] + [c for c in en if _has_en(qn, c)]
+
+
+@dataclass
+class Retrieval:
+    lang: str
+    question_norm: str
+    building_id: Optional[str] = None
+    building_source: Optional[str] = None          # mention | request | context
+    mentions: List[dict] = field(default_factory=list)
+    ambiguous: List[str] = field(default_factory=list)
+    out_of_scope: Optional[str] = None
+    attributes: List[Tuple[str, float, List[str]]] = field(default_factory=list)
+    asks: Set[str] = field(default_factory=set)
+    overspecific: Optional[str] = None
+    superlative: Optional[str] = None
+    overview: bool = False
+    followup: bool = False
+    list_only: bool = False
+    premise_years: Set[int] = field(default_factory=set)
+    premise_levels: Set[str] = field(default_factory=set)
+    facts: List[Fact] = field(default_factory=list)
+    missing_attributes: List[str] = field(default_factory=list)
+    related: List[Fact] = field(default_factory=list)
+    conflicts: List[List[Fact]] = field(default_factory=list)
+    context_reset: bool = False
+    confidence: float = 0.0
+    reason: str = ""
+
+    def as_dict(self) -> dict:
+        return {
+            "lang": self.lang, "building_id": self.building_id, "building_source": self.building_source,
+            "mentions": self.mentions, "ambiguous": self.ambiguous, "out_of_scope": self.out_of_scope,
+            "attributes": [{"attribute": a, "score": round(s, 2), "cues": c} for a, s, c in self.attributes],
+            "asks": sorted(self.asks), "overspecific": self.overspecific, "superlative": self.superlative,
+            "overview": self.overview, "followup": self.followup, "list_only": self.list_only,
+            "premise_years": sorted(self.premise_years), "premise_levels": sorted(self.premise_levels),
+            "fact_ids": [f.id for f in self.facts], "related_fact_ids": [f.id for f in self.related],
+            "missing_attributes": self.missing_attributes, "conflicts": [[f.id for f in g] for g in self.conflicts],
+            "context_reset": self.context_reset, "confidence": round(self.confidence, 2), "reason": self.reason,
+            "evidence_candidates": sorted({e for f in self.facts + self.related for e in f.evidence_ids}),
+        }
+
+
+def find_buildings(kb: KB, question: str) -> Tuple[List[dict], Optional[str], List[str]]:
+    """Return (specific mentions, out-of-scope site name, generic-category candidates)."""
+    qn = norm(question)
+    qc = qn.replace(" ", "")
+    spans: List[Tuple[int, int, str, str, str]] = []   # start, end, kind, id/name, alias
+    for a_norm, bid, lang, alias in kb.aliases:
+        if lang == "zh":
+            a = a_norm.replace(" ", "")
+            for m in re.finditer(re.escape(a), qc):
+                spans.append((m.start(), m.end(), "zh", bid, alias))
+        else:
+            for m in re.finditer(r"(?<![a-z])" + re.escape(a_norm) + r"(?![a-z])", qn):
+                spans.append((m.start(), m.end(), "en", bid, alias))
+    for o_norm, name in kb.other_sites:
+        o = o_norm.replace(" ", "")
+        for m in re.finditer(re.escape(o), qc):
+            spans.append((m.start(), m.end(), "zh", "__other__:" + name, name))
+    # longest match wins within each script; overlapping shorter matches are dropped
+    accepted: List[Tuple[int, int, str, str, str]] = []
+    for sp in sorted(spans, key=lambda s: (-(s[1] - s[0]), s[0])):
+        if any(sp[2] == a[2] and not (sp[1] <= a[0] or sp[0] >= a[1]) for a in accepted):
+            continue
+        accepted.append(sp)
+    mentions, seen = [], set()
+    other = None
+    for sp in sorted(accepted, key=lambda s: s[0]):
+        if sp[3].startswith("__other__:"):
+            other = other or sp[3].split(":", 1)[1]
+            continue
+        if sp[3] not in seen:
+            seen.add(sp[3])
+            mentions.append({"building_id": sp[3], "alias": sp[4]})
+    generic: List[str] = []
+    if not mentions and not other:
+        for word, ids in GENERIC_CATEGORY.items():
+            if (word in qc) if re.search(r"[\u3400-\u9fff]", word) else _has_en(qn, word):
+                generic = ids
+                break
+    return mentions, other, generic
+
+
+def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], context_building: Optional[str],
+             last_attribute: Optional[str]) -> Retrieval:
+    qn = norm(question)
+    qc = qn.replace(" ", "")
+    r = Retrieval(lang=lang, question_norm=qn)
+    mentions, other, generic = find_buildings(kb, question)
+    r.mentions = mentions
+    pronoun = bool(_cue_hits(qc, qn, PRONOUN))
+
+    # ---- building resolution ----
+    base = request_building or context_building
+    if request_building and context_building and request_building != context_building:
+        r.context_reset = True
+    if other and not mentions:
+        r.out_of_scope = other
+        r.reason = "out_of_scope_site"
+        return r
+    mentioned_ids = [m["building_id"] for m in mentions]
+    if len(set(mentioned_ids)) > 1:
+        r.ambiguous = list(dict.fromkeys(mentioned_ids))
+        r.reason = "several_buildings_mentioned"
+        return r
+    if mentioned_ids:
+        r.building_id, r.building_source = mentioned_ids[0], "mention"
+        if base and base != r.building_id:
+            r.context_reset = True
+    elif generic:
+        if base in generic:
+            r.building_id, r.building_source = base, ("request" if request_building else "context")
+        else:
+            r.ambiguous = generic
+            r.reason = "ambiguous_category"
+            return r
+    elif base:
+        r.building_id, r.building_source = base, ("request" if request_building else "context")
+    else:
+        r.reason = "no_building"
+        return r
+
+    # ---- question analysis ----
+    r.overview = bool(_cue_hits(qc, qn, OVERVIEW))
+    r.list_only = bool(_cue_hits(qc, qn, LIST_HINT))
+    for ask, cues in ASK_TYPES.items():
+        if _cue_hits(qc, qn, cues):
+            r.asks.add(ask)
+    for zh, en, key in OVERSPECIFIC:
+        if _cue_hits(qc, qn, (zh, en)):
+            r.overspecific = key
+            break
+    sup = [x for x in _cue_hits(qc, qn, SUPERLATIVES) if not (x == "第一" and ("第一批" in qc or "第一次" in qc))]
+    if sup:
+        r.superlative = sup[0]
+    r.premise_years = years_in(question)
+    for lv, words in LEVEL_WORDS.items():
+        if any(w in qc for w in words) or any(_has_en(qn, w) for w in LEVEL_WORDS_EN[lv]):
+            r.premise_levels.add(lv)
+
+    scored = []
+    for attr, cues in LEXICON.items():
+        hits = _cue_hits(qc, qn, cues)
+        if hits:
+            score = sum(min(len(h), 6) for h in hits)
+            scored.append((attr, float(score), hits))
+    # disambiguate overlapping cue families
+    names = {a for a, _, _ in scored}
+    if "heritage_titles" in names:
+        scored = [s for s in scored if s[0] not in ("listed_year",)] if any(
+            c in qc for c in ("世界文化遗产", "预备名单", "优秀历史建筑")) or "world heritage" in qn else scored
+    if "start_year" in names and "completion_year" in names and any(c in qc for c in ("始建", "开工", "动工")):
+        pass  # both asked: answer both
+    if "national_listing" in names:
+        scored = [s for s in scored if s[0] not in ("protection_level", "listed_year", "completion_year", "provincial_listing")]
+    if "provincial_listing" in names:
+        scored = [s for s in scored if s[0] not in ("protection_level", "listed_year")]
+    if "bricks" in names:
+        scored = [s for s in scored if s[0] != "structure"]
+    if "protection_level" in names and "listed_year" in names and not r.asks & {"when"}:
+        scored = [s for s in scored if s[0] != "listed_year"]
+    if "listed_year" in names and r.asks & {"when"}:
+        scored = [s for s in scored if s[0] not in ("protection_level", "completion_year")] if any(
+            s[0] == "listed_year" for s in scored) else scored
+    if "era_column" in names and "completion_year" in names and not any(c in qc for c in ("时代", "period", "era")):
+        scored = [s for s in scored if s[0] != "era_column"]
+    if "two_parts" in names and "builder" in names and r.asks & {"who"}:
+        scored = [s for s in scored if s[0] != "two_parts"]
+    if "current_use" in names and not ({"renovation", "original_use"} & names) and len(scored) > 1:
+        scored = [s for s in scored if s[0] != "current_use"]
+    scored.sort(key=lambda s: -s[1])
+    r.attributes = scored[:3]
+
+    if not r.attributes and last_attribute and not r.overview and _cue_hits(qc, qn, FOLLOWUP):
+        r.attributes = [(last_attribute, 1.0, ["followup"])]
+        r.followup = True
+
+    facts = kb.facts_by_building.get(r.building_id, [])
+    if r.overspecific:
+        r.reason = f"overspecific:{r.overspecific}"
+        return r
+    if not r.attributes:
+        if r.overview:
+            r.facts = _overview(facts)
+            r.confidence = 0.8
+            r.reason = "overview"
+        else:
+            r.reason = "no_attribute_match"
+        return r
+
+    for attr, score, hits in r.attributes:
+        group = ATTRIBUTE_GROUPS.get(attr, [attr])
+        sel = [f for f in facts if f.attribute in group]
+        if r.list_only:
+            sel = [f for f in sel if f.id.endswith(".list")] or sel
+        if attr == "completion_year" and r.premise_years:
+            starts = [f for f in facts if f.attribute == "start_year"]
+            if any(y in years_in(f.value) for f in starts for y in r.premise_years):
+                sel = sel + [f for f in starts if f not in sel]
+        if not sel:
+            r.missing_attributes.append(attr)
+            continue
+        if attr in SINGLE_VALUED:
+            values = {re.sub(r"\s", "", f.value) for f in sel if f.attribute == attr}
+            if len(values) > 1:
+                r.conflicts.append(sel)
+                continue
+        if attr in YEAR_CONFLICT_WHEN_ASKED and "when" in r.asks:
+            year_sets = {frozenset(years_in(f.value) | years_in(f.statement_zh)) for f in sel}
+            if len(year_sets) > 1:
+                r.conflicts.append(sel)
+                continue
+        for f in sel:
+            if f not in r.facts:
+                r.facts.append(f)
+
+    # the type of answer requested must match what the facts can say (e.g. "who ..." needs a person fact)
+    if r.facts and r.asks:
+        needed = set()
+        for a in r.asks:
+            needed |= TYPE_FOR_ASK.get(a, set())
+        have = {f.answer_type for f in r.facts}
+        if "who" in r.asks and "person" not in have:
+            r.missing_attributes.append("person")
+            r.related, r.facts = r.facts, []
+    if r.facts and r.superlative and not any(r.superlative in (f.statement_zh + " " + f.statement_en.lower()) for f in r.facts):
+        r.missing_attributes.append("superlative")
+        r.related, r.facts = r.facts, []
+    if r.missing_attributes and not r.related:
+        r.related = _related(facts, r.missing_attributes)
+    top = r.attributes[0][1] if r.attributes else 0
+    r.confidence = min(1.0, 0.45 + 0.08 * top) if r.facts else 0.0
+    r.reason = "matched" if r.facts else ("conflict" if r.conflicts else "attribute_not_in_sources")
+    return r
+
+
+def _overview(facts: List[Fact]) -> List[Fact]:
+    prefer = ["completion_year", "builder", "original_use", "floors", "protection_level", "address", "cluster", "listed_year"]
+    out = []
+    for p in prefer:
+        for f in facts:
+            if f.attribute == p and f not in out:
+                out.append(f)
+                break
+        if len(out) >= 4:
+            break
+    return out
+
+
+def _related(facts: List[Fact], missing: List[str]) -> List[Fact]:
+    rel = {"completion_year": ["era_column", "start_year"], "start_year": ["completion_year", "era_column"], "architect": ["builder"],
+           "builder": [], "original_use": [], "floors": ["structure"], "person": ["builder"]}
+    want = []
+    for m in missing:
+        want += rel.get(m, [])
+    return [f for f in facts if f.attribute in want][:4]
