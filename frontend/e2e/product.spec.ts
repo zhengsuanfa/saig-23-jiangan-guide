@@ -112,6 +112,8 @@ test('E06 voice: real microphone audio -> server Whisper -> edit -> answer -> TT
   const text = await page.getByTestId('draft-text').inputValue()
   expect(text).toContain('巴公房子')
   await expect(page.getByTestId('asr-draft')).toContainText('faster_whisper')
+  // the tap that stopped the recording must not also count as a second, too-short recording
+  await expect(page.getByTestId('asr-error')).toHaveCount(0)
   await page.getByTestId('draft-send').click()
   const a = page.getByTestId('answer').last()
   await expect(a).toHaveAttribute('data-status', 'direct')

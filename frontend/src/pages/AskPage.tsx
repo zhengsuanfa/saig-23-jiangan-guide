@@ -52,6 +52,9 @@ export default function AskPage() {
   const [toggleMode, setToggleMode] = useState(false)
   const asrCtrl = useRef<AbortController | null>(null)
   const pressAt = useRef(0)
+  // a tap that stops a recording fires pointerdown (stop) and then pointerup: the pointerup must not stop it a second time
+  const stopPress = useRef(false)
+  const ending = useRef(false)
   const rec = useRecorder()
   const p = usePlayer()
   const narr = useNarrationAudio(id, lang)
@@ -181,9 +184,16 @@ export default function AskPage() {
     await rec.start()
   }
   const endRecord = async () => {
-    if (rec.state !== 'recording') return
-    const ms = rec.durationMs()
-    const blob = await rec.stop()
+    if (rec.state !== 'recording' || ending.current) return
+    ending.current = true
+    let ms = 0
+    let blob: Blob | null = null
+    try {
+      ms = rec.durationMs()
+      blob = await rec.stop()
+    } finally {
+      ending.current = false
+    }
     setToggleMode(false)
     if (!blob || ms < 400) {
       setAsrErr(en ? 'Recording too short — hold the button while speaking.' : '录音太短，请按住按钮说话。')
@@ -205,12 +215,18 @@ export default function AskPage() {
   const onPointerDown = (e: React.PointerEvent) => {
     e.preventDefault()
     if (rec.state === 'recording') {
+      stopPress.current = true
       void endRecord()
       return
     }
+    stopPress.current = false
     void beginRecord()
   }
   const onPointerUp = () => {
+    if (stopPress.current) {
+      stopPress.current = false
+      return
+    }
     if (rec.state !== 'recording') return
     if (Date.now() - pressAt.current < 350) setToggleMode(true) // quick tap: keep recording until next tap
     else void endRecord()

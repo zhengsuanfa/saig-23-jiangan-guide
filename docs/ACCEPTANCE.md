@@ -23,7 +23,7 @@
 | 03 问答 · 键盘提问 | POST `/api/v1/questions`（Idempotency-Key） | {question, building_id, lang, conversation_id?} → {answer, language, status, claims, citationIds, sources, …} | conversation, turn, citation | 422 校验；重复提交同 key 只生成一个回答；网络失败 ≠ 暂无确切资料 | A07, A08, A10, A11, E03, E08 |
 | 03 问答 · 澄清按钮 | POST `/api/v1/questions` {focus_building_id} | → direct | turn | 两楼并提 / 泛称“银行” | U08, U09, E05 |
 | 03 问答 · 追问代词 / 切楼 | 同上（conversation_id） | → contextReset 提示 | conversation | 切楼清空上下文 | U07, U14, E05 |
-| 03 问答 · 按住说话 / 点按录音 | 浏览器 MediaRecorder → POST `/api/v1/speech/transcribe`（multipart） | 音频 → {text, lang, engine, transcriptId} | transcript（只存文字与音频哈希）；原始音频处理完即删 | 拒绝麦克风/不支持 → 键盘；413 过长、415 类型、504 超时、503 未配置；可取消 | A15, S01, S04, F02, F03, E06, E07 |
+| 03 问答 · 按住说话 / 点按录音 | 浏览器 MediaRecorder → POST `/api/v1/speech/transcribe`（multipart） | 音频 → {text, lang, engine, transcriptId} | transcript（只存文字与音频哈希）；原始音频处理完即删 | 拒绝麦克风/不支持 → 键盘；413 过长、415 类型、504 超时、503 未配置；可取消；点按结束录音只结束一次，不再误报“录音太短”（2026-12-19 录视频时发现，E06 增加断言） | A15, S01, S04, F02, F03, E06, E07 |
 | 03 问答 · 识别稿编辑 / 发送 / 重录 | POST `/api/v1/questions` {input_mode:voice, transcript_id} | → 回答 | turn | — | S01, E06 |
 | 03 问答 · 朗读回答 | POST `/api/v1/speech/synthesize` {kind:answer, turn_id} + 对话令牌 | → audioId、engine；页面在回答卡底部标明“语音：豆包语音合成（云端）/ 本机语音（原因）” | audio | 他人令牌 403 | S02, E06, V02 |
 | 02 讲解 · 语音来源说明 | 同上 {kind:narration} | `audio-engine` 行写明由谁朗读；回落时写原因 | — | — | E02, V05 |

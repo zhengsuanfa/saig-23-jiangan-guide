@@ -21,3 +21,6 @@ frontend/test-results/
 frontend/playwright-report/
 evidence/raw/
 *.tsbuildinfo
+
+# demo videos (large binaries, never committed)
+提交视频/
