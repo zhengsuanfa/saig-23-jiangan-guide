@@ -109,14 +109,17 @@ async function download(url: string, filename: string, token: string | null) {
 }
 
 function StatusPill({ state }: { state: string }) {
-  const cls = ['ok', 'ready', 'real', 'saig', 'template', 'alive'].includes(state) ? 'ok' : ['not_configured', 'disabled'].includes(state) ? 'off'
+  const cls = ['ok', 'ready', 'real', 'saig', 'template', 'alive'].includes(state) ? 'ok' : ['not_configured', 'disabled', 'configured_unused'].includes(state) ? 'off'
     : ['degraded', 'stale', 'configured_unchecked'].includes(state) ? 'warn' : 'bad'
   const label: Record<string, string> = {
     ok: '正常', ready: '就绪', not_configured: '未配置', degraded: '降级', stale: '心跳超时', down: '不可用', missing: '缺失', error: '错误',
-    alive: '运行中', not_running: '未运行', real: '真实可用', upstream_error: '上游故障', configured_unchecked: '已配置·未调用', disabled: '已配置·本环境停用', saig: 'SAIG', template: '规则模板',
+    alive: '运行中', not_running: '未运行', real: '真实可用', upstream_error: '上游故障', configured_unchecked: '已配置·未调用', disabled: '已配置·本环境停用', configured_unused: '已配置·未接入', saig: 'SAIG', template: '规则模板',
   }
   return <span className={`pill ${cls}`}>{label[state] || state}</span>
 }
+
+const EXT_NAME: Record<string, string> = { saig_llm_gateway: 'SAIG 大模型', volcengine_tts: '火山 TTS' }
+const EXT_NOTE: Record<string, string> = { volcengine_tts: '本版本不接入，朗读用本机 TTS' }
 
 type ExtState = { state: string; label?: string; detail?: string; model?: string; last_error?: string | null; calls_since_start?: number }
 type ProbeOut = { ok: boolean; reply?: string; model?: string; latencyMs?: number; requestId?: string; upstreamId?: string | null; error?: string }
@@ -485,9 +488,9 @@ export default function JudgePage() {
                 <tr><td>后台任务</td><td><StatusPill state={String(checks.worker?.state || 'down')} /> {String(checks.worker?.detail || checks.worker?.last_heartbeat || '')}</td></tr>
                 {Object.entries((checks.external as Record<string, ExtState> | undefined) || {}).map(([k, v]) => (
                   <tr key={k} data-testid={`ext-${k}`}>
-                    <td>{k === 'saig_llm_gateway' ? 'SAIG 大模型' : k}</td>
+                    <td>{EXT_NAME[k] || k}</td>
                     <td>
-                      <StatusPill state={v.state} /> {[v.model, v.detail].filter(Boolean).join(' · ')}
+                      <StatusPill state={v.state} /> {[v.model, v.detail, EXT_NOTE[k]].filter(Boolean).join(' · ')}
                       {v.last_error ? ` · 最近错误：${v.last_error}` : ''}
                       {typeof v.calls_since_start === 'number' ? ` · 本次启动调用 ${v.calls_since_start} 次` : ''}
                     </td>

@@ -75,7 +75,7 @@
 - **`test-real.sh`**：真实服务补测，分三段。
   - 重新联网抓取全部来源页，逐字核对每条摘录。
   - 若已配置 SAIG，跑真实网关用例 R01–R05，并在 `var/test-reports/saig-real.json` 记下本次调用次数。
-  - 报告火山引擎是否已配置（未配置，不调用）。
+  - 报告火山引擎是否已配置（不论是否配置都不调用）。
 - `test-all.sh` 不会发起任何付费调用：测试环境默认关闭 SAIG，网关相关用例 L01–L13 用测试内的假传输层。
 
 独立盲测分两步，答案表绝不传给问答服务：
@@ -144,7 +144,7 @@ python3 scripts/score_blind.py --frozen evidence/blind2/blind-frozen.json --key 
 | ASR | faster-whisper（本机，开源） | `ASR_ENGINE`、`ASR_MODEL` | **真实，本机运行** | 免费，无需账号 |
 | TTS | macOS `say`（本机） | `TTS_ENGINE`、`TTS_VOICE_ZH`、`TTS_VOICE_EN` | **真实，本机运行** | 免费 |
 | 大模型网关 | SAIG 网关（OpenAI 兼容 `/chat/completions`） | `SAIG_BASE_URL`、`SAIG_API_KEY`、`SAIG_MODEL` 及调参变量（见下文） | **真实可用**（本机 `.env` 已配置，2026-12-19 实测） | 付费；用户已授权本题接入 |
-| 云端 TTS | 火山引擎 | `VOLC_TTS_API_KEY`、`VOLC_TTS_APP_ID` | **未配置，本版本不调用** | 付费，需另行授权 |
+| 云端 TTS | 火山引擎 | `VOLC_TTS_API_KEY`、`VOLC_TTS_APP_ID` | **本版本不接入、不调用**。只报告变量是否存在：存在时状态为“已配置·未接入”，否则为“未配置”。朗读始终用本机 TTS | 付费，需另行授权 |
 
 - `/ready` 和评委页如实显示每个外部服务的状态：真实可用 / 已配置未验证 / 上游故障 / 未配置 / 测试环境停用。
 - 测试桩只出现在 `backend/tests/test_failures.py`，用于注入故障；业务代码里没有桩，也不会在服务缺失时返回演示结果。
@@ -198,7 +198,21 @@ python3 scripts/score_blind.py --frozen evidence/blind2/blind-frozen.json --key 
 **真实测试结果（2026-12-19，qwen4-max）**
 - 浏览器 → 本服务 → SAIG 的链路实测：回复 “SAIG OK”。脱敏证据见 `evidence/saig/probe.json` 和两张截图。
 - `test-real.sh` 中 R01–R05 5/5 通过，本次网关调用 6 次（`evidence/saig/test-real-saig.json`）。
-- 双路径评测的结果见 [evidence/BLIND-RESULTS.md](evidence/BLIND-RESULTS.md)。
+- 双路径评测（ab0a990，`scripts/eval_dual.sh r4`）：
+
+  | 集合 | 规则路径 | SAIG 路径 |
+  |---|---|---|
+  | 基准 20 | 20/20 | 20/20 |
+  | 盲测集 1（已非盲测） | 35 通过，1 待人工 | 35 通过，1 待人工 |
+  | 盲测集 2（已非盲测） | 30/30 | 30/30 |
+  | 盲测集 3（已非盲测） | 16/30 | 16/30 |
+  | 盲测集 4（已非盲测） | 21/30 | 21/30 |
+
+  - 两条路径的越界作答都是 0。
+  - 盲测集 3 有 12 题、盲测集 4 有 7 题只差答案表指定的来源，仍计为失败。
+  - SAIG 路径共 146 题，网关调用 236 次，单题耗时中位数 7–10 秒。
+- **盲测集 4 首跑（真盲测，580ba50）**：SAIG 路径 18/30。规则路径 14 通过、6 题被本服务限流阻塞；同一代码补跑为 18/30。详情见 [evidence/BLIND-RESULTS.md](evidence/BLIND-RESULTS.md)。
+- 自动判定只核对客观项，不是老师打分，也不预示现场成绩。
 
 ## 依赖与许可
 

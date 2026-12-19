@@ -1,7 +1,7 @@
 {
   "config": {
     "argv": [
-      "<home>/.local/node-v22.23.5-darwin-arm64/bin/node",
+      "~/.local/node-v22.23.5-darwin-arm64/bin/node",
       "<repo>/frontend/node_modules/.bin/playwright",
       "test"
     ],
@@ -129,12 +129,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 404,
+                  "duration": 1105,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:32:36.754Z",
+                  "startTime": "2026-12-19T04:45:35.163Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -169,12 +169,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2569,
+                  "duration": 3335,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:32:37.764Z",
+                  "startTime": "2026-12-19T04:45:36.546Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -190,7 +190,7 @@
           ],
           "id": "fa8fc8ea9923860b26f6-f9180f760b1e99aa7989",
           "file": "judge.spec.ts",
-          "line": 19,
+          "line": 25,
           "column": 1
         },
         {
@@ -209,12 +209,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1194,
+                  "duration": 1715,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:32:40.336Z",
+                  "startTime": "2026-12-19T04:45:39.890Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -230,7 +230,215 @@
           ],
           "id": "fa8fc8ea9923860b26f6-d1400164034789b21448",
           "file": "judge.spec.ts",
-          "line": 53,
+          "line": 59,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "motion.spec.ts",
+      "file": "motion.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "M01 sound field: three.js loads only on the narration page, runs while playing, stops on pause / hidden / off",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15543,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:45:41.621Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "472f259022e25a651642-166ab5eb8586f8e781e9",
+          "file": "motion.spec.ts",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "M02 the field never blocks clicks or keyboard focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 530,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:45:57.168Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "472f259022e25a651642-d31c97abdb6e17b64d68",
+          "file": "motion.spec.ts",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "M03 prefers-reduced-motion gives the static picture and no three.js download",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22051,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:45:57.705Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "472f259022e25a651642-3d4ccb2aa26d4c84188d",
+          "file": "motion.spec.ts",
+          "line": 94,
+          "column": 1
+        },
+        {
+          "title": "M04 without WebGL the static picture is shown and narration still plays",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14951,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:46:19.762Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "472f259022e25a651642-59b9cfcc59676c01220c",
+          "file": "motion.spec.ts",
+          "line": 107,
+          "column": 1
+        },
+        {
+          "title": "M05 leaving the narration page releases the WebGL context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 798,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:46:34.719Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "472f259022e25a651642-6b3f600a1a74d2a88391",
+          "file": "motion.spec.ts",
+          "line": 123,
           "column": 1
         }
       ]
@@ -257,12 +465,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 864,
+                  "duration": 1210,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:32:41.539Z",
+                  "startTime": "2026-12-19T04:46:35.539Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -297,12 +505,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 11083,
+                  "duration": 1157,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:32:42.405Z",
+                  "startTime": "2026-12-19T04:46:36.754Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -337,12 +545,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 458,
+                  "duration": 678,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:32:53.491Z",
+                  "startTime": "2026-12-19T04:46:37.916Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -377,12 +585,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 363,
+                  "duration": 423,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:32:53.952Z",
+                  "startTime": "2026-12-19T04:46:38.599Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -417,12 +625,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 511,
+                  "duration": 647,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:32:54.318Z",
+                  "startTime": "2026-12-19T04:46:39.026Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -457,12 +665,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7563,
+                  "duration": 9949,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:32:54.831Z",
+                  "startTime": "2026-12-19T04:46:39.676Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -497,12 +705,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 453,
+                  "duration": 781,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:33:02.396Z",
+                  "startTime": "2026-12-19T04:46:49.634Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -537,12 +745,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1691,
+                  "duration": 1904,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:33:02.851Z",
+                  "startTime": "2026-12-19T04:46:50.421Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -577,12 +785,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 399,
+                  "duration": 706,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:33:04.544Z",
+                  "startTime": "2026-12-19T04:46:52.328Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -625,12 +833,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3116,
+                  "duration": 3908,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:33:04.951Z",
+                  "startTime": "2026-12-19T04:46:53.051Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -665,12 +873,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3104,
+                  "duration": 3355,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:33:08.069Z",
+                  "startTime": "2026-12-19T04:46:56.968Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -705,12 +913,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3051,
+                  "duration": 3045,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:33:11.176Z",
+                  "startTime": "2026-12-19T04:47:00.327Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -745,12 +953,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3028,
+                  "duration": 3064,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:33:14.230Z",
+                  "startTime": "2026-12-19T04:47:03.376Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -785,12 +993,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3006,
+                  "duration": 3226,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-19T02:33:17.260Z",
+                  "startTime": "2026-12-19T04:47:06.443Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -814,9 +1022,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-19T02:32:35.478Z",
-    "duration": 44966.876000000004,
-    "expected": 17,
+    "startTime": "2026-12-19T04:45:32.852Z",
+    "duration": 97064.759,
+    "expected": 22,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

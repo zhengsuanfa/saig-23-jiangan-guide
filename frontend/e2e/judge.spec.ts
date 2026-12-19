@@ -6,7 +6,13 @@ test.use({ viewport: { width: 1440, height: 900 } })
 test('J-E1 judge page: public overview + status without a token', async ({ page }) => {
   await page.goto('/judge')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('江岸')
-  await expect(page.getByTestId('system-status')).toContainText('未配置') // paid gateways are not configured
+  // each external service shows the state the API reports, in words (whether it is configured depends on the machine)
+  const ready = await (await page.request.get('/api/v1/ready')).json()
+  const words: Record<string, string> = { not_configured: '未配置', disabled: '已配置·本环境停用', configured_unused: '已配置·未接入', configured_unchecked: '已配置·未调用', real: '真实可用' }
+  for (const [k, v] of Object.entries(ready.checks.external as Record<string, { state: string }>)) {
+    expect(words[v.state], `unlabelled state ${v.state}`).toBeTruthy()
+    await expect(page.getByTestId(`ext-${k}`)).toContainText(words[v.state])
+  }
   await expect(page.getByTestId('system-status')).toContainText('faster')
   await expect(page.getByTestId('enter-product')).toBeVisible()
   await expect(page.locator('[data-testid^="case-"]')).toHaveCount(20)

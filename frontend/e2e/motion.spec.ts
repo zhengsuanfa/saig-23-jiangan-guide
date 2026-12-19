@@ -17,8 +17,10 @@ const field = (page: Page) => page.getByTestId('sound-field')
 
 async function startNarration(page: Page) {
   await page.getByTestId('play').click()
-  await expect(page.getByTestId('time-total')).not.toHaveText('--:--', { timeout: 60_000 })
-  await expect(page.getByTestId('play')).toHaveAttribute('aria-label', '暂停')
+  // the first play synthesises the whole narration with the local TTS (real, not cached in a fresh test database):
+  // wait for playback itself, as M01 does, not for the duration label (it reads 00:00 while synthesis runs)
+  await expect(page.getByTestId('play')).toHaveAttribute('aria-label', '暂停', { timeout: 60_000 })
+  await expect(page.getByTestId('time-total')).not.toHaveText(/^(--:--|00:00)$/)
 }
 
 test('M01 sound field: three.js loads only on the narration page, runs while playing, stops on pause / hidden / off', async ({ page }) => {

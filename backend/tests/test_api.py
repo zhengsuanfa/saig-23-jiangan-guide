@@ -32,7 +32,8 @@ def test_A01_health_ready(http):
     assert c["asr"]["mode"] == "real-local" and c["tts"]["mode"] == "real-local"
     # paid providers are reported as not configured, never as working
     # paid providers: not configured, or configured but disabled in the test environment; never "real" here
-    assert all(v["state"] in ("not_configured", "disabled") for v in c["external"].values())
+    # (whether the variables exist depends on the machine; a configured-but-unused provider says so, and is never "real")
+    assert all(v["state"] in ("not_configured", "disabled", "configured_unused") for v in c["external"].values())
 
 
 def test_A02_openapi_contract_has_minimum_api(http):
