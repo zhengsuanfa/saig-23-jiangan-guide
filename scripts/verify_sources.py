@@ -2,7 +2,7 @@
 
 Writes backend/data/source-verification.json (timestamp, HTTP status, page sha256, per-excerpt result).
 Network required; this is the "real external" check. Exit code 1 if any excerpt is not found.
-Run:  backend/.venv/bin/python scripts/verify_sources.py
+Run:  backend/.venv/bin/python scripts/verify_sources.py [--out path]   (default path: backend/data/source-verification.json)
 """
 import json
 import sys
@@ -40,6 +40,7 @@ for s in kb["sources"]:
         if not ok:
             bad += 1
             print(f"NOT FOUND {e['id']} in {s['url']}: {e['excerpt'][:60]}", file=sys.stderr)
-(ROOT / "backend" / "data" / "source-verification.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+OUT = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else ROOT / "backend" / "data" / "source-verification.json"
+OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(f"sources {sum(r['ok'] for r in out['sources'])}/{len(out['sources'])} reachable; evidence {len(out['evidence']) - bad}/{len(out['evidence'])} verified verbatim")
 sys.exit(1 if bad else 0)

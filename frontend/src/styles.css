@@ -484,6 +484,13 @@ a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.fineprint .linkbtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 6px;
+}
 .linkbtn.plain {
   text-decoration: none;
   color: inherit;

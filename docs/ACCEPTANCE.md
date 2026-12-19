@@ -1,0 +1,67 @@
+# 验收矩阵 · 江岸听街（SAIG #23）
+
+每个可操作控件：控件 → 方法 + URL → 请求/响应 → 数据库表/文件 → 异常处理 → 测试编号。
+测试编号：后端 `backend/tests/`（U 单元、A API 契约与集成、J 评委、S 真实语音、F 故障注入、Z 限流）；浏览器 `frontend/e2e/`（E 产品、J-E 评委页、R 响应式）。
+全部可执行测试由 `scripts/test-all.sh` 一次运行；在线来源复核由 `scripts/test-real.sh` 单独运行。
+
+## 产品（游客）
+
+| 画面 · 控件 | 方法 + URL | 请求 → 响应 | 数据库 / 文件 | 异常与边界 | 测试 |
+|---|---|---|---|---|---|
+| 01 目录 · 列表 | GET `/api/v1/buildings` | — → `[{id,name_zh,search_alias_en,image,…}]` | building, alias | 网络失败 → 错误卡 + 重试 | A03, E01 |
+| 01 目录 · 搜索 | GET `/api/v1/buildings?q=` | q（中/英/拼写变体）→ 命中列表或空 + 范围外说明 | alias, other_site | 范围外名称 → “不在收录的 10 栋中” | A04, U13, E01 |
+| 01 目录 · 播放 / 行内播放 | POST `/api/v1/speech/synthesize` {kind:narration} → GET `/api/v1/audio/:id` | → audioId、sha256、分段时间 → WAV 字节（支持 Range） | audio；`var/<env>/files/audio/` | TTS 失败 → 502 UPSTREAM_FAILED 提示；24 h 到期清理 | A13, S03, F04, E02 |
+| 01 目录 · 出处清单 | 前端路由 `/sources`、`/sources/S-JA-LIST` | GET `/api/v1/sources` | source, evidence | — | A12, R* |
+| 02 讲解 · 文本同步 | GET `/api/v1/narrations?building_id=&lang=` | → segments[{text, fact_id, citations}] | narration_segment, fact_evidence | 未知楼 → 404 | A05, E02 |
+| 02 讲解 · 播放/暂停、±15 s、语速、进度条 | 本地单一播放器（`audio.ts`） | — | — | 切楼/离开页面释放，不叠音 | E02 |
+| 02 讲解 · 引用 [n] | 路由 `/sources/:id?evidence=&fact=&from=` | GET `/api/v1/sources/:id` | evidence | 返回仅接受站内路径 | E02, E03 |
+| 03 问答 · 键盘提问 | POST `/api/v1/questions`（Idempotency-Key） | {question, building_id, lang, conversation_id?} → {answer, language, status, claims, citationIds, sources, …} | conversation, turn, citation | 422 校验；重复提交同 key 只生成一个回答；网络失败 ≠ 暂无确切资料 | A07, A08, A10, A11, E03, E08 |
+| 03 问答 · 澄清按钮 | POST `/api/v1/questions` {focus_building_id} | → direct | turn | 两楼并提 / 泛称“银行” | U08, U09, E05 |
+| 03 问答 · 追问代词 / 切楼 | 同上（conversation_id） | → contextReset 提示 | conversation | 切楼清空上下文 | U07, U14, E05 |
+| 03 问答 · 按住说话 / 点按录音 | 浏览器 MediaRecorder → POST `/api/v1/speech/transcribe`（multipart） | 音频 → {text, lang, engine, transcriptId} | transcript（只存文字与音频哈希）；原始音频处理完即删 | 拒绝麦克风/不支持 → 键盘；413 过长、415 类型、504 超时、503 未配置；可取消 | A15, S01, S04, F02, F03, E06, E07 |
+| 03 问答 · 识别稿编辑 / 发送 / 重录 | POST `/api/v1/questions` {input_mode:voice, transcript_id} | → 回答 | turn | — | S01, E06 |
+| 03 问答 · 朗读回答 | POST `/api/v1/speech/synthesize` {kind:answer, turn_id} + 对话令牌 | → audioId | audio | 他人令牌 403 | S02, E06 |
+| 03 问答 · 历史 / 清除 | GET/DELETE `/api/v1/conversations/:id`（X-Conversation-Token） | → turns | conversation, turn | 无令牌 401、错令牌 403 | A09 |
+| 05 暂无确切资料 · 你可以问 | POST `/api/v1/questions` | → unknown，无引用；建议问题可直接再问 | turn | 诱导编造、精确到时分、鬼故事、原因臆测 | U11, U27, E04 |
+| 04 出处 · 查看原文 / 复制 / 返回 | 外链 `target=_blank rel=noopener` | — | — | 返回回到提问位置，问答保留 | E03 |
+
+## 评委页 /judge
+
+| 控件 | 方法 + URL | 请求 → 响应 | 数据库 / 文件 | 异常与边界 | 测试 |
+|---|---|---|---|---|---|
+| 首屏概览 / 系统状态 | GET `/api/v1/judge/overview`、GET `/api/v1/ready` | → 题号、评分、红线、模型/数据库/外部服务状态（付费服务显示“未配置”） | kb_meta | 无令牌可看 | A01, J02, J-E1 |
+| 下载测试材料（kit/questions/answer-key/cases/sources/sources-list） | GET `/api/v1/judge/materials/:name` | → 文件字节 + `X-Content-SHA256` | `docs/` 文件 | 非白名单 / 路径穿越 404 | J02 |
+| 开始 5 分钟演示 | POST `/api/v1/judge/demos` | → {id, token} | demo_session | 每分钟限额 429 | J01, Z01, J-E2 |
+| 一键加载样本 | POST `/api/v1/questions`（演示令牌） | 3 道真实提问 | conversation, turn（带 demo_id） | — | J-E2 |
+| 一键重置本演示（需确认） | DELETE `/api/v1/judge/demos/:id?confirm=RESET` | → 计数归零 | 只删本 demo 的行 | 缺确认 409；他人演示 403 | J04, J-E2 |
+| 剧本直达链接 | 前端路由 `?demo=` | — | — | — | J-E2 |
+| 用例筛选 / 复制 / 在产品中问 | 前端 | GET `/api/v1/judge/cases` | `docs/fixtures/cases.json` | — | J-E1 |
+| 文字单测 / 批量盲测 | POST `/api/v1/judge/runs`（Idempotency-Key）→ 轮询 GET `/api/v1/judge/runs/:id` → POST `/score` | 先执行冻结（只发问题）→ 再独立评分 | job, eval_run, eval_item, eval_verdict | 冻结前评分 409；重复创建同 key 同一批次 | J03, J06, J07, J-E2 |
+| 语音单测 | 录音 → `/speech/transcribe` → 人工确认文字 → adhoc 运行 | → 需人工复核 | transcript, eval_item | 不标自动通过 | J05 |
+| 导入评委新材料（CSV） | POST `/api/v1/judge/materials`（multipart）→ “执行这批新材料” | → 题数、sha256 → 运行结果全部“待人工” | judge_material | zip/GBK/缺列/超大 → 415/415/422/413 | J05, J-E3 |
+| 人工复核 通过/不通过 + 备注 | POST `/api/v1/judge/runs/:id/reviews` | → 人工判定与自动判定分开显示 | eval_verdict | — | J03 |
+| 导出 JSON / CSV / 可打印报告 | GET `/api/v1/judge/runs/:id/report?format=json|csv|html` | → 文件（含“示例分不是老师打分”、真实/沙箱标识、证据链接） | — | 不含令牌 | J03, J-E2 |
+
+## 系统与非功能
+
+| 要求 | 实现 | 测试 |
+|---|---|---|
+| GET /health、/ready、任务状态与取消 | `/api/v1/health`、`/api/v1/ready`、`/api/v1/jobs/:id`、`/cancel` | A01, A16 |
+| 统一错误 + requestId | `{"error":{code,message,requestId,details}}`，响应头 `X-Request-Id` | A07, A18 |
+| 限流 | 每 IP 每分钟（问答、语音、演示创建）→ 429 + Retry-After | Z01 |
+| 幂等 / 防重复提交 | `Idempotency-Key` 对问题与评测批次 | A10, J06 |
+| 并发 | 20 个并发独立提问；6 个并发重复提交 | A10, A11 |
+| 任务恢复 / 退避 | SQLite 任务表；超时心跳重排；指数退避 | U16 |
+| 重启后可查 | 对话与音频在重启后仍可读取 | F05 |
+| 上游故障 ≠ 证据不足 | QA 崩溃 → 503 + status=unavailable；前端“网络故障，这不是暂无确切资料” | F01, E08 |
+| 校验每句事实可追溯 | `compose.validate`：事实句必须是复核过的陈述，数字必须出现在证据中，否则降级为 unknown | U15 |
+| 答案表防火墙 | 检索/问答代码不读取 answer-key；评测只发 question/lang/input_mode/transcript_id | J03, J07 |
+| 响应式与可达性 | 1440/1280/390/375/320 无横向溢出、触控目标 ≥ 40 px、键盘焦点可见 | R ×5 |
+| 浏览器报错 | 每个 E2E 用例记录 console error、pageerror、失败请求、5xx，出现即失败 | E*, J-E*, R* |
+
+## 人工复核（自动测试不覆盖）
+
+- 语音识别与朗读的听感、口音、嘈杂环境（自动测试用 macOS `say` 生成的真实语音和 Chrome 假麦克风输入）。
+- 原文链接在评委网络下能否打开（`scripts/test-real.sh` 只验证本机网络下的 HTTP 200 与逐字摘录）。
+- 史实表述是否恰当、英文措辞是否准确；“待人工”的错误前提题需人工确认只在否定中复述了错误值。
+- 视觉与设计稿的逐屏比对（截图见 `evidence/screenshots/`）。

@@ -43,10 +43,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     frozen = {"frozenAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "api": a.api,
               "env": {k: ready.get(k) for k in ("env", "version", "git")}, "knowledge": ready["checks"]["knowledge"],
-              "mode": "real-local", "questionsFile": str(Path(a.questions).relative_to(ROOT)), "items": items}
+              "mode": "real-local", "questionsFile": str(Path(a.questions).resolve().relative_to(ROOT)), "items": items}
     path = out / "blind-frozen.json"
     path.write_text(json.dumps(frozen, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("frozen ->", path.relative_to(ROOT))
+    print("frozen ->", path.resolve().relative_to(ROOT))
 
 
 if __name__ == "__main__":

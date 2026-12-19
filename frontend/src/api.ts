@@ -25,6 +25,8 @@ export interface ReqOpts {
   timeoutMs?: number
   signal?: AbortSignal
   retries?: number
+  /** return the response body as a Blob whatever its content type (file downloads) */
+  blob?: boolean
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -71,7 +73,7 @@ export async function request<T>(path: string, o: ReqOpts = {}): Promise<T> {
         }
         throw e
       }
-      if (ct.includes('json')) return (await res.json()) as T
+      if (ct.includes('json') && !o.blob) return (await res.json()) as T
       return (await res.blob()) as unknown as T
     } catch (e) {
       if (e instanceof ApiError) throw e

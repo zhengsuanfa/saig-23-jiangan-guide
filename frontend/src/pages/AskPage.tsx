@@ -375,7 +375,7 @@ export default function AskPage() {
                 : '按住按钮说话（或点一下开始、再点一下结束）。录音只发送到本导览自己的服务器做语音识别（本机 Whisper 模型，不调用付费服务），识别后立即删除，仅保留文字；发送前可修改识别结果。'}
             </p>
             <div className="row">
-              <button className="btn primary" onClick={() => { localStorage.setItem('jg.micConsent', '1'); setConsent(false); void beginRecord() }} data-testid="consent-ok">
+              <button className="btn primary" onClick={() => { localStorage.setItem('jg.micConsent', '1'); setConsent(false); setToggleMode(true); void beginRecord() }} data-testid="consent-ok">
                 {en ? 'Allow microphone' : '允许麦克风并开始'}
               </button>
               <button className="btn ghost" onClick={() => { setConsent(false); setMode('keyboard') }} data-testid="consent-keyboard">

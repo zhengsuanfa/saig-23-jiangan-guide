@@ -2,21 +2,172 @@
 
 **SAIG #23　/　T04 文化创意与内容**　·　江岸区墨以文化
 
-[仓库内评委手册](https://github.com/zhengsuanfa/saig-23-jiangan-guide/blob/main/JUDGE.md)　·　[题目及评分](BRIEF.md)　·　[下载实测材料](https://raw.githubusercontent.com/zhengsuanfa/saig-23-jiangan-guide/main/docs/kit.zip)　·　[Figma 画布](https://www.figma.com/design/o9pyJblk2NvUkRUOFDsgUY/数命科技?node-id=103-4)　·　[播放原型](https://www.figma.com/proto/o9pyJblk2NvUkRUOFDsgUY/数命科技?page-id=103%3A4&node-id=105-32&starting-point-node-id=105%3A32&scaling=scale-down)
+[题目及评分](BRIEF.md)　·　[评委手册](JUDGE.md)　·　[5 分钟演示稿](docs/DEMO-5MIN.md)　·　[出处清单](docs/sources-list.md)　·　[验收矩阵](docs/ACCEPTANCE.md)　·　[API 与错误码](docs/API.md)　·　[测试与证据](evidence/README.md)
 
-选一栋楼，听一段讲解，用中文或英文追问。每一条史实都应能点回原文，资料不足时坦率说明。
+游客站在老房子前选一栋楼，听一段讲解，再用中文或英文（打字或说话）追问。每一句史实都能点回政府公开原文；资料里查不到的内容，回答“暂无确切资料”，不编造。
 
-当前发布的是**设计与评审交接版**。评委页可切图、下载样例、展开参考答案、记录与导出手工实测结果；不连接业务后端，不提供虚构测试成绩。图片为 AI 生成的视觉参考，不是程序截图或史料。Figma 访问沿用原文件权限；没有权限也能查看这五张参考图及交互映射。
+本仓库是**可在本机运行的完整实现**：React 前端（5 个产品画面和独立的 /judge 评委页）、FastAPI 后端、SQLite 数据库与迁移、可恢复任务 worker、本机语音识别与合成、单元/集成/契约/浏览器端到端测试。只在本地运行，没有部署到任何地方。
 
-## 评委使用
+## 环境要求
 
-1. 下载仓库、解压并打开 docs/index.html，或阅读上方评委手册，按 01–05 讲解，原型不可用时直接在页面切换图片。
-2. 下载材料，用独立运行的待测产品现场操作。展开预期核对，记录通过、未通过或未测，导出本地 JSON。
-3. 10 栋建筑，10 道中文、10 道英文，含 2 道证据不足题。题目可直接朗读；浏览器读题使用系统语音，不是产品问答。名录按网页所列版本，建筑画面均为 AI 示意。
+- macOS：朗读用系统自带的 `say`，测试用 `afconvert` 生成音频。
+- Python 3.9+（`python3`）。
+- Node.js 20+ 和 npm。如果 Node 装在 `~/.local/node/bin`，脚本会自动加入 PATH。
+- Google Chrome：浏览器端到端测试用（Playwright 使用 `channel: chrome`）。
+- 磁盘约 800 MB：Python 依赖约 230 MB，前端依赖约 90 MB，ASR 模型约 470 MB。
 
-## 设计交接
+## 一次初始化、启动、停止、重置
 
-[画框、尺寸与跳转关系 JSON](figma-map.json) 仅包含本题节点。每行链接为控件、动作、目标；返回或关闭动作可无目标 ID。仅映射设计意图，业务逻辑以题面为准。
+从新的工作副本开始，在仓库根目录依次运行：
+
+```bash
+./scripts/init.sh
+```
+
+`init.sh` 会依次：复制 `.env.example` 为 `.env`（仅在 `.env` 不存在时）、建 Python 虚拟环境并按锁文件安装依赖、`npm ci`、下载 ASR 模型（只在首次）、迁移数据库并导入知识库。
+
+```bash
+./scripts/start.sh
+```
+
+```bash
+./scripts/stop.sh
+```
+
+```bash
+./scripts/reset-demo.sh
+```
+
+- `start.sh`（默认 dev）在后台启动 API、worker 和前端，日志与 pid 写在 `var/dev/run/`。
+- `stop.sh` 只停止 pid 文件里记录的、本项目启动的进程。
+- `reset-demo.sh` 只清除演示数据：演示会话、对话、转写、评测批次、导入材料、任务和缓存音频，并重新导入知识库。它不会删除知识库或源数据。
+
+| 入口 | 地址 |
+|---|---|
+| 游客产品 | http://127.0.0.1:5123/ |
+| 评委页 | http://127.0.0.1:5123/judge |
+| API 健康 / 就绪 | http://127.0.0.1:8123/api/v1/health · http://127.0.0.1:8123/api/v1/ready |
+| OpenAPI 交互文档 | http://127.0.0.1:8123/api/v1/docs （机器可读：`docs/openapi.json`） |
+
+### 开发与测试隔离
+
+| 环境 | API | 前端 | 数据库与文件 |
+|---|---|---|---|
+| dev | 8123 | 5123 | `var/dev/`（`app.sqlite`、`files/`、`run/`） |
+| test | 9123 | 6123 | 后端 pytest 每次用新的临时目录；E2E 用 `var/test/`（每次重建、跑完删除） |
+
+两套环境的数据库、文件目录、任务队列（SQLite 里的 job 表）和端口互不共用。
+
+## 测试
+
+```bash
+./scripts/test-all.sh
+```
+
+```bash
+./scripts/test-real.sh
+```
+
+- **`test-all.sh`**：依次运行后端 pytest，前端类型检查与生产构建，以及 Playwright + Chrome 的浏览器 E2E。
+  - 后端 pytest 会在测试端口起真实的 uvicorn 与 worker，覆盖单元、真实数据库集成、API 契约、评委流程、本机 ASR/TTS 真实往返、故障注入和限流。
+  - E2E 是真实点击、填写、上传、下载并解析，Chrome 假麦克风喂入 `say` 生成的真实语音。每个用例都会记录 console 报错、失败请求和 5xx，出现即判失败。
+  - 报告写在 `var/test-reports/`。
+- **`test-real.sh`**：重新联网抓取全部来源页，逐字核对每条摘录，并报告付费外部服务是否已配置。它不会调用付费服务。
+
+独立盲测分两步，答案表绝不传给问答服务：
+
+```bash
+python3 scripts/run_blind.py --questions tests/blind2/blind-questions.csv --out evidence/blind2
+```
+
+```bash
+python3 scripts/score_blind.py --frozen evidence/blind2/blind-frozen.json --key tests/blind2/blind-key.csv
+```
+
+- `run_blind.py` 只发送问题，并冻结真实回答。
+- `score_blind.py` 是之后单独运行的评分程序。
+
+最近一次实跑的数字见 [evidence/README.md](evidence/README.md)，盲测的完整过程（含修复前的失败）见 [evidence/BLIND-RESULTS.md](evidence/BLIND-RESULTS.md)。
+
+## 怎样保证“每条史实有出处、不编造”
+
+1. **知识库只收录公开资料。** 来源只有江岸区文物保护单位名录、武汉市政府《巴公房子复活记》，以及政府门户转载的报道和批复，共 12 个来源。每条证据是表格单行或单句的逐字短摘，带定位和 sha256；全部 51 条摘录都在线逐字核验过（`scripts/verify_sources.py`）。106 条事实各自关联明确的证据 ID，中英文表述共用同一个事实 ID。
+2. **检索与生成分开。**
+   - 先识别是哪栋楼和问的是什么属性。处理了别名、拼写错误、代词、比较对象，以及名录里其余 59 处“不在本导览范围”的建筑，再取出事实。
+   - 回答只能由复核过的事实陈述拼成。
+   - `compose.validate` 逐句检查：事实句必须正是复核过的陈述，句中每个数字都必须出现在证据摘录里，否则整题降级为“暂无确切资料”。
+3. **会拒答的情形：**
+   - 资料里没有的属性；
+   - 精确到时、分、日或“第一块砖”这类细节；
+   - 鬼故事、传闻、戏说人物；
+   - 追问资料没写的原因；
+   - 证据冲突无法化解。
+4. **错误前提会被纠正。** 题目里写错的年份、级别、地址，按资料纠正并附出处。几份资料记载不一致时，如实说明“记载不一”，并列出各自的出处。
+5. **网络或服务故障单独显示。** 显示为“网络故障 / 服务不可用”并提供重试，不会冒充“暂无确切资料”。
+6. **大模型没有参与作答。** 本版本不调用 LLM，回答完全由检索到的事实拼成。
+
+已知的资料差异在问答和出处页里如实呈现，不替资料下结论：
+- 花旗银行大楼的国保公布年份：名录“公布时间”栏为 2019，湖北省资料备注为 2006 年并入第六批全国重点文物保护单位。
+- 名录“时代”栏与建成年份不同（例如德明饭店、新泰大楼、景明大楼）。
+
+## 语音
+
+| 环节 | 实现 | 说明 |
+|---|---|---|
+| 录音 | 浏览器 MediaRecorder：按住说话，或点一下开始、再点一下结束 | 第一次使用会说明用途与保存方式；不支持或被拒时自动切到键盘 |
+| 识别 ASR | 本机 faster-whisper `small`（CTranslate2 int8，CPU） | 服务端适配器 `backend/app/speech.py`；识别稿可修改后再发送 |
+| 合成 TTS | macOS `say`（Tingting 中文 / Samantha 英文）生成 WAV | 带分段时间，用于文字同步 |
+| 播放 | 全局只有一个播放器 | 暂停、±15 秒、0.75–1.5× 语速、进度条；切楼或离开页面就停止，不会叠音 |
+
+**隐私与保存：**
+- 原始录音只在识别期间存在服务器临时文件里，识别结束立即删除；数据库只保存文字转写和音频哈希。
+- 合成音频缓存 24 小时（`AUDIO_TTL_HOURS`），worker 每 10 分钟清理过期文件和超过 10 分钟的临时文件。
+- 演示令牌 12 小时有效。
+- 要清空全部演示数据，运行 `./scripts/reset-demo.sh`，或在评委页对本次演示“一键重置”。
+
+## 外部服务
+
+| 能力 | 提供方 | 环境变量 | 当前状态 | 说明 |
+|---|---|---|---|---|
+| ASR | faster-whisper（本机，开源） | `ASR_ENGINE`、`ASR_MODEL` | **真实，本机运行** | 免费，无需账号 |
+| TTS | macOS `say`（本机） | `TTS_ENGINE`、`TTS_VOICE_ZH`、`TTS_VOICE_EN` | **真实，本机运行** | 免费 |
+| 大模型网关 | SAIG 网关 | `SAIG_BASE_URL`、`SAIG_API_KEY`、`SAIG_MODEL` | **未配置，本版本不调用** | 付费，需另行授权 |
+| 云端 TTS | 火山引擎 | `VOLC_TTS_API_KEY`、`VOLC_TTS_APP_ID` | **未配置，本版本不调用** | 付费，需另行授权 |
+
+- `/ready` 和评委页会如实显示“未配置”。
+- 测试桩只出现在 `backend/tests/test_failures.py`，用于注入故障；业务代码里没有桩，也不会在服务缺失时返回演示结果。
+- 密钥只放在被 gitignore 的 `.env` 里，不会进入前端、日志或报告。
+
+## 依赖与许可
+
+| 依赖 | 用途 | 许可 | 来源 |
+|---|---|---|---|
+| FastAPI 0.115、uvicorn 0.32、pydantic 2 | API | MIT / BSD-3 / MIT | PyPI |
+| faster-whisper 1.2、ctranslate2 4.9、onnxruntime、av | 本机 ASR | MIT / MIT / MIT / BSD-3 | PyPI |
+| Systran/faster-whisper-small 模型（约 470 MB） | ASR 权重，存放在 `backend/models/`（已 gitignore） | MIT | Hugging Face，`scripts/download_asr_model.py` |
+| httpx、python-multipart、jsonschema、pytest | 客户端 / 上传 / 校验 / 测试 | BSD-3 / Apache-2.0 / MIT / MIT | PyPI |
+| React 18、react-router-dom 6 | 前端 | MIT | npm |
+| Vite 5、TypeScript 5.6 | 构建 | MIT / Apache-2.0 | npm |
+| @playwright/test | 浏览器 E2E（使用本机 Chrome） | Apache-2.0 | npm |
+
+所有版本都锁定在 `backend/requirements.lock` 和 `frontend/package-lock.json`。没有系统级安装，也没有付费依赖。
+
+## 目录
+
+```text
+backend/app/          FastAPI：retrieval.py 检索 · compose.py 组答与逐句校验 · qa.py 对话 · speech.py ASR/TTS 适配
+                      judge.py / evaluator.py 评委与独立评分 · worker.py 可恢复任务 · main.py 路由
+backend/migrations/   SQL 迁移       backend/data/  知识库、来源在线核验记录
+backend/tests/        pytest         frontend/src/  React 画面与 API 客户端     frontend/e2e/  Playwright
+scripts/              init/start/stop/reset-demo/test-all/test-real、知识库构建、来源核验、盲测执行与评分、文档生成
+tests/blind*/         独立盲测题与答案表（只给评分程序用）
+evidence/             真实应用截图、冻结的评测报告、测试报告
+docs/                 设计图、评审离线页 index.html、出处清单、API、验收矩阵、演示稿
+```
+
+## 设计交接（原有材料，保留）
+
+[画框、尺寸与跳转关系 JSON](figma-map.json)只包含本题节点。设计基准为 426×923。下表中的图片为 AI 生成的设计参考，不是程序截图；真实应用截图在 `evidence/screenshots/`。
 
 | 主画面 | Figma | 操作 |
 | --- | --- | --- |
@@ -26,12 +177,10 @@
 | [04 出处详情](docs/design/04.png) | [定位](https://www.figma.com/design/o9pyJblk2NvUkRUOFDsgUY/数命科技?node-id=105-47) | 点开脚注核对来源 |
 | [05 暂无确切资料](docs/design/05.png) | [定位](https://www.figma.com/design/o9pyJblk2NvUkRUOFDsgUY/数命科技?node-id=105-50) | 问谁铺了第一块砖，观察拒答 |
 
-## 本地预览和校验
+离线评审页 `docs/index.html` 仍可直接打开使用（`python3 tests/verify.py` 用来校验交接素材）。
 
-用 Python 3 运行 `python3 tests/verify.py` 校验文件、用例、连线与测试材料；再运行 `python3 -m http.server 8080 --bind 127.0.0.1 --directory docs`，打开 http://127.0.0.1:8080/ 。也可以直接打开 docs/index.html。页面不收集评审数据，记录存在本地浏览器中。
+公开仓库请勿提交环境密钥、真实报名记录、私有文档或评委上传的样本。
 
-公开仓库请勿提交环境密钥、真实报名记录、私有文档或评委上传的样本。测试样例仅作演示。
+Figma：[画布](https://www.figma.com/design/o9pyJblk2NvUkRUOFDsgUY/数命科技?node-id=103-4)（只读）· [播放原型](https://www.figma.com/proto/o9pyJblk2NvUkRUOFDsgUY/数命科技?page-id=103%3A4&node-id=105-32&starting-point-node-id=105%3A32&scaling=scale-down) · [下载实测材料 kit.zip](docs/kit.zip)
 
-## 开发入口
-
-[本题 Claude 独立任务](CLAUDE.md) · [四项目总调度提示词](COORDINATOR.md)
+开发入口：[本题 Claude 独立任务](CLAUDE.md) · [四项目总调度提示词](COORDINATOR.md)

@@ -25,6 +25,7 @@ T = {
     "conflict": {"zh": "不同资料的记载不一致，暂无法确定：", "en": "The sources disagree, so this cannot be settled:"},
     "premise_wrong": {"zh": "这个说法与资料不符。", "en": "That does not match the sources."},
     "premise_yes": {"zh": "是的。", "en": "Yes."},
+    "premise_differs": {"zh": "不同资料对此记载不一，分别如下：", "en": "The sources give different years for this:"},
     "level_not": {"zh": "不是{x}。", "en": "No, it is not {x}-level."},
     "clarify_many": {"zh": "你想问的是哪一栋？", "en": "Which building do you mean?"},
     "clarify_none": {"zh": "你想问哪一栋楼？请在问题里说出楼名，或先在目录中选择一栋。", "en": "Which building are you asking about? Name it in your question or pick one from the list first."},
@@ -42,6 +43,7 @@ LABELS = {
     "person": ("相关人物", "the person involved"), "address": ("地址", "an address"), "protection_level": ("保护级别", "a protection level"),
     "listed_year": ("公布时间", "an announcement year"), "national_listing": ("全国重点文物保护单位公布情况", "a national-level listing"),
     "provincial_listing": ("省级文物保护单位批次", "a provincial listing batch"), "collections": ("收藏情况", "collections"), "era_column": ("名录时代栏", "a period entry"), "superlative": ("这类判断", "such a claim"),
+    "reason": ("相关原因", "the reason behind this"),
 }
 TOPICS = {
     "first_brick": ("铺下第一块砖的人", "who laid the first brick"),
@@ -152,6 +154,7 @@ def compose(kb: KB, r: Retrieval) -> Composed:
         return Composed("unknown", lang, claims, citations, suggestions=sugg, reason="conflict")
     if r.facts:
         # premise checks (wrong year / wrong level) before the sourced facts
+        extra_facts: List[Fact] = []
         levels = [f for f in r.facts if f.attribute == "protection_level"]
         if levels and len(r.premise_levels) == 1:
             asked = next(iter(r.premise_levels))
@@ -177,10 +180,18 @@ def compose(kb: KB, r: Retrieval) -> Composed:
             for f in primary:
                 primary_years |= numbers_in(f.value)
             if not (r.premise_years & primary_years):
-                claims.append(conn("premise_wrong"))
+                # the stated year may still appear in another source for this building: then the sources differ
+                alt = [f for f in kb.facts_by_building.get(r.building_id, [])
+                       if f.attribute in ("national_listing", "provincial_listing", "listed_year", "completion_year", "start_year")
+                       and f not in r.facts and r.premise_years & (numbers_in(f.value) | numbers_in(f.statement_zh))]
+                if alt:
+                    claims.append(conn("premise_differs"))
+                    extra_facts = alt
+                else:
+                    claims.append(conn("premise_wrong"))
             elif r.premise_years <= primary_years:
                 claims.append(conn("premise_yes"))
-        for f in r.facts:
+        for f in r.facts + extra_facts:
             claims.append(fact_claim(f))
         status = "direct"
     else:
@@ -191,7 +202,7 @@ def compose(kb: KB, r: Retrieval) -> Composed:
                 for f in group:
                     claims.append(fact_claim(f))
         elif r.missing_attributes:
-            m = r.missing_attributes[-1] if "superlative" in r.missing_attributes or "person" in r.missing_attributes else r.missing_attributes[0]
+            m = r.missing_attributes[-1] if {"superlative", "person", "reason"} & set(r.missing_attributes) else r.missing_attributes[0]
             if m == "superlative":
                 claims.append(conn("superlative", word=r.superlative or ""))
             else:

@@ -53,6 +53,11 @@ def var_dir() -> Path:
 @pytest.fixture(scope="session")
 def server():
     """Real API process on the test port."""
+    import socket
+    with socket.socket() as sk:
+        if sk.connect_ex(("127.0.0.1", TEST_PORT)) == 0:
+            pytest.exit(f"port {TEST_PORT} is already in use (is `scripts/start.sh test` running? stop it with "
+                        f"`scripts/stop.sh test`); refusing to run against a database that is not this test's", returncode=3)
     log = open(_VAR / "api.log", "wb")
     proc = subprocess.Popen([sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", str(TEST_PORT)],
                             cwd=BACKEND, env=os.environ.copy(), stdout=log, stderr=subprocess.STDOUT)

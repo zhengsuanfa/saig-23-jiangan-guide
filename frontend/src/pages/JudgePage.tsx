@@ -98,7 +98,7 @@ const VLABEL: Record<string, string> = { pass: '通过', fail: '失败', needs_r
 const demoHeaders = (token: string | null): Record<string, string> => (token ? { 'X-Demo-Token': token } : {})
 
 async function download(url: string, filename: string, token: string | null) {
-  const blob = await request<Blob>(url, { headers: { ...demoHeaders(token), Accept: '*/*' } })
+  const blob = await request<Blob>(url, { headers: { ...demoHeaders(token), Accept: '*/*' }, blob: true })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
   a.download = filename
@@ -472,7 +472,7 @@ export default function JudgePage() {
       <section id="demo" className="jsec">
         <div className="jsec-head">
           <h2>5 分钟演示剧本</h2>
-          <div className="row gap">
+          <div className="row gap wrap">
             {demo ? (
               <span className="pill ok" data-testid="demo-id">演示 {demo.id} · 对话 {demo.conversations} · 问答 {demo.turns} · 评测 {demo.runs}</span>
             ) : (
@@ -489,7 +489,7 @@ export default function JudgePage() {
           <div className="jconfirm" role="alertdialog" aria-labelledby="rst" data-testid="reset-confirm">
             <b id="rst">确认重置演示 {demoId}？</b>
             <p>只删除本次演示产生的对话、转写、导入材料与评测记录，不影响知识库、其他演示和任何真实用户数据。此操作不可撤销。</p>
-            <div className="row gap">
+            <div className="row gap wrap">
               <button className="btn primary danger" onClick={doReset} disabled={busy === 'reset'} data-testid="reset-confirm-ok">确认重置</button>
               <button className="btn ghost" onClick={() => setConfirmReset(false)}>取消</button>
             </div>

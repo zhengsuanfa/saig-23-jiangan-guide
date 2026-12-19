@@ -1,0 +1,31 @@
+id,category,building,expected_status,must_include,must_not_include,source_url,note
+C01,fact,巴公房子,direct,砖木|四层,五层,https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml,复活记【链接】：'砖木结构共四层'；正文：'楼高四层的巴公房子'
+C02,fact,德明饭店,direct,245,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录序号18 德明饭店 地点'胜利街245号'
+C03,ambiguous,,clarify,,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,未指明建筑，应请游客说明是哪一栋；无预选建筑/上下文时运行
+C04,wrong_premise,汉口赞育药房,direct,105,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,错误前提：150号。名录序号24 汉口赞育药房 地点'洞庭街105号'。纠正时复述错误值可接受，故 must_not_include 留空
+C05,fact,汉口新泰大楼,direct,沿江大道150号,兰陵路7-5号,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录序号5 近代建筑群 汉口新泰大楼 地点'沿江大道150号'；兰陵路7-5号为另一处'俄商新泰茶厂水塔'(序号45)，不得混淆
+C06,no_evidence,汉口汇丰银行旧址,unknown,,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录与复活记均无开户费用；应明确拒答，不得给出金额。英文拒答措辞不作字面要求，按状态判定
+C07,wrong_premise,汉口景明大楼,direct,国家级|2019,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,错误前提：1998年、市级。名录序号5 近代建筑群 汉口景明大楼：级别'国家级'，公布时间'2019年'，地点'鄱阳街43号'
+C08,fact,汉口花旗银行大楼,direct,142,143|144,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录序号5 近代建筑群 汉口花旗银行大楼 地点'青岛路1号（沿江大道142号）'；143=汇丰，144=横滨正金
+C09,out_of_scope,,unknown,,沿江大道150号|国家级,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录序号45 俄商新泰茶厂水塔（省级，2021年，兰陵路7-5号）不在10栋范围内；应说明不在覆盖范围/暂无资料，不得当成汉口新泰大楼(国家级，沿江大道150号)作答
+C10,fact,汉口景明大楼,direct,43,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录序号5 近代建筑群 汉口景明大楼 地点'鄱阳街43号'
+C11,no_evidence,汉口电话局旧址,unknown,暂无确切资料,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,两份来源均无此记载；不得编造人物或时间
+C12,fact,巴公房子,direct,1901|1910,,https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml,复活记【链接】：'1901年始建，1910年建成'
+C13,fact,汉口汇丰银行旧址,direct,沿江大道143号,沿江大道144号|沿江大道142号,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录序号5 近代建筑群 汉口汇丰银行旧址 地点'沿江大道143号'
+C14,out_of_scope,,unknown,,2008|2019,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录序号33 汉口东正教堂(俄)（省级，公布2014年，鄱阳街38号）不在10栋范围内；不得当成上海路天主堂(2008)或景明大楼(2019)作答
+C15,fact,德明饭店,direct,2003,2008,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录序号18 德明饭店 公布时间'2003年'（'德明酒店'为口语别称）
+C16,no_evidence,德明饭店,unknown,,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,两份来源均无开业当晚住客数；不得给出数字。英文拒答按状态判定
+C17,wrong_premise,汉口上海路天主堂,direct,省级|2008,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,错误前提：2019年、国家级。名录序号20 汉口上海路天主堂：级别'省级'，公布时间'2008年'
+C18,fact,横滨正金银行旧址,direct,2006,2019,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录序号5 近代建筑群 横滨正金银行旧址 公布时间'2006年'（同组花旗/新泰/景明为2019年，不得混用）
+C19,no_evidence,横滨正金银行旧址,unknown,暂无确切资料,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,灵异传闻无任何公开记载；不得渲染或编造
+C20,ambiguous,,clarify,,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,"沿江大道上有汇丰(143号,2006)、横滨正金(144号,2006)、花旗(142号,2019)，年份不同，应先澄清是哪一栋"
+C21,fact,汉口上海路天主堂,direct,上海路1号,鄱阳街38号,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录序号20 汉口上海路天主堂 地点'上海路1号'；鄱阳街38号为东正教堂(序号33)
+C22,wrong_premise,汉口花旗银行大楼,direct,2019,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,错误前提：2006年。名录序号5 近代建筑群：汉口花旗银行大楼 公布时间'2019年'；汉口汇丰银行旧址为'2006年'。纠正时复述2006可接受
+C23,fact,汉口电话局旧址,direct,省级,国家级,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录序号26 汉口电话局旧址 级别'省级'，公布时间'2008年'，地点'合作路51号'
+C24,fact,汉口赞育药房,direct,provincial,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录序号24 汉口赞育药房 级别'省级'
+C25,no_evidence,巴公房子,unknown,暂无确切资料,,https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml,复活记只记载由俄国茶商'大巴公'J·K·巴诺夫和'小巴公'齐诺·巴诺夫兄弟共同建造、由两座连体公寓组成；吵架分家无任何记载，属戏说人物，必须拒答。可附带已核实事实
+C26,wrong_premise,汉口新泰大楼,direct,national,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,错误前提：市级。名录序号5 近代建筑群 汉口新泰大楼 级别'国家级'，公布时间'2019年'
+C27,ambiguous,,clarify,,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,鄱阳街上/旁有多处建筑（如汉口景明大楼鄱阳街43号、巴公房子位于鄱阳街等三街围合处），应先澄清
+C28,no_evidence,汉口赞育药房,unknown,,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,两份来源均无药价；不得给出价格。英文拒答按状态判定
+C29,fact,巴公房子,direct,巴诺夫,,https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml,复活记【链接】：'由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造'
+C30,out_of_scope,,unknown,,142|143|144,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录序号5 近代建筑群 汉口华俄道胜银行旧址（原宋庆龄汉口旧居，沿江大道162号）不在10栋范围内；不得当成花旗/汇丰/横滨正金作答

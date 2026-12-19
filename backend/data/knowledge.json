@@ -1,5 +1,5 @@
 {
- "kb_version": "kb-4ed8dc010086",
+ "kb_version": "kb-1437f37d5c8f",
  "built_on": "2026-12-19",
  "note": "英文名称为检索别名，不是官方译名。地址、级别、公布时间、时代均按名录原栏位分别存储；“时代”栏不等于建成年份。",
  "sources": [
@@ -4423,20 +4423,28 @@
    "name": "八七会议会址",
    "match": [
     "八七会议",
-    "八七会议会址"
+    "八七会议会址",
+    "august 7th meeting",
+    "august 7 meeting",
+    "august seventh meeting"
    ]
   },
   {
    "name": "大智门火车站候车厅",
    "match": [
-    "大智门火车站候车厅"
+    "大智门火车站候车厅",
+    "dazhimen railway station",
+    "dazhimen station",
+    "tachimen station"
    ]
   },
   {
    "name": "詹天佑故居",
    "match": [
     "詹天佑",
-    "詹天佑故居"
+    "詹天佑故居",
+    "zhan tianyou",
+    "jeme tien yow"
    ]
   },
   {
@@ -4454,7 +4462,8 @@
     "德国领事馆",
     "德国领事馆旧址",
     "汉口德国领事馆",
-    "汉口德国领事馆旧址"
+    "汉口德国领事馆旧址",
+    "german consulate"
    ]
   },
   {
@@ -4463,7 +4472,11 @@
     "华俄道胜银行",
     "华俄道胜银行旧址",
     "汉口华俄道胜银行",
-    "汉口华俄道胜银行旧址"
+    "汉口华俄道胜银行旧址",
+    "russo-asiatic bank",
+    "russo asiatic bank",
+    "russo-chinese bank",
+    "russo chinese bank"
    ]
   },
   {
@@ -4474,7 +4487,9 @@
     "电灯公司",
     "电灯公司旧址",
     "英商电灯公司",
-    "英商电灯公司旧址"
+    "英商电灯公司旧址",
+    "electric light company",
+    "electric lighting company"
    ]
   },
   {
@@ -4503,7 +4518,9 @@
   {
    "name": "古德寺",
    "match": [
-    "古德寺"
+    "古德寺",
+    "gude temple",
+    "guide temple"
    ]
   },
   {
@@ -4534,7 +4551,9 @@
   {
    "name": "苏联空军志愿队烈士墓",
    "match": [
-    "苏联空军志愿队烈士墓"
+    "苏联空军志愿队烈士墓",
+    "soviet volunteer air force",
+    "soviet aviators"
    ]
   },
   {
@@ -4547,20 +4566,27 @@
   {
    "name": "辛亥首义烈士公墓",
    "match": [
-    "辛亥首义烈士公墓"
+    "辛亥首义烈士公墓",
+    "xinhai revolution martyrs",
+    "1911 revolution martyrs"
    ]
   },
   {
    "name": "二七烈士纪念碑",
    "match": [
-    "二七烈士纪念碑"
+    "二七烈士纪念碑",
+    "february 7th martyrs",
+    "february 7 martyrs",
+    "feb 7 martyrs"
    ]
   },
   {
    "name": "史沫特莱旧居",
    "match": [
     "史沫特莱",
-    "史沫特莱旧居"
+    "史沫特莱旧居",
+    "agnes smedley",
+    "smedley"
    ]
   },
   {
@@ -4569,7 +4595,9 @@
     "汉口麦加利银行",
     "汉口麦加利银行大楼",
     "麦加利银行",
-    "麦加利银行大楼"
+    "麦加利银行大楼",
+    "chartered bank",
+    "standard chartered"
    ]
   },
   {
@@ -4578,7 +4606,10 @@
     "汉口美国领事馆",
     "汉口美国领事馆旧址",
     "美国领事馆",
-    "美国领事馆旧址"
+    "美国领事馆旧址",
+    "american consulate",
+    "us consulate",
+    "u.s. consulate"
    ]
   },
   {
@@ -4589,7 +4620,10 @@
     "汉口英商和利冰厂",
     "汉口英商和利冰厂旧址",
     "英商和利冰厂",
-    "英商和利冰厂旧址"
+    "英商和利冰厂旧址",
+    "ice factory",
+    "ice works",
+    "ice plant"
    ]
   },
   {
@@ -4598,7 +4632,9 @@
     "汉口美国海军青年会",
     "汉口美国海军青年会旧址",
     "美国海军青年会",
-    "美国海军青年会旧址"
+    "美国海军青年会旧址",
+    "navy ymca",
+    "ymca"
    ]
   },
   {
@@ -4614,7 +4650,8 @@
     "交通银行",
     "交通银行旧址",
     "汉口交通银行",
-    "汉口交通银行旧址"
+    "汉口交通银行旧址",
+    "bank of communications"
    ]
   },
   {
@@ -4623,7 +4660,9 @@
     "平汉铁路局",
     "平汉铁路局旧址",
     "汉口平汉铁路局",
-    "汉口平汉铁路局旧址"
+    "汉口平汉铁路局旧址",
+    "pinghan railway",
+    "peking-hankow railway"
    ]
   },
   {
@@ -4632,7 +4671,11 @@
     "汉口盐业银行",
     "汉口盐业银行大楼",
     "盐业银行",
-    "盐业银行大楼"
+    "盐业银行大楼",
+    "yien yieh bank",
+    "yienyieh bank",
+    "salt industry bank",
+    "salt bank"
    ]
   },
   {
@@ -4641,7 +4684,9 @@
     "商业银行",
     "商业银行大楼",
     "汉口商业银行",
-    "汉口商业银行大楼"
+    "汉口商业银行大楼",
+    "commercial bank of hankou",
+    "hankou commercial bank"
    ]
   },
   {
@@ -4655,28 +4700,36 @@
    "name": "武汉防汛纪念碑",
    "match": [
     "武汉防汛纪念碑",
-    "防汛纪念碑"
+    "防汛纪念碑",
+    "flood control monument",
+    "flood memorial",
+    "flood monument"
    ]
   },
   {
    "name": "汉口东正教堂",
    "match": [
     "东正教堂",
-    "汉口东正教堂"
+    "汉口东正教堂",
+    "orthodox church",
+    "orthodox cathedral",
+    "russian church"
    ]
   },
   {
    "name": "亚细亚火油公司汉口分公司旧址",
    "match": [
     "亚细亚火油公司汉口分公司",
-    "亚细亚火油公司汉口分公司旧址"
+    "亚细亚火油公司汉口分公司旧址",
+    "asiatic petroleum"
    ]
   },
   {
    "name": "中国银行汉口分行旧址",
    "match": [
     "中国银行汉口分行",
-    "中国银行汉口分行旧址"
+    "中国银行汉口分行旧址",
+    "bank of china"
    ]
   },
   {
@@ -4684,21 +4737,27 @@
    "match": [
     "中国实业银行",
     "中国实业银行大楼",
-    "中国实业银行大楼旧址"
+    "中国实业银行大楼旧址",
+    "national industrial bank"
    ]
   },
   {
    "name": "上海银行汉口分行旧址",
    "match": [
     "上海银行汉口分行",
-    "上海银行汉口分行旧址"
+    "上海银行汉口分行旧址",
+    "shanghai commercial and savings bank",
+    "bank of shanghai"
    ]
   },
   {
    "name": "西商赛马场俱乐部旧址",
    "match": [
     "西商赛马场俱乐部",
-    "西商赛马场俱乐部旧址"
+    "西商赛马场俱乐部旧址",
+    "race club",
+    "racecourse club",
+    "race course club"
    ]
   },
   {
@@ -4721,7 +4780,9 @@
     "国民政府外交部",
     "国民政府外交部旧址",
     "汉口国民政府外交部",
-    "汉口国民政府外交部旧址"
+    "汉口国民政府外交部旧址",
+    "foreign ministry",
+    "ministry of foreign affairs"
    ]
   },
   {
@@ -4744,7 +4805,10 @@
     "俄商新泰茶厂",
     "俄商新泰茶厂水塔",
     "新泰茶厂",
-    "新泰茶厂水塔"
+    "新泰茶厂水塔",
+    "xintai tea factory",
+    "tea factory water tower",
+    "tea factory"
    ]
   },
   {
@@ -4789,7 +4853,9 @@
     "日清洋行",
     "日清洋行大楼",
     "汉口日清洋行",
-    "汉口日清洋行大楼"
+    "汉口日清洋行大楼",
+    "nisshin kisen",
+    "nisshin"
    ]
   },
   {
@@ -4798,7 +4864,8 @@
     "汉口美最时洋行",
     "汉口美最时洋行大楼",
     "美最时洋行",
-    "美最时洋行大楼"
+    "美最时洋行大楼",
+    "melchers"
    ]
   },
   {
@@ -4807,7 +4874,8 @@
     "汉口西门子洋行",
     "汉口西门子洋行旧址",
     "西门子洋行",
-    "西门子洋行旧址"
+    "西门子洋行旧址",
+    "siemens"
    ]
   },
   {
@@ -4821,7 +4889,11 @@
    "name": "东方汇理银行汉口支行旧址",
    "match": [
     "东方汇理银行汉口支行",
-    "东方汇理银行汉口支行旧址"
+    "东方汇理银行汉口支行旧址",
+    "banque de l'indochine",
+    "banque de l indochine",
+    "bank of indochina",
+    "indochina bank"
    ]
   },
   {
@@ -4848,7 +4920,10 @@
    "name": "汉口碉堡群",
    "match": [
     "汉口碉堡群",
-    "碉堡群"
+    "碉堡群",
+    "blockhouses",
+    "pillboxes",
+    "pillbox"
    ]
   },
   {
@@ -4857,13 +4932,17 @@
     "华商总会",
     "华商总会旧址",
     "汉口华商总会",
-    "汉口华商总会旧址"
+    "汉口华商总会旧址",
+    "chinese chamber of commerce",
+    "chinese merchants association"
    ]
   },
   {
    "name": "武汉剧院",
    "match": [
-    "武汉剧院"
+    "武汉剧院",
+    "wuhan theatre",
+    "wuhan theater"
    ]
   },
   {

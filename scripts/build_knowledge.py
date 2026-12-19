@@ -329,6 +329,47 @@ OTHER_LISTED = ['八七会议会址', '大智门火车站候车厅', '詹天佑�
                 '珞珈山街住宅区', '汉口碉堡群', '汉口华商总会旧址', '武汉剧院', '武汉卫戍司令部军法处旧址']
 
 
+# English SEARCH names for other listed sites (not official translations): only used to recognise that a visitor is asking
+# about a site outside the 10, so it is never answered with one of our buildings' facts.
+OTHER_LISTED_EN = {
+    '八七会议会址': ['august 7th meeting', 'august 7 meeting', 'august seventh meeting'],
+    '大智门火车站候车厅': ['dazhimen railway station', 'dazhimen station', 'tachimen station'],
+    '詹天佑故居': ['zhan tianyou', 'jeme tien yow'],
+    '汉口德国领事馆旧址': ['german consulate'],
+    '汉口华俄道胜银行旧址': ['russo-asiatic bank', 'russo asiatic bank', 'russo-chinese bank', 'russo chinese bank'],
+    '汉口英商电灯公司旧址': ['electric light company', 'electric lighting company'],
+    '古德寺': ['gude temple', 'guide temple'],
+    '苏联空军志愿队烈士墓': ['soviet volunteer air force', 'soviet aviators'],
+    '辛亥首义烈士公墓': ['xinhai revolution martyrs', '1911 revolution martyrs'],
+    '二七烈士纪念碑': ['february 7th martyrs', 'february 7 martyrs', 'feb 7 martyrs'],
+    '史沫特莱旧居': ['agnes smedley', 'smedley'],
+    '汉口麦加利银行大楼': ['chartered bank', 'standard chartered'],
+    '汉口美国领事馆旧址': ['american consulate', 'us consulate', 'u.s. consulate'],
+    '汉口英商和利冰厂旧址': ['ice factory', 'ice works', 'ice plant'],
+    '汉口美国海军青年会旧址': ['navy ymca', 'ymca'],
+    '汉口交通银行旧址': ['bank of communications'],
+    '汉口平汉铁路局旧址': ['pinghan railway', 'peking-hankow railway'],
+    '汉口盐业银行大楼': ['yien yieh bank', 'yienyieh bank', 'salt industry bank', 'salt bank'],
+    '汉口商业银行大楼': ['commercial bank of hankou', 'hankou commercial bank'],
+    '武汉防汛纪念碑': ['flood control monument', 'flood memorial', 'flood monument'],
+    '汉口东正教堂': ['orthodox church', 'orthodox cathedral', 'russian church'],
+    '亚细亚火油公司汉口分公司旧址': ['asiatic petroleum'],
+    '中国银行汉口分行旧址': ['bank of china'],
+    '中国实业银行大楼旧址': ['national industrial bank'],
+    '上海银行汉口分行旧址': ['shanghai commercial and savings bank', 'bank of shanghai'],
+    '西商赛马场俱乐部旧址': ['race club', 'racecourse club', 'race course club'],
+    '汉口国民政府外交部旧址': ['foreign ministry', 'ministry of foreign affairs'],
+    '汉口日清洋行大楼': ['nisshin kisen', 'nisshin'],
+    '汉口美最时洋行大楼': ['melchers'],
+    '汉口西门子洋行旧址': ['siemens'],
+    '东方汇理银行汉口支行旧址': ["banque de l'indochine", 'banque de l indochine', 'bank of indochina', 'indochina bank'],
+    '汉口华商总会旧址': ['chinese chamber of commerce', 'chinese merchants association'],
+    '武汉剧院': ['wuhan theatre', 'wuhan theater'],
+    '汉口碉堡群': ['blockhouses', 'pillboxes', 'pillbox'],
+    '俄商新泰茶厂水塔': ['xintai tea factory', 'tea factory water tower', 'tea factory'],
+}
+
+
 def short_forms(name: str):
     """Shortened spellings of another listed site, so "新泰茶厂" is recognised as that site and not as 新泰大楼."""
     out = {name}
@@ -388,7 +429,7 @@ def main() -> int:
         print("\n".join(errors), file=sys.stderr)
         return 1
 
-    kb_version = "kb-" + sha(json.dumps([SOURCES, evidence, facts, OTHER_LISTED, BUILDINGS], ensure_ascii=False, sort_keys=True))[:12]
+    kb_version = "kb-" + sha(json.dumps([SOURCES, evidence, facts, OTHER_LISTED, OTHER_LISTED_EN, BUILDINGS], ensure_ascii=False, sort_keys=True))[:12]
     out = {
         "kb_version": kb_version,
         "built_on": date.today().isoformat(),
@@ -404,7 +445,7 @@ def main() -> int:
         ],
         "facts": facts,
         "narrations": narrations,
-        "other_listed_sites": [{"name": n, "match": short_forms(n)} for n in OTHER_LISTED],
+        "other_listed_sites": [{"name": n, "match": short_forms(n) + OTHER_LISTED_EN.get(n, [])} for n in OTHER_LISTED],
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

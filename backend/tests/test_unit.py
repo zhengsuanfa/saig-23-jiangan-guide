@@ -181,3 +181,47 @@ def test_U21_protection_status_wording(kb):
 def test_U22_english_named_site_outside_scope(kb):
     r, c = _ask(kb, "When was the British Consulate in Hankou built?", lang="en")
     assert r.out_of_scope and c.status == "unknown" and not c.citations
+
+
+# regressions from the second independent blind set (reworded, other buildings where possible)
+def test_U23_english_name_of_other_listed_site_is_out_of_scope(kb):
+    for q in ("When was the old Orthodox church built?", "Where is the Chartered Bank building?", "How tall is the Bank of China branch?"):
+        r, c = _ask(kb, q, lang="en")
+        assert r.out_of_scope and c.status == "unknown" and not c.citations, q
+
+
+def test_U24_one_letter_misspelling_of_a_name(kb):
+    r, c = _ask(kb, "Where is the Yokohamma Specie bank?", lang="en")
+    assert r.building_id == "yokohama" and c.status == "direct"
+    r, c = _ask(kb, "When was the Jingmin Building listed?", lang="en")
+    assert r.building_id in ("jingming", None)  # 'jingmin' is 1 edit from 'jingming' -> fixed
+
+
+def test_U25_house_number_wording(kb):
+    _, c = _ask(kb, "赞育药房是几号？")
+    assert c.status == "direct" and "洞庭街105号" in " ".join(cl.text for cl in c.claims)
+    _, c = _ask(kb, "What number is the HSBC building on Yanjiang Avenue?", lang="en")
+    assert c.status == "direct" and "143" in " ".join(cl.text for cl in c.claims)
+
+
+def test_U26_comparison_mention_is_not_a_second_subject(kb):
+    r, c = _ask(kb, "Was the Xintai Building listed in the same year as HSBC?", lang="en")
+    assert r.building_id == "xintai" and c.status == "direct"
+    r, _ = _ask(kb, "德明饭店和汇丰银行一样是国家级吗？")
+    assert r.building_id == "deming"
+
+
+def test_U27_why_questions_without_a_recorded_reason_are_refused(kb):
+    _, c = _ask(kb, "为什么德明饭店要建在胜利街？")
+    assert c.status == "unknown" and "暂无确切资料" in c.claims[0].text
+
+
+def test_U28_premise_year_found_in_another_source_is_reported_as_disagreement(kb):
+    _, c = _ask(kb, "Was the Citibank building listed in 2006?", lang="en")
+    t = " ".join(cl.text for cl in c.claims)
+    assert c.status == "direct" and "different years" in t and "2019" in t and "2006" in t
+
+
+def test_U29_whose_family_built(kb):
+    r, c = _ask(kb, "巴公房子是谁家修的？")
+    assert c.status == "direct" and all(f.attribute == "builder" for f in r.facts)

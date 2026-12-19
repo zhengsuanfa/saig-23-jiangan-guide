@@ -14,18 +14,20 @@ from .textnorm import compact, norm, years_in
 
 # attribute -> (zh cues, en cues). Matching: zh = substring of compacted question, en = whole words/phrases.
 LEXICON: Dict[str, Tuple[List[str], List[str]]] = {
-    "address": (["地址", "地点", "在哪", "位于", "哪条街", "哪条路", "门牌", "位置", "什么地方", "哪个路口", "坐落"],
-                ["address", "where", "located", "location", "which street", "what street", "which road", "situated"]),
+    "address": (["地址", "地点", "在哪", "位于", "哪条街", "哪条路", "门牌", "位置", "什么地方", "哪个路口", "坐落", "几号", "多少号"],
+                ["address", "where", "located", "location", "which street", "what street", "which road", "situated", "what number",
+                 "which number", "house number", "street number"]),
     "protection_level": (["级别", "国家级", "省级", "市级", "国保", "省保", "市保", "文物保护单位", "文保单位", "保护单位", "哪一级", "什么级"],
                          ["national level", "provincial level", "municipal level", "national or provincial", "provincial or national",
                           "protection level", "level of protection", "heritage level", "protected at", "national", "provincial", "level",
                           "protection status", "heritage status", "protected status", "heritage protection", "listed status"]),
-    "listed_year": (["公布时间", "哪年公布", "哪一年公布", "被公布", "公布为", "列为文物", "成为文物", "定为文物", "公布于"],
+    "listed_year": (["公布时间", "哪年公布", "哪一年公布", "被公布", "公布为", "列为文物", "成为文物", "定为文物", "公布于", "公布", "列进", "列入", "纳入"],
                     ["listed", "designated", "announced", "become a protected", "became a protected", "listing year", "announcement year"]),
     "era_column": (["时代栏", "时代", "名录年代"], ["period column", "period", "era"]),
     "completion_year": (["建成", "竣工", "落成", "完工", "建于", "哪年建", "哪一年建", "什么时候建", "何时建", "建造年代", "建造年份", "修建于",
                          "哪年盖", "什么时候盖", "建好", "哪年修", "多少年历史", "多老", "年代"],
-                        ["completed", "completion", "built", "finished", "constructed", "how old", "construction year", "year of construction", "erected"]),
+                        ["completed", "completion", "built", "finished", "constructed", "how old", "construction year", "year of construction", "erected",
+                         "done", "complete"]),
     "start_year": (["始建", "开工", "开始建", "动工", "开始修"],
                    ["start construction", "construction start", "construction began", "began construction", "begin", "began", "started", "start"]),
     "floors": (["几层", "层数", "多少层", "楼高", "多高", "几楼", "有几层"],
@@ -66,8 +68,9 @@ ASK_TYPES = {
     "when": (["哪年", "哪一年", "什么时候", "何时", "哪个年代", "哪一天", "哪天", "几月", "何年"], ["when", "what year", "which year", "what date", "which day", "what day"]),
     "howmany": (["几", "多少"], ["how many", "how much", "number of"]),
     "where": (["哪里", "哪儿", "在哪", "什么地方"], ["where"]),
+    "why": (["为什么", "为何", "因为", "由于", "原因", "怎么会", "缘故", "缘由"], ["why", "because", "reason", "due to", "what caused"]),
 }
-TYPE_FOR_ASK = {"who": {"person"}, "when": {"year"}, "howmany": {"count"}, "where": {"address"}}
+TYPE_FOR_ASK = {"who": {"person"}, "when": {"year"}, "howmany": {"count"}, "where": {"address"}, "why": {"reason"}}
 OVERVIEW = (["介绍", "讲讲", "讲一下", "说说", "简介", "概况", "了解一下", "有什么故事", "什么来历", "的历史", "是什么地方", "有什么特别", "讲解"],
             ["tell me about", "introduce", "introduction", "overview", "history of", "story of", "about this", "what is special", "what is it", "what is this", "describe"])
 FOLLOWUP = (["呢", "那么", "那", "也是"], ["what about", "how about", "and the", "and for", "same for"])
@@ -77,6 +80,10 @@ GENERIC_CATEGORY = {  # an ambiguous category word -> buildings it could mean (s
     "银行": ["citibank", "hsbc", "yokohama"], "bank": ["citibank", "hsbc", "yokohama"],
     "大楼": ["jingming", "xintai", "citibank"],
 }
+# "X ... together with Y": Y is only a comparison, X is the building asked about
+COMPARE_EN = re.compile(r"(?:together with|along with|as well as|same(?: [a-z]+)? as|compared (?:with|to))\s+(?:the\s+)?$")
+COMPARE_ZH = re.compile(r"(?:和|跟|与|同|像)$")
+COMPARE_ZH_AFTER = re.compile(r"^(?:一起|一样|同时|同一年|同年|一同)")
 # questions whose only honest answer is "no reliable information": over-specific or invitation to invent.
 OVERSPECIFIC: List[Tuple[List[str], List[str], str]] = [
     (["第一块砖", "首块砖", "头一块砖"], ["first brick"], "first_brick"),
@@ -153,9 +160,50 @@ class Retrieval:
         }
 
 
+def _one_edit(a: str, b: str) -> bool:
+    """True if a and b differ by exactly one insertion, deletion, substitution or adjacent transposition."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        diff = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1 and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
+    if len(a) > len(b):
+        a, b = b, a
+    return any(b[:i] + b[i + 1:] == a for i in range(len(b)))
+
+
+_VOCAB: Dict[str, Dict[str, str]] = {}
+
+
+def _spelling_fix(kb: KB, qn: str) -> str:
+    """Correct one-letter misspellings of distinctive English name words ("yokohoma" -> "yokohama").
+    Only words of 6+ letters that belong to exactly one building's aliases are candidates."""
+    vocab = _VOCAB.get(kb.version)
+    if vocab is None:
+        owners: Dict[str, set] = {}
+        for a_norm, bid, lang, _ in kb.aliases:
+            if lang == "en":
+                for w in re.findall(r"[a-z]+", a_norm):
+                    owners.setdefault(w, set()).add(bid)
+        other_words = {w for o, _ in kb.other_sites for w in re.findall(r"[a-z]+", o)}
+        vocab = {w: next(iter(b)) for w, b in owners.items() if len(w) >= 6 and len(b) == 1 and w not in other_words}
+        _VOCAB.clear()
+        _VOCAB[kb.version] = vocab
+    known = set(vocab) | {w for a, _, lang, _ in kb.aliases if lang == "en" for w in a.split()}
+
+    def fix(m: re.Match) -> str:
+        w = m.group(0)
+        if len(w) < 6 or w in known:
+            return w
+        hits = [v for v in vocab if v[0] == w[0] and _one_edit(w, v)]
+        return hits[0] if len(hits) == 1 else w
+
+    return re.sub(r"[a-z]+", fix, qn)
+
+
 def find_buildings(kb: KB, question: str) -> Tuple[List[dict], Optional[str], List[str]]:
     """Return (specific mentions, out-of-scope site name, generic-category candidates)."""
-    qn = norm(question)
+    qn = _spelling_fix(kb, norm(question))
     qc = qn.replace(" ", "")
     spans: List[Tuple[int, int, str, str, str]] = []   # start, end, kind, id/name, alias
     for a_norm, bid, lang, alias in kb.aliases:
@@ -167,9 +215,13 @@ def find_buildings(kb: KB, question: str) -> Tuple[List[dict], Optional[str], Li
             for m in re.finditer(r"(?<![a-z])" + re.escape(a_norm) + r"(?![a-z])", qn):
                 spans.append((m.start(), m.end(), "en", bid, alias))
     for o_norm, name in kb.other_sites:
-        o = o_norm.replace(" ", "")
-        for m in re.finditer(re.escape(o), qc):
-            spans.append((m.start(), m.end(), "zh", "__other__:" + name, name))
+        if re.search(r"[\u3400-\u9fff]", o_norm):
+            o = o_norm.replace(" ", "")
+            for m in re.finditer(re.escape(o), qc):
+                spans.append((m.start(), m.end(), "zh", "__other__:" + name, name))
+        else:
+            for m in re.finditer(r"(?<![a-z])" + re.escape(o_norm) + r"(?![a-z])", qn):
+                spans.append((m.start(), m.end(), "en", "__other__:" + name, f"{o_norm} / {name}"))
     # longest match wins within each script; overlapping shorter matches are dropped
     accepted: List[Tuple[int, int, str, str, str]] = []
     for sp in sorted(spans, key=lambda s: (-(s[1] - s[0]), s[0])):
@@ -178,9 +230,21 @@ def find_buildings(kb: KB, question: str) -> Tuple[List[dict], Optional[str], Li
         accepted.append(sp)
     mentions, seen = [], set()
     other = None
+    ours = [sp for sp in accepted if not sp[3].startswith("__other__:")]
+    if len({sp[3] for sp in ours}) > 1:
+        # drop buildings that are only named as a comparison ("... together with HSBC", "和汇丰一起")
+        def compared(sp):
+            src = qn if sp[2] == "en" else qc
+            if sp[2] == "en":
+                return bool(COMPARE_EN.search(src[:sp[0]]))
+            # zh: only "和/跟/与 Y 一样/一起/同时 …" marks Y as a comparison; "A和B哪个…" asks about both
+            return bool(COMPARE_ZH.search(src[:sp[0]])) and bool(COMPARE_ZH_AFTER.search(src[sp[1]:]))
+        keep = [sp for sp in ours if not compared(sp)]
+        if keep and len({sp[3] for sp in keep}) == 1:
+            accepted = [sp for sp in accepted if sp in keep or sp[3].startswith("__other__:")]
     for sp in sorted(accepted, key=lambda s: s[0]):
         if sp[3].startswith("__other__:"):
-            other = other or sp[3].split(":", 1)[1]
+            other = other or sp[4]
             continue
         if sp[3] not in seen:
             seen.add(sp[3])
@@ -277,7 +341,7 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
             scored.append((attr, float(score), hits))
     # disambiguate overlapping cue families
     names = {a for a, _, _ in scored}
-    if "who" in r.asks and "builder" not in names and (re.search(r"(?<![a-z])(built|build|constructed|erected)(?![a-z])", qn) or "建" in qc):
+    if "who" in r.asks and "builder" not in names and (re.search(r"(?<![a-z])(built|build|constructed|erected)(?![a-z])", qn) or any(c in qc for c in ("建", "盖", "造", "修"))):
         scored = [s for s in scored if s[0] not in ("completion_year", "start_year")] + [("builder", 6.0, ["who+built"])]
         names = {a for a, _, _ in scored}
     if r.premise_address and not ({"address"} & names):
@@ -297,8 +361,8 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
     if "protection_level" in names and "listed_year" in names and not (r.asks & {"when"} or r.premise_years):
         scored = [s for s in scored if s[0] != "listed_year"]
     if "listed_year" in names and (r.asks & {"when"} or r.premise_years):
-        scored = [s for s in scored if s[0] not in ("protection_level", "completion_year")] if any(
-            s[0] == "listed_year" for s in scored) else scored
+        drop = ("completion_year",) if r.premise_levels else ("protection_level", "completion_year")
+        scored = [s for s in scored if s[0] not in drop] if any(s[0] == "listed_year" for s in scored) else scored
     if "era_column" in names and "completion_year" in names and not any(c in qc for c in ("时代", "period", "era")):
         scored = [s for s in scored if s[0] != "era_column"]
     if "two_parts" in names and "builder" in names and r.asks & {"who"}:
@@ -363,7 +427,10 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
         for a in r.asks:
             needed |= TYPE_FOR_ASK.get(a, set())
         have = {f.answer_type for f in r.facts}
-        if "who" in r.asks and "person" not in have:
+        if "why" in r.asks and "reason" not in have:
+            r.missing_attributes.append("reason")
+            r.related, r.facts = r.facts, []
+        elif "who" in r.asks and "person" not in have:
             r.missing_attributes.append("person")
             r.related, r.facts = r.facts, []
         elif "who" in r.asks:
