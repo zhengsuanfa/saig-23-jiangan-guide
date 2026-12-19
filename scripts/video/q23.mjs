@@ -82,16 +82,14 @@ must(/launch api .*uvicorn" app\.main:app/.test(startSh) && /launch worker .* -m
 const N = {
   p1: '这是江岸听街，参赛第 23 题：江岸老街故事讲解智能体。',
   p2: '游客站在老房子前，想听一个靠谱的故事。我们只用公开的地方志、文保公告和政府网页，每句史实都标出处；没把握，就说“暂无确切资料”。',
-  f1: '这是本地项目目录。前端在 frontend，用 React 和 TypeScript 写成，五个主画面都在 pages 里。',
-  f2: '后端在 {backend/app|backend 下的 app}，FastAPI 提供接口；检索、问答、语音、评测各是一个模块。',
+  f1: '这是本地项目目录：前端在 frontend，用 React 和 TypeScript；后端在 {backend/app|backend 下的 app}，用 FastAPI。',
   f3: `{backend/data|backend 下的 data} 是知识库：${nSrc} 个公开来源、${nEv} 段逐字摘录、${nFact} 条事实，每条事实都挂着证据。`,
-  f4: `数据库是 SQLite，${migrations.length} 个迁移建表，右边是这次录制用的真实库；启动只要一条 {scripts/start.sh|scripts 下的 start 点 sh}。`,
+  f4: `数据库是 SQLite，${migrations.length} 个迁移建表；启动只要一条 {scripts/start.sh|scripts 下的 start 点 sh}。`,
   c1: '再看代码。前端所有请求都经过 {api.ts|api 点 ts}：提问就是一次 {POST /api/v1/questions|POST 请求，发到 questions 接口}，带幂等键，超时会重试。',
-  c2: '后端路由先限流、校验，再交给 {qa.ask|qa 点 ask}：先在可信来源里检索，再生成回答，逐句核对能不能追溯到证据。',
-  c3: '对话和引用写进 SQLite，再把回答、引用编号和出处一起返回。前端从不直连数据库，读写都经过后端接口。',
+  c2: '后端先限流、校验，再交给 {qa.ask|qa 点 ask}：检索可信来源、生成回答、逐句核对证据，写进 SQLite，连同出处一起返回。',
   g1: `代码用 Git 管理，这是本地的 git log，最新提交 {${SHORT}|在这里}。`,
   g2: `{GitHub 公开仓库 ${BRANCH} 分支的最新提交也是 ${SHORT}，和本地一致。|GitHub 公开仓库工作分支的最新提交，和本地是同一个编号。}`,
-  m1: '下面是完整演示：真实后端、真实 SAIG 大模型、豆包语音合成和本机语音识别，都在这台电脑上现场运行。',
+  m1: '下面是完整演示：后端、模型和语音都在现场真实运行。',
   d1: '评分点一，十栋老建筑的问答。首页列出十栋楼；图片都标着“AI 建筑示意”，不当历史照片用。',
   d2: '输入英文 Yokohama，也能找到横滨正金银行旧址；英文只是检索别名，不是官方译名。',
   n1: '打开巴公房子的讲解。声音由豆包语音合成，文字随声音同步，我们听几秒原声。',
@@ -101,8 +99,8 @@ const N = {
   a2: '这里的麦克风输入，是一段系统合成的提问录音，代替真人说话。识别结果可以先改，再发送。',
   a3: '问题交给 SAIG 模型理解和措辞；答案里的每一句，都要能追溯到证据编号和原文片段。',
   a3b: '模型回答之后，系统还会逐句比对，对不上的句子直接删掉，改用模板回答。',
-  a4: '巴公房子 1910 年建成，回答带着引用。再用英文追问它有几层，“它”会接上前文。',
-  a5: '英文回答同样带出处。',
+  a4: '巴公房子 1910 年建成，回答带着引用。',
+  a5: '再用英文追问它有几层。代词“它”会按对话上下文指回巴公房子，英文回答同样要带出处。',
   r1: '评分点三，不编造。问“第一块砖是谁铺的”，公开资料里没有。',
   r2: '回答“暂无确切资料”，不给出处，只提示能问什么。',
   r2f: '这一题模型没有给出可用结果，系统退回规则路径，照样回答“暂无确切资料”，不给出处。',
@@ -111,11 +109,11 @@ const N = {
   r4f: '同样拒答，不戏说历史人物；这一题也是规则路径兜底。',
   r4f2: '同样拒答，不戏说历史人物；这一题是规则路径兜底。',
   j1: '评分点四，说明完整。评委页有题目、评分表、红线，和接口、模型、数据库的实时状态：SAIG 和豆包语音都是真实调用。',
-  j1f: '评分点四，说明完整。评委页有题目、评分表、红线和实时状态：豆包语音真实可用；SAIG 刚才有调用没给出可用结果，这里如实标成上游故障。',
+  j1f: '评分点四，说明完整。评委页有题目、评分表、红线和实时状态：豆包语音真实可用；SAIG 刚才没给出可用结果，如实标为上游故障。',
   j2: '{20 道基准题，规则和模型两条路径都是 20/20；没见过的第四组盲测，首轮先冻结再评分，真实成绩 18/30，报告都公开。|二十道基准题，规则和模型两条路径都是二十题全对；没见过的第四组盲测，首轮先冻结再评分，真实成绩是三十题对十八题，报告都公开。}',
   j3: `出处清单列出全部 ${nSrc} 个来源，每个都有原文链接和核验状态。`,
-  h1: '亮点：检索和生成分开；每句话都能追溯到证据；模型答不准就退回规则模板；豆包失败时改用本机语音，并说明原因。',
-  ai1: '最后是 AI 使用声明：大模型是 SAIG 平台的 {qwen4-max|千问 4 max}，只在服务端调用；讲解和本视频配音用豆包语音合成 3.0；语音识别是本机的 {faster-whisper|faster whisper}。',
+  h1: '亮点：检索和生成分开，每句话都能追溯到证据；模型答不准，就退回规则模板。',
+  ai1: 'AI 使用声明：大模型是 SAIG 平台的 {qwen4-max|千问 4 max}，只在服务端调用；讲解和配音用豆包语音合成；语音识别是本机 {faster-whisper|faster whisper}。',
   ai2: `本项目在 Claude Code 辅助下开发，经过 ${beTotal - beSkip} 项后端测试和 ${e2eOk} 项浏览器端到端测试。谢谢评委。`
 };
 
@@ -348,8 +346,7 @@ try {
   const fold = await st.scene('a', '/__video/folder.html');
   await sleep(500);
   const focus = (g) => fold.evaluate((x) => window.focusGroup(x), g);
-  await focus('fe'); await st.say(N.f1);
-  await focus('be'); await st.say(N.f2);
+  await focus('fe'); const sf1 = st.say(N.f1); await sleep(3600); await focus('be'); await sf1;
   await focus('core'); await st.say(N.f3);
   await focus('db'); const sf4 = st.say(N.f4); await sleep(4200); await focus('start'); await sf4;
   await focus(null);
@@ -361,8 +358,8 @@ try {
   await sleep(400);
   const step = (i) => code.evaluate((x) => window.step(x), i);
   await step(0); await sleep(500); await step(1); await st.say(N.c1);
-  await step(2); const sc2 = st.say(N.c2); await sleep(2200); await step(3); await sc2;
-  await step(4); const sc3 = st.say(N.c3); await sleep(2000); await step(5); await sleep(1200); await st.ring(code.locator('#note')); await sc3;
+  await step(2); const sc2 = st.say(N.c2); await sleep(1800); await step(3); await sleep(2600); await step(4); await sleep(2000); await step(5);
+  await st.ring(code.locator('#note')); await sc2; await sleep(600);
   await st.unring();
 
   // ── 4 Git 与 GitHub ──
@@ -503,17 +500,18 @@ try {
   console.log(`  语音问题回答用时 ${((Date.now() - tAsk) / 1000).toFixed(1)} 秒，路径 ${a1Path}`);
   must(await a1.getAttribute('data-status') === 'direct' && /1910/.test(a1Text) && await a1.getByTestId('citation-chip').count() > 0, '回答：巴公房子 1910 年建成，带引用');
   await zoomOn(a1, { px: 120, py: 60 });
-  const sa4 = st.say(N.a4);
-  await sleep(1800);
+  await st.say(N.a4);
   await st.unzoom(500);
+  // 英文追问的旁白放在等模型回答的这段时间里说：等待照实保留，不剪
+  const sa5 = st.say(N.a5);
   const n2 = await askTyped(P, 'How many floors does it have?');
-  await sa4;
+  await sa5;
   await waitAnswer(P, n2);
   const a2 = answerOf(P);
   const a2Text = await a2.innerText();
   must(await a2.getAttribute('data-status') === 'direct' && /\bfour\b|\b4\b/i.test(a2Text) && await a2.getByTestId('citation-chip').count() > 0, '英文追问（代词“it”接上文）：四层，带引用');
   await zoomOn(a2, { px: 120, py: 60 });
-  await st.say(N.a5);
+  await sleep(2600);
   await st.unzoom(500);
 
   // 红线：不编造、不戏说
@@ -612,7 +610,8 @@ try {
 const res = st.compose(OUT);
 console.log(probe(WORK, OUT));
 const dur = res.cues.length ? Math.max(...res.cues.map((c) => c.t + c.dur)) : 0;
-if (dur > 270) console.warn(`⚠ 时长 ${dur.toFixed(0)} 秒，超过 4 分 30 秒`);
+if (dur > 300) console.warn(`⚠ 时长 ${dur.toFixed(0)} 秒，超过题面的 5 分钟演示`);
+else if (dur > 270) console.warn(`⚠ 时长 ${dur.toFixed(0)} 秒，超过 4 分 30 秒`);
 const ts = (s, srt) => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return srt ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${x.toFixed(3).padStart(6, '0').replace('.', ',')}` : `${String(m).padStart(2, '0')}:${String(Math.floor(x)).padStart(2, '0')}`; };
 const cues = res.cues.filter((c) => c.text);
 fs.writeFileSync(OUT.replace(/\.mp4$/, '.srt'), cues.map((c, i) => `${i + 1}\n${ts(c.t, 1)} --> ${ts(c.t + c.dur, 1)}\n${c.text}\n`).join('\n'));
