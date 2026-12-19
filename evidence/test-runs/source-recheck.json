@@ -1,0 +1,398 @@
+{
+ "checked_at": "2026-12-19T01:32:58+00:00",
+ "kb_version": "kb-1437f37d5c8f",
+ "sources": [
+  {
+   "id": "S-JA-LIST",
+   "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+   "http_status": 200,
+   "page_sha256": "0b4a6cbc088c6f4a14285b895c8e65457a065e2f2436e76a1de5f056435bc34f",
+   "ok": true
+  },
+  {
+   "id": "S-WH-BAGONG",
+   "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+   "http_status": 200,
+   "page_sha256": "42208ba88b4084eb1a339d54f026dc069448f4847ca438d4e0a7d8475a816ddd",
+   "ok": true
+  },
+  {
+   "id": "S-HB-LIST",
+   "url": "http://wlt.hubei.gov.cn/bsfw/bmcxfw/wwbhdwml/202306/t20230625_4721281.shtml",
+   "http_status": 200,
+   "page_sha256": "13dd7679470b97746c387814897b0d0738f7aa13d7839ab317b0fbb20ea781a3",
+   "ok": true
+  },
+  {
+   "id": "S-GOV-8TH",
+   "url": "https://www.gov.cn/zhengce/content/2019-10/16/content_5440577.htm",
+   "http_status": 200,
+   "page_sha256": "5c05e2dcfcaabb063aa3a9aa613218318725898ce7cc881c5b7cf9df31c19939",
+   "ok": true
+  },
+  {
+   "id": "S-HB-NINGBO",
+   "url": "http://wlt.hubei.gov.cn/bmdt/ztzl/zshb/201912/t20191226_1799427.shtml",
+   "http_status": 200,
+   "page_sha256": "5d5b9b32006004e752f0fc7240ee0c9996d6714a71bab6dd3012f93a2864d34d",
+   "ok": true
+  },
+  {
+   "id": "S-JA-PROPOSAL",
+   "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/qtzdgknr/jytabl_41355/rdya/202109/t20210930_1789011.shtml",
+   "http_status": 200,
+   "page_sha256": "dbfdbdd6d1273dcd0122680e02ace3ce84254153902774f18bc62853f26d82fc",
+   "ok": true
+  },
+  {
+   "id": "S-JA-FIN12",
+   "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/ghjh/lsgh/202110/t20211026_1819416.shtml",
+   "http_status": 200,
+   "page_sha256": "29dc39349631657e77807ffa14413a5b7c5f62b3f679e893d20fae07d86279e1",
+   "ok": true
+  },
+  {
+   "id": "S-WH-PHOTO2025",
+   "url": "https://www.wuhan.gov.cn/sy/whyw/202508/t20250801_2628418.shtml",
+   "http_status": 200,
+   "page_sha256": "67b73241bfd679e7794add2615c3fcd59cd3911f9fe08aac09bebcd8c60789e1",
+   "ok": true
+  },
+  {
+   "id": "S-JA-TEAROAD2015",
+   "url": "http://ja.zrzyhgh.wuhan.gov.cn/pc-434-82318.html",
+   "http_status": 200,
+   "page_sha256": "c104eb4869ce4c64f119651876699952a7da6b4e07536611ec982facf5349e30",
+   "ok": true
+  },
+  {
+   "id": "S-HB-REPLY2015",
+   "url": "http://wlt.hubei.gov.cn/hdjl/lxgs/201911/t20191121_1359146.shtml",
+   "http_status": 200,
+   "page_sha256": "63d00872fbb24be72910f368b4e5e49100bdfa5f606b65f83a0f701416f36da6",
+   "ok": true
+  },
+  {
+   "id": "S-WLJ-2024",
+   "url": "https://wlj.wuhan.gov.cn/zwgk_27/zwdt/xydt/202408/t20240819_2443375.shtml",
+   "http_status": 200,
+   "page_sha256": "76c498c00bece5505a92e8e9182259cce66be1676d48e6750a1183d9e3803ea2",
+   "ok": true
+  },
+  {
+   "id": "S-WLJ-2021",
+   "url": "https://wlj.wuhan.gov.cn/whly/wbsy/202112/t20211227_1882211.shtml",
+   "http_status": 200,
+   "page_sha256": "7d018ae2e67bfcecd4f81f0cb55059f093170403a336578cede7084c412f0f92",
+   "ok": true
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E-LIST-bagong",
+   "source_id": "S-JA-LIST",
+   "ok": true,
+   "excerpt_sha256": "a433394cf28cf95fdc1a258af16bd4ec9a113a230ab6c02f9a71d1677327002d"
+  },
+  {
+   "id": "E-LIST-deming",
+   "source_id": "S-JA-LIST",
+   "ok": true,
+   "excerpt_sha256": "aa2fab10e2aea7e7666d288f0159f05ac5d2c160ae80e311f753602c8d70c8c4"
+  },
+  {
+   "id": "E-LIST-jingming",
+   "source_id": "S-JA-LIST",
+   "ok": true,
+   "excerpt_sha256": "da399f667849ed9c8cc8ee7798952d3eb9bdbe768cf5c846c8b3d1f8f196cffa"
+  },
+  {
+   "id": "E-LIST-xintai",
+   "source_id": "S-JA-LIST",
+   "ok": true,
+   "excerpt_sha256": "b6ea26560d5e94953c49cebb9ad2af293308c0331b4e5a62c7e5b301649ce038"
+  },
+  {
+   "id": "E-LIST-zanyu",
+   "source_id": "S-JA-LIST",
+   "ok": true,
+   "excerpt_sha256": "e6ee562f17c03010d42cd5572ba87ac5c8c5d3d0f7cbce542b4eb7aee6a0d4d6"
+  },
+  {
+   "id": "E-LIST-telephone",
+   "source_id": "S-JA-LIST",
+   "ok": true,
+   "excerpt_sha256": "fd49dcd313a8fe1435df5c1de31d14b437ec62a8101706e5048852a052aeca96"
+  },
+  {
+   "id": "E-LIST-citibank",
+   "source_id": "S-JA-LIST",
+   "ok": true,
+   "excerpt_sha256": "3d1f8b4dd87a9a916b694d640909d81e61c49e16c196926747721d700475e411"
+  },
+  {
+   "id": "E-LIST-hsbc",
+   "source_id": "S-JA-LIST",
+   "ok": true,
+   "excerpt_sha256": "bae0df452ddf78b257132a688f37c4b150ffea5ebf79e4d89d46808a7cf435ec"
+  },
+  {
+   "id": "E-LIST-yokohama",
+   "source_id": "S-JA-LIST",
+   "ok": true,
+   "excerpt_sha256": "0c396e0eb0222be8f3cc92b28c5c478f7ce8d28b5392a6bcb1372ae064e49449"
+  },
+  {
+   "id": "E-LIST-catholic",
+   "source_id": "S-JA-LIST",
+   "ok": true,
+   "excerpt_sha256": "3911853c4546c3b5f2bcd810360cd3be8e424c999b53bd907751706132dcaff0"
+  },
+  {
+   "id": "E-BG-HIST-1",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "01af2ed4646263ccad1c8c95df9325bc3b458305d3ecdb9dbec4700a97f0a6b4"
+  },
+  {
+   "id": "E-BG-HIST-2",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "158406015b70385ef6361c3754cfd4ac15f3f872a7db7107528d6b9971970891"
+  },
+  {
+   "id": "E-BG-HIST-2B",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "1ff4c537d86cbba91ac65692f97c00a5d7cb5dddac143a7e184cb79a417c5586"
+  },
+  {
+   "id": "E-BG-HIST-3",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "16bf19d6a1707853ed3404d4422b37adfb2aefc6bc046ab1ccff23f8ee107c91"
+  },
+  {
+   "id": "E-BG-WALL",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "1d2328c12e3587ca3d6c1434fa845375374dd4ddbb79adc1b2ede72fdbab3b9e"
+  },
+  {
+   "id": "E-BG-BRICKS",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "44cd1f732da83c7c1ce8f6806deade49f85c72d7eb401a6fe5812b3287d1a358"
+  },
+  {
+   "id": "E-BG-THICK",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "614e84d339724d02d5f971df5e5249795a9831aea97dd4b7c389f72041a6ff18"
+  },
+  {
+   "id": "E-BG-LAYOUT",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "2e5e3e33e636e88c0691be31fb0ba4250e6ebcf6a150f2050fd7c83f7ac9d66d"
+  },
+  {
+   "id": "E-BG-ROOMS",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "5d9576bc83a27dd32883bfe21fad4043f05e157276faf8ccecd1b275ae9ed605"
+  },
+  {
+   "id": "E-BG-PARTS",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "a364915c2732820b2a61e7233766cf4164e80adc1478f7f8557a7b9146b71be7"
+  },
+  {
+   "id": "E-BG-RENO",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "0dca35d21a6abe0c2736024b7fcbe04a19f0139b6868f1d1145b917c499bcce8"
+  },
+  {
+   "id": "E-BG-PLAN",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "86097caddc3e25f14bbbd6bb3a664b482cc105d4a8c333d259c27e6dbd2384ee"
+  },
+  {
+   "id": "E-BG-HOTEL",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "1fa0b44c13d5601c1bbbaa8beac91e49631cd56a99b32e22b4229637f477e013"
+  },
+  {
+   "id": "E-HB-SEC3",
+   "source_id": "S-HB-LIST",
+   "ok": true,
+   "excerpt_sha256": "20129e0a21ddb1d21a5bf8b3aa534b326a8716f9a37974ccd6ba4def121a6665"
+  },
+  {
+   "id": "E-HB-SEC2003",
+   "source_id": "S-HB-LIST",
+   "ok": true,
+   "excerpt_sha256": "f5d8888d569a1e7581376a4e9dd8048eadfeca18d02e7071dcf997af59841fd3"
+  },
+  {
+   "id": "E-HB-SEC5",
+   "source_id": "S-HB-LIST",
+   "ok": true,
+   "excerpt_sha256": "ca279aa661bb9c111045f195d1821be4f88b35256d7df855910cccce9e8a43af"
+  },
+  {
+   "id": "E-HB-SEC8",
+   "source_id": "S-HB-LIST",
+   "ok": true,
+   "excerpt_sha256": "06f419d36218ab6fcedf01e49dd27f8d5efd2c9217574c2453449cdd4989a112"
+  },
+  {
+   "id": "E-HB-deming",
+   "source_id": "S-HB-LIST",
+   "ok": true,
+   "excerpt_sha256": "48f8c7fd43566db077c46706de69b230553a3d6e6fc32d7dedec5ca943148b5a"
+  },
+  {
+   "id": "E-HB-jingming",
+   "source_id": "S-HB-LIST",
+   "ok": true,
+   "excerpt_sha256": "5b5ead068207b84f3741051ae8de1dcbb4c90fcfaaefe8279461ddd1f873af67"
+  },
+  {
+   "id": "E-HB-xintai",
+   "source_id": "S-HB-LIST",
+   "ok": true,
+   "excerpt_sha256": "6ff08580d8768c117d9195afa660dfea60c5db841c927d6eea1eef854e29f3bd"
+  },
+  {
+   "id": "E-HB-zanyu",
+   "source_id": "S-HB-LIST",
+   "ok": true,
+   "excerpt_sha256": "efdb1aaed17983af9fecbf69c9c6e34a55798dbd30cd160d8bb44faa58fcd048"
+  },
+  {
+   "id": "E-HB-telephone",
+   "source_id": "S-HB-LIST",
+   "ok": true,
+   "excerpt_sha256": "445a8e04a399b0d51bc453fa17259f407d651a695d1bf7614ad0b320c319653e"
+  },
+  {
+   "id": "E-HB-citibank",
+   "source_id": "S-HB-LIST",
+   "ok": true,
+   "excerpt_sha256": "31559ea6285e8fd36df67c61b2d8a75167e5550b192005dd3f318271ca2c5c96"
+  },
+  {
+   "id": "E-HB-hsbc",
+   "source_id": "S-HB-LIST",
+   "ok": true,
+   "excerpt_sha256": "5b21ec08f1f6889aec74282a811ea7a81883e10a4b3440f3ee32d4a031abe5cf"
+  },
+  {
+   "id": "E-HB-catholic",
+   "source_id": "S-HB-LIST",
+   "ok": true,
+   "excerpt_sha256": "9954f819e959127383ea5d7de65dd60e5a6b82faf6f3c295cd2d7d318601ec1d"
+  },
+  {
+   "id": "E-HB-bagong",
+   "source_id": "S-HB-LIST",
+   "ok": true,
+   "excerpt_sha256": "007ff1c65c71e04884a0c217ef35fe3f748791b8dff6d12b9e8db29edd82ab65"
+  },
+  {
+   "id": "E-GOV-jingming",
+   "source_id": "S-GOV-8TH",
+   "ok": true,
+   "excerpt_sha256": "6fea70fb1fba82f9015ec7882e97ead53feb66d1c0a2461634f32bd21721aff2"
+  },
+  {
+   "id": "E-GOV-xintai",
+   "source_id": "S-GOV-8TH",
+   "ok": true,
+   "excerpt_sha256": "38c05a96f9d173f901fb6bed3ac70000abc4e6ca470d8fad154e4849dfc2d7f2"
+  },
+  {
+   "id": "E-GOV-citibank",
+   "source_id": "S-GOV-8TH",
+   "ok": true,
+   "excerpt_sha256": "f3543fae53c8808863360b81938ba40415e78d79766712fcd93791239767604b"
+  },
+  {
+   "id": "E-NB-HXS",
+   "source_id": "S-HB-NINGBO",
+   "ok": true,
+   "excerpt_sha256": "c535f5025471f3a0e2fdb1eff5559aa2278c297d257817c7ad30a38b376cc52d"
+  },
+  {
+   "id": "E-JA-PROP-1",
+   "source_id": "S-JA-PROPOSAL",
+   "ok": true,
+   "excerpt_sha256": "62f5791a01ceb3a2ce8cb840d718ceb6139930696996b9be28492beb6ba2f569"
+  },
+  {
+   "id": "E-JA-PROP-2",
+   "source_id": "S-JA-PROPOSAL",
+   "ok": true,
+   "excerpt_sha256": "64df3054aaebea2c015600828a61c7ac1bf068ab44b624f3470d3314a3c4bb62"
+  },
+  {
+   "id": "E-JA-FIN-1",
+   "source_id": "S-JA-FIN12",
+   "ok": true,
+   "excerpt_sha256": "789dd7dd1fa7175b3e76337720f387bea517c85bb599ad2b74893479fc31dd79"
+  },
+  {
+   "id": "E-JA-FIN-2",
+   "source_id": "S-JA-FIN12",
+   "ok": true,
+   "excerpt_sha256": "a4e4bc33dee749f00efa3ed8d1d7b7518a73f681451cb65c4c9445c16fe67a18"
+  },
+  {
+   "id": "E-JA-FIN-3",
+   "source_id": "S-JA-FIN12",
+   "ok": true,
+   "excerpt_sha256": "8813b411bea5b9a2ce3a3699761ad8087be17f0e21f0223506f37ca2cfc09e05"
+  },
+  {
+   "id": "E-WH25-1",
+   "source_id": "S-WH-PHOTO2025",
+   "ok": true,
+   "excerpt_sha256": "aa84af7cf19602e3d139aa7aae03185b5a1c300e46184243f09353cac9dd904c"
+  },
+  {
+   "id": "E-WH25-2",
+   "source_id": "S-WH-PHOTO2025",
+   "ok": true,
+   "excerpt_sha256": "3dd9df8c5936d0651d8b1f543c81cfd7040d1505b7969b0f2e25792429c67fbd"
+  },
+  {
+   "id": "E-TEA-1",
+   "source_id": "S-JA-TEAROAD2015",
+   "ok": true,
+   "excerpt_sha256": "dd024b68b136558b5c6e2c1a78a9ad99330bb24d41b0098fb6f8d9f45eb04299"
+  },
+  {
+   "id": "E-HBR-1",
+   "source_id": "S-HB-REPLY2015",
+   "ok": true,
+   "excerpt_sha256": "f6638cecfb00abffa1603781648db54694098d6fbbbc938327e70eeb759a6f82"
+  },
+  {
+   "id": "E-WLJ24-1",
+   "source_id": "S-WLJ-2024",
+   "ok": true,
+   "excerpt_sha256": "c20b95357007ef034445fd8d7abdcc7ae309cca4efb1b5917ba60f8da1119397"
+  },
+  {
+   "id": "E-WLJ21-1",
+   "source_id": "S-WLJ-2021",
+   "ok": true,
+   "excerpt_sha256": "c0bd3c7d6a8fc4693eae1ad4510a2d1e240d720d225106658cfa470cd1d40d8f"
+  }
+ ]
+}

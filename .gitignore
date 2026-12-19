@@ -20,3 +20,4 @@ __pycache__/
 frontend/test-results/
 frontend/playwright-report/
 evidence/raw/
+*.tsbuildinfo

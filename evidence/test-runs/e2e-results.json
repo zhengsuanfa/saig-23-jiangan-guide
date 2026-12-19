@@ -1,0 +1,824 @@
+{
+  "config": {
+    "argv": [
+      "<home>/.local/node-v22.23.5-darwin-arm64/bin/node",
+      "<repo>/frontend/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "<repo>/frontend/playwright.config.ts",
+    "rootDir": "<repo>/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "<repo>/frontend/e2e/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "<repo>/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "<repo>/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<repo>/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "<repo>/frontend/e2e",
+        "snapshotDir": "<repo>/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:6123",
+          "channel": "chrome",
+          "headless": true,
+          "viewport": {
+            "width": 426,
+            "height": 923
+          },
+          "locale": "zh-CN",
+          "acceptDownloads": true,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "launchOptions": {
+            "args": [
+              "--use-fake-ui-for-media-stream",
+              "--use-fake-device-for-media-stream",
+              "--use-file-for-fake-audio-capture=<repo>/frontend/test-results/fixtures/mic-zh.wav",
+              "--autoplay-policy=no-user-gesture-required"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/e2e-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "judge.spec.ts",
+      "file": "judge.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J-E1 judge page: public overview + status without a token",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 384,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:10.419Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fa8fc8ea9923860b26f6-3499c5a655281271f5ca",
+          "file": "judge.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "J-E2 demo: start, load samples, script links carry demo id, batch blind run, exports parse, reset with confirm",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1507,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:11.009Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fa8fc8ea9923860b26f6-f9180f760b1e99aa7989",
+          "file": "judge.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "J-E3 import new material CSV: executed without answers, marked for human review",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1237,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:12.519Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fa8fc8ea9923860b26f6-d1400164034789b21448",
+          "file": "judge.spec.ts",
+          "line": 53,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "product.spec.ts",
+      "file": "product.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E01 catalog lists 10 buildings, AI labels, search by alias and out-of-scope",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 839,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:13.766Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-7b7fd59512f8bf2b2e13",
+          "file": "product.spec.ts",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "E02 narration: real TTS audio, pause, ±15 s, speed, synced citation, stop on switch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11625,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:14.608Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-c99e1ac9c567ad803b34",
+          "file": "product.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "E03 text Q&A in Chinese and English with citations; source detail returns to the question",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 498,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:26.236Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-46a3105040d4e09e2a72",
+          "file": "product.spec.ts",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "E04 refusal: invention bait gets 暂无确切资料 and no fabricated source",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 367,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:26.737Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-6936ba2e12c2728acdc4",
+          "file": "product.spec.ts",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "E05 ambiguity: clarify, pick a bank, then a pronoun follow-up; switching building clears context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 485,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:27.107Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-98c6033f88c99e3ef55f",
+          "file": "product.spec.ts",
+          "line": 85,
+          "column": 1
+        },
+        {
+          "title": "E06 voice: real microphone audio -> server Whisper -> edit -> answer -> TTS playback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8620,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:27.594Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-208ed8e1287df9aaf053",
+          "file": "product.spec.ts",
+          "line": 98,
+          "column": 1
+        },
+        {
+          "title": "E07 microphone denied falls back to the keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 404,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:36.217Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-a6f90c43403af52749db",
+          "file": "product.spec.ts",
+          "line": 120,
+          "column": 1
+        },
+        {
+          "title": "E08 network failure shows error + retry, never “no information”",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1718,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:36.623Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "WwogInJlcXVlc3RmYWlsZWQ6IGh0dHA6Ly8xMjcuMC4wLjE6NjEyMy9hcGkvdjEvcXVlc3Rpb25zIG5ldDo6RVJSX0lOVEVSTkVUX0RJU0NPTk5FQ1RFRCIsCiAiY29uc29sZTogRmFpbGVkIHRvIGxvYWQgcmVzb3VyY2U6IG5ldDo6RVJSX0lOVEVSTkVUX0RJU0NPTk5FQ1RFRCIsCiAicmVxdWVzdGZhaWxlZDogaHR0cDovLzEyNy4wLjAuMTo2MTIzL2FwaS92MS9xdWVzdGlvbnMgbmV0OjpFUlJfSU5URVJORVRfRElTQ09OTkVDVEVEIiwKICJjb25zb2xlOiBGYWlsZWQgdG8gbG9hZCByZXNvdXJjZTogbmV0OjpFUlJfSU5URVJORVRfRElTQ09OTkVDVEVEIgpd"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-483e4ad7474498bc0e05",
+          "file": "product.spec.ts",
+          "line": 133,
+          "column": 1
+        },
+        {
+          "title": "E09 English UI and English answers for every listed building",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 426,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:38.344Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-0f9119cfb263db53c95a",
+          "file": "product.spec.ts",
+          "line": 147,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "responsive.spec.ts",
+      "file": "responsive.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "R 1440x900: no horizontal overflow, touch targets ≥ 40px, keyboard focus visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3015,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:38.779Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0223b006feb3d306446-713d47a7351c73d8039f",
+          "file": "responsive.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "R 1280x800: no horizontal overflow, touch targets ≥ 40px, keyboard focus visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3045,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:41.796Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0223b006feb3d306446-1dead33f55655f40edd6",
+          "file": "responsive.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "R 390x844: no horizontal overflow, touch targets ≥ 40px, keyboard focus visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2985,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:44.844Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0223b006feb3d306446-21ad6e3c503548650f8c",
+          "file": "responsive.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "R 375x812: no horizontal overflow, touch targets ≥ 40px, keyboard focus visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3001,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:47.832Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0223b006feb3d306446-6dc725e823c320ca4570",
+          "file": "responsive.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "R 320x640: no horizontal overflow, touch targets ≥ 40px, keyboard focus visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2998,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T01:33:50.835Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-problems",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0223b006feb3d306446-dcfdd8d2dc800877fa7a",
+          "file": "responsive.spec.ts",
+          "line": 13,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-19T01:33:08.904Z",
+    "duration": 45104.716,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

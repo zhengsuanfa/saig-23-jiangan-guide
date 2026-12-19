@@ -56,7 +56,7 @@
 | dev | 8123 | 5123 | `var/dev/`（`app.sqlite`、`files/`、`run/`） |
 | test | 9123 | 6123 | 后端 pytest 每次用新的临时目录；E2E 用 `var/test/`（每次重建、跑完删除） |
 
-两套环境的数据库、文件目录、任务队列（SQLite 里的 job 表）和端口互不共用。
+两套环境的数据库、文件目录、任务队列（SQLite 里的 job 表）和端口互不共用。`./scripts/stop.sh test` 停止测试环境；运行 `rm -rf var/test var/test-reports` 可清除全部隔离测试数据和报告，开发数据不受影响。
 
 ## 测试
 
