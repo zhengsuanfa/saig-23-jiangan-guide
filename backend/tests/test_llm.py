@@ -237,3 +237,18 @@ def test_L14_citing_a_fact_but_dropping_its_content_falls_back(gw):
     g = out["generation"]
     assert out["status"] == "direct" and g["compose"]["status"] == "fallback:validation_failed" and f.id in g["compose"]["lostContent"]
     assert all(c["kind"] != "generated" for c in out["claims"]) and "Greek" in out["answer"]
+
+
+def test_L15_speculation_flag_cannot_override_evidence_that_answers_the_slot(gw):
+    install, _ = gw
+    # wrong-premise question; the model calls it speculation, but the sources name the designer: answer from them
+    install(_router({**NLU0, "building_ids": ["yokohama"], "slot": "architect", "asks_speculation": True},
+                    lambda ids: []))
+    with db.db() as conn:
+        out = _qa(conn, "横滨正金是日资银行，所以大楼一定是日本人设计的，对吧？")
+    assert out["status"] == "direct" and out["citationIds"]
+    # the same flag with no fact for the asked slot still refuses
+    install(_router({**NLU0, "building_ids": ["yokohama"], "slot": "residents", "asks_speculation": True}, lambda ids: []))
+    with db.db() as conn:
+        out = _qa(conn, "横滨正金银行当年的行长每天几点到楼里上班？")
+    assert out["status"] == "unknown" and not out["citationIds"]

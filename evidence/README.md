@@ -21,6 +21,10 @@
 |---|---|
 | `benchmark/` | 基准 20 问（10 中 10 英，含 2 道证据不足题），经评委流程执行：先冻结回答，再由独立评分程序比对 answer-key.csv。有 JSON、CSV、可打印 HTML 三种格式。 |
 | `blind/`、`blind2/`、`blind3/` | 三套独立盲测：冻结的回答（`*-frozen.json`）与评分报告（`*-report.md/csv`）。首跑结果和修复后复跑分开保存，见 `BLIND-RESULTS.md`。第三套在返修代码提交冻结之后才首次运行。 |
+| `blind4/` | 第四套独立盲测（30 题），在第二轮返修中由未参与开发的子代理编写。冻结前从未打开。`r2-*` 是首跑（两条路径），`r2b-rule-rerun-*` 是规则路径因评测脚本节奏触发本服务 429 后用同一代码重跑，`r3-*` 是修复后复跑（已非盲测）。 |
+| `benchmark/r2-*`、`r3-*` | 基准 20 问在规则路径和 SAIG 路径下分别执行。`*-rescored.json` 是修正评分程序后对同一批冻结回答的重新评分，不是重新提问。 |
+| `saig/` | SAIG 大模型真实联调证据（已脱敏）：网关兼容性探测 `gateway-compat.json`、浏览器 → 本服务 → SAIG 的“只回复 SAIG OK”实测 `probe.json` 与截图 `judge-saig-probe.png`、产品内 SAIG 措辞回答截图 `product-saig-answer.png`、`test-real.sh` 的真实网关用例结果 `test-real-saig.json`。 |
+| `motion/` | 讲解页 three.js 声场动效：426/390/375/320/1280/1440 宽度的播放中截图、减少动态效果时的静态降级截图、包体与许可说明 `README.md`。 |
 | `test-runs/` | 最近一次 `scripts/test-all.sh` 的分层结果摘要，以及 `scripts/test-real.sh` 的来源在线复核结果。 |
 
 所有报告的自动判定**只核对客观项**，不是老师打分，也不预示现场成绩。需要判断的题标为“待人工”。

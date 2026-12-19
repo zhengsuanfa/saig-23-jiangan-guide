@@ -1,0 +1,133 @@
+{
+ "source": "r2-saig-benchmark-report.json",
+ "note": "same frozen responses, re-scored with the current scorer; not a new run",
+ "before": {
+  "pass": 4,
+  "fail": 16
+ },
+ "after": {
+  "pass": 20
+ },
+ "items": [
+  {
+   "caseId": "23-01",
+   "before": "pass",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-02",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-03",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-04",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-05",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-06",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-07",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-08",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-09",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-10",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-11",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-12",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-13",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-14",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-15",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-16",
+   "before": "pass",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-17",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-18",
+   "before": "fail",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-19",
+   "before": "pass",
+   "after": "pass",
+   "failed": []
+  },
+  {
+   "caseId": "23-20",
+   "before": "pass",
+   "after": "pass",
+   "failed": []
+  }
+ ]
+}

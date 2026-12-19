@@ -520,9 +520,11 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
     if not r.attributes and last_attribute and not r.overview and _cue_hits(qc, qn, FOLLOWUP):
         r.attributes = [(last_attribute, 1.0, ["followup"])]
         r.followup = True
+    nlu_speculation = False
     if hint:
-        if hint.get("asks_speculation") and not r.overspecific:
-            r.overspecific = "invent"
+        # the model's "asks to speculate" flag is checked against the evidence after the facts are selected (below):
+        # it adds a refusal only when no selected fact answers the slot the model says is asked
+        nlu_speculation = bool(hint.get("asks_speculation")) and not r.overspecific
         if not r.attributes and not r.overview:
             slot = hint.get("slot")
             if slot == "overview" and not r.superlative:
@@ -543,7 +545,7 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
             r.facts = said
             r.confidence = 0.7
             r.reason = "matched"
-            return r
+            return _speculation_check(r, hint, nlu_speculation)
     if not r.attributes and r.superlative and not r.overview:
         # "Is it the oldest ...?" with no other attribute: give the plain facts that bear on it, saying the sources
         # make no such ranking claim; with no such facts, refuse
@@ -562,7 +564,7 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
             r.reason = "overview"
         else:
             r.reason = "no_attribute_match"
-        return r
+        return _speculation_check(r, hint, nlu_speculation)
 
     for attr, score, hits in r.attributes:
         group = ATTRIBUTE_GROUPS.get(attr, [attr])
@@ -621,6 +623,23 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
     top = r.attributes[0][1] if r.attributes else 0
     r.confidence = min(1.0, 0.45 + 0.08 * top) if r.facts else 0.0
     r.reason = "matched" if r.facts else ("conflict" if r.conflicts else "attribute_not_in_sources")
+    return _speculation_check(r, hint, nlu_speculation)
+
+
+def _speculation_check(r: Retrieval, hint: Optional[dict], nlu_speculation: bool) -> Retrieval:
+    """The model flagged the question as inviting speculation: refuse unless a selected fact answers the very slot
+    the model says is asked (a wrong-premise question that the sources settle is answered from them)."""
+    if not (hint and nlu_speculation):
+        return r
+    slot = hint.get("slot")
+    if any(f.attribute in ATTRIBUTE_GROUPS.get(slot, [slot]) for f in r.facts):
+        return r
+    r.overspecific = "invent"
+    r.facts, r.related, r.conflicts = [], [], []
+    r.superlative_unsupported = False
+    r.overview = False
+    r.confidence = 0.0
+    r.reason = "overspecific:invent"
     return r
 
 
