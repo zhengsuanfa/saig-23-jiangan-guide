@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from . import evaluator, jobs, judge
+from . import evaluator, jobs, judge, llm
 from . import kb as kbmod
 from . import qa, speech
 from .config import ROOT, get_settings
@@ -58,6 +58,8 @@ class QuestionIn(BaseModel):
     input_mode: str = Field("text", pattern="^(text|voice)$")
     transcript_id: Optional[str] = Field(None, max_length=60)
     focus_building_id: Optional[str] = Field(None, max_length=40, description="澄清（clarify）后游客选中的建筑，覆盖问题中的歧义")
+    engine: str = Field("auto", pattern="^(auto|rule|saig)$",
+                        description="auto：SAIG 可用时走 SAIG 路径（模型理解问题 + 受约束措辞），否则规则路径；rule：只用规则路径；saig：要求 SAIG，失败则回落规则路径并在 generation.path 标明")
 
 
 class ClaimOut(BaseModel):
@@ -65,6 +67,7 @@ class ClaimOut(BaseModel):
     kind: str
     text: str
     factId: Optional[str] = None
+    factIds: List[str] = Field(default_factory=list, description="该句依据的事实 id（SAIG 措辞句可合并多条事实）")
     evidenceIds: List[str]
     citationIds: List[int]
 
@@ -117,6 +120,9 @@ class AnswerOut(BaseModel):
     inputMode: str
     transcriptId: Optional[str] = None
     idempotentReplay: Optional[bool] = None
+    requestId: Optional[str] = None
+    generation: Optional[Dict[str, Any]] = Field(None, description="回答路径：path=rule | saig | saig_nlu_template | rule_fallback；"
+                                                 "nlu/compose 各自状态、模型名、调用次数、耗时与请求 ID")
 
 
 class SynthesizeIn(BaseModel):
@@ -255,6 +261,41 @@ def _demo_id_for_request(conn, x_demo_token: Optional[str], x_internal_token: Op
     return None
 
 
+class ProbeIn(BaseModel):
+    prompt: str = Field("只回复 SAIG OK", max_length=60, description="固定的连通性探测语句，只能是这一句或其英文版")
+
+
+@app.post("/api/v1/llm/probe", tags=["llm"], responses=ERR,
+          summary="经本后端向 SAIG 发送一次连通性探测（1 次真实调用，需评委演示令牌，限频）")
+def llm_probe(body: ProbeIn, request: Request, conn=Depends(get_conn), x_demo_token: Optional[str] = Header(None)):
+    judge.demo_from_token(conn, x_demo_token)          # judge demo session only: this is a paid call
+    rate_limit(request, "llm_probe", 3)
+    if body.prompt not in ("只回复 SAIG OK", "Reply with exactly: SAIG OK"):
+        raise ApiError(422, "VALIDATION_ERROR", "只允许固定的探测语句 / only the fixed probe prompt is allowed", {"field": "prompt"})
+    rid = _rid(request)
+    try:
+        res = llm.chat([{"role": "user", "content": body.prompt}], purpose="probe", request_id=rid, max_tokens=20)
+    except llm.LLMError as e:
+        code = {"not_configured": 503, "disabled": 503, "busy": 429, "rate_limited_local": 429, "rate_limited": 429,
+                "timeout": 504}.get(e.category, 502)
+        err = {503: "SERVICE_UNAVAILABLE", 429: "RATE_LIMITED", 504: "UPSTREAM_TIMEOUT"}.get(code, "UPSTREAM_FAILED")
+        raise ApiError(code, err, f"SAIG 调用失败：{e.category} / SAIG call failed: {e.category}",
+                       {"category": e.category, "upstreamStatus": e.status, "upstreamId": e.upstream_id, "state": llm.status()["state"]})
+    return {"reply": res.text.strip(), "ok": res.text.strip() == "SAIG OK", "model": res.model, "requestId": res.request_id,
+            "upstreamId": res.upstream_id, "latencyMs": res.latency_ms, "attempts": res.attempts,
+            "usage": res.usage, "status": llm.status()["state"]}
+
+
+@app.get("/api/v1/llm/calls", tags=["llm"], summary="SAIG 调用记录（脱敏：无密钥、提示词只存哈希与长度；需评委演示令牌）")
+def llm_calls(limit: int = Query(30, ge=1, le=200), conn=Depends(get_conn), x_demo_token: Optional[str] = Header(None)):
+    judge.demo_from_token(conn, x_demo_token)
+    rows = conn.execute("SELECT id, created_at, purpose, model, request_id, upstream_id, status, category, attempts, latency_ms, "
+                        "prompt_chars, usage_json FROM llm_calls ORDER BY created_at DESC LIMIT ?", (limit,)).fetchall()
+    total = conn.execute("SELECT count(*), sum(category='ok') FROM llm_calls").fetchone()
+    return {"items": [{**dict(r), "usage": json.loads(r["usage_json"] or "{}")} for r in rows],
+            "total": total[0], "ok": total[1] or 0, "state": llm.status()}
+
+
 def _require_admin(x_admin_token: Optional[str]) -> None:
     s = get_settings()
     if not s.admin_token:
@@ -295,9 +336,14 @@ def ready(conn=Depends(get_conn)):
     hb = ver.get("worker_heartbeat")
     alive = bool(hb and hb > now_iso(-20))
     checks["worker"] = {"state": "alive" if alive else "not_running", "heartbeat": hb}
-    checks["generation"] = {"state": "template", "detail": "回答由已核验事实的审定陈述句组成，不调用大模型生成 / answers are composed from reviewed fact statements; no LLM"}
+    saig = llm.status()
+    if saig["state"] in ("real", "configured_unchecked", "upstream_error"):
+        checks["generation"] = {"state": "saig", "detail": "默认走 SAIG 路径：模型理解问题、在已检索事实内组织措辞，逐句核对证据；模型失败时回落规则模板并在回答 generation.path 标明 / "
+                                "SAIG path by default (model reads the question and words the retrieved facts, each sentence checked against evidence); falls back to the rule templates, marked in generation.path"}
+    else:
+        checks["generation"] = {"state": "template", "detail": "回答由已核验事实的审定陈述句组成，未调用大模型 / answers are composed from reviewed fact statements; no LLM"}
     checks["external"] = {
-        "saig_llm_gateway": {"state": "configured_unused" if s.llm_configured else "not_configured", "env": ["SAIG_BASE_URL", "SAIG_API_KEY", "SAIG_MODEL"]},
+        "saig_llm_gateway": saig,
         "volcengine_tts": {"state": "configured_unused" if s.volc_tts_configured else "not_configured", "env": ["VOLC_TTS_API_KEY", "VOLC_TTS_APP_ID"]},
     }
     body = {"status": "ready" if ok else "not_ready", "env": s.env, "version": s.version, "git": s.git_sha, "checks": checks}
@@ -381,7 +427,8 @@ def post_question(body: QuestionIn, request: Request, conn=Depends(get_conn),
     try:
         return qa.ask(conn, question=body.question.strip(), lang=body.lang, building_id=body.building_id, conversation_id=body.conversation_id,
                       conversation_token=x_conversation_token, input_mode=body.input_mode, transcript_id=body.transcript_id,
-                      idempotency_key=idempotency_key, demo_id=demo_id, focus_building_id=body.focus_building_id)
+                      idempotency_key=idempotency_key, demo_id=demo_id, focus_building_id=body.focus_building_id,
+                      engine=body.engine, request_id=_rid(request))
     except ApiError:
         raise
     except Exception as exc:

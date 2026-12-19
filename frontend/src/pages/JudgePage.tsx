@@ -109,10 +109,17 @@ async function download(url: string, filename: string, token: string | null) {
 }
 
 function StatusPill({ state }: { state: string }) {
-  const cls = state === 'ok' || state === 'ready' ? 'ok' : state === 'not_configured' ? 'off' : state === 'degraded' || state === 'stale' ? 'warn' : 'bad'
-  const label: Record<string, string> = { ok: '正常', ready: '就绪', not_configured: '未配置', degraded: '降级', stale: '心跳超时', down: '不可用', missing: '缺失', error: '错误' }
+  const cls = ['ok', 'ready', 'real', 'saig', 'template', 'alive'].includes(state) ? 'ok' : ['not_configured', 'disabled'].includes(state) ? 'off'
+    : ['degraded', 'stale', 'configured_unchecked'].includes(state) ? 'warn' : 'bad'
+  const label: Record<string, string> = {
+    ok: '正常', ready: '就绪', not_configured: '未配置', degraded: '降级', stale: '心跳超时', down: '不可用', missing: '缺失', error: '错误',
+    alive: '运行中', not_running: '未运行', real: '真实可用', upstream_error: '上游故障', configured_unchecked: '已配置·未调用', disabled: '已配置·本环境停用', saig: 'SAIG', template: '规则模板',
+  }
   return <span className={`pill ${cls}`}>{label[state] || state}</span>
 }
+
+type ExtState = { state: string; label?: string; detail?: string; model?: string; last_error?: string | null; calls_since_start?: number }
+type ProbeOut = { ok: boolean; reply?: string; model?: string; latencyMs?: number; requestId?: string; upstreamId?: string | null; error?: string }
 
 export default function JudgePage() {
   const [sp, setSp] = useSearchParams()
@@ -135,6 +142,22 @@ export default function JudgePage() {
   const [confirmReset, setConfirmReset] = useState(false)
   const rec = useRecorder(30)
   const fileRef = useRef<HTMLInputElement>(null)
+  const [probe, setProbe] = useState<ProbeOut | null>(null)
+
+  const probeSaig = async () => {
+    if (!token) return
+    setBusy('probe')
+    setProbe(null)
+    try {
+      const r = await request<ProbeOut>('/api/v1/llm/probe', { method: 'POST', body: { prompt: '只回复 SAIG OK' }, headers: demoHeaders(token) })
+      setProbe(r)
+    } catch (e) {
+      setProbe({ ok: false, error: errorText(e, false) })
+    } finally {
+      setBusy(null)
+      loadOverview()
+    }
+  }
 
   const loadOverview = useCallback(() => {
     setOvErr(null)
@@ -460,11 +483,31 @@ export default function JudgePage() {
                 <tr><td>语音合成</td><td><StatusPill state={String(checks.tts?.state || 'down')} /> {String(checks.tts?.engine || '')} · {String(checks.tts?.mode || '')}</td></tr>
                 <tr><td>回答生成</td><td><StatusPill state={String(checks.generation?.state || 'ok')} /> {String(checks.generation?.mode || '')} {String(checks.generation?.detail || '')}</td></tr>
                 <tr><td>后台任务</td><td><StatusPill state={String(checks.worker?.state || 'down')} /> {String(checks.worker?.detail || checks.worker?.last_heartbeat || '')}</td></tr>
-                {Object.entries((checks.external as Record<string, { state: string; detail?: string }> | undefined) || {}).map(([k, v]) => (
-                  <tr key={k}><td>{k}</td><td><StatusPill state={v.state} /> {v.detail || ''}</td></tr>
+                {Object.entries((checks.external as Record<string, ExtState> | undefined) || {}).map(([k, v]) => (
+                  <tr key={k} data-testid={`ext-${k}`}>
+                    <td>{k === 'saig_llm_gateway' ? 'SAIG 大模型' : k}</td>
+                    <td>
+                      <StatusPill state={v.state} /> {[v.model, v.detail].filter(Boolean).join(' · ')}
+                      {v.last_error ? ` · 最近错误：${v.last_error}` : ''}
+                      {typeof v.calls_since_start === 'number' ? ` · 本次启动调用 ${v.calls_since_start} 次` : ''}
+                    </td>
+                  </tr>
                 ))}
               </tbody>
             </table>
+            <div className="probe" data-testid="saig-probe">
+              <button className="btn ghost" onClick={probeSaig} disabled={!token || busy === 'probe'} data-testid="saig-probe-run">
+                {busy === 'probe' ? '调用中…' : '实测 SAIG 连通（1 次付费调用）'}
+              </button>
+              <span className="muted">{token ? '经本后端发送固定语句“只回复 SAIG OK”，返回真实回复、模型、请求 ID 与耗时。' : '需先创建演示会话；限每分钟 3 次。'}</span>
+              {probe && (
+                <div className={`jalert ${probe.ok ? 'ok' : 'bad'}`} data-testid="saig-probe-result">
+                  {probe.ok
+                    ? `回复：“${probe.reply}” · ${probe.model} · ${probe.latencyMs} ms · requestId ${probe.requestId} · upstream ${probe.upstreamId || '—'}`
+                    : `失败：${probe.error}`}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>

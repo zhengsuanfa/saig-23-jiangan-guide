@@ -1,6 +1,6 @@
 # 出处清单 · 江岸听街（SAIG #23）
 
-知识库版本 `kb-ccb7cbd05cda` · 来源 33 个 · 证据摘录 105 条 · 事实 161 条 · 在线逐字核验时间 2026-12-19T02:30:14+00:00（`scripts/verify_sources.py`）。
+知识库版本 `kb-6fc3b7876239` · 来源 33 个 · 证据摘录 105 条 · 事实 161 条 · 在线逐字核验时间 2026-12-19T02:50:25+00:00（`scripts/verify_sources.py`）。
 
 只收录政府门户、文保名录与政府转载的公开资料；仅保存定位所需的短摘（表格单行或单句），不转存全文或照片。
 英文名称为检索别名，不是官方译名。名录“时代”栏不等于建成年份，地址、级别、公布时间、时代分别存储。
@@ -441,7 +441,7 @@
 | bagong.era.list | 名录“时代”栏对巴公房子记为“1910”；名录本身未说明这是否为建成年份。 | E-LIST-bagong |
 | bagong.completion.wh | 巴公房子于1910年建成。 | E-BG-HIST-1, E-WLJ24-1 |
 | bagong.start.wh | 巴公房子于1901年始建。 | E-BG-HIST-1, E-WLJ24-1 |
-| bagong.builder.wh | 报道记载，巴公房子由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造。 | E-BG-HIST-1 |
+| bagong.builder.wh | 长江日报《巴公房子复活记》（2022年，武汉市政府网转载）记载，巴公房子由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造。 | E-BG-HIST-1 |
 | bagong.location.wh | 《巴公房子复活记》记载，巴公房子位于江岸区鄱阳街、洞庭街、兰陵路、黎黄陂路交会处。 | E-BG-HIST-1 |
 | bagong.floors.wh | 巴公房子共四层。 | E-BG-HIST-2, E-BG-WALL |
 | bagong.structure.wh | 巴公房子用红砖砌成，为砖木结构。 | E-BG-HIST-2 |
@@ -469,7 +469,7 @@
 | bagong.rooms.cd26 | 中国日报2026年7月报道，巴公房子如今有45间客房，其中大部分是套房。 | E-V-BG-ROOMS26 |
 | bagong.later.cd26 | 中国日报2026年7月报道，1949年中华人民共和国成立后，巴公房子收归公有，改作银行职工宿舍。 | E-V-BG-1949 |
 | bagong.names.en | 武汉市政府英文网站的报道把巴公房子称作“the Panoff Mansion”，也写作“Bagong’s House”；中国日报写作“Bagong House (Banov's House)”。 | E-V-BG-PANOFF, E-V-BG-BAGONGS, E-V-BG-BANOVS |
-| bagong.builder.en23 | 武汉市政府英文网站2023年的报道称，俄国茶商兄弟J.K. Banov和Chino Banov于1910年共同建成此楼。 | E-V-BG-BANOV-EN |
+| bagong.builder.en23 | 武汉市政府英文网站2023年的报道称，俄国茶商兄弟J.K. Banov和Chino Banov于1910年共同建成巴公房子。 | E-V-BG-BANOV-EN |
 | bagong.builder.doubt | 长江日报2026年2月刊登的一篇署名随笔提到：2025年8月，王汗吾先生公开发表《大巴公和小巴公是兄弟吗》，对二人身份是否真实存在提出质疑。 | E-V-BG-DOUBT |
 
 ### 德明饭店（Deming Hotel，检索别名）
@@ -487,9 +487,9 @@
 | deming.jianghan.addr | 中新网2019年的报道（中国日报网转载）写明江汉饭店位于武汉市江岸区胜利街245号，与江岸区名录中德明饭店的地址一致。 | E-V-DM-ADDR, E-LIST-deming |
 | deming.opened.media | 人民网与新华社2019年的报道称，江汉饭店（原德明饭店）于1910年建成开业；中新网的报道则写作“上世纪10年代建成开业”。 | E-V-DM-PD1910, E-V-DM-XH1910, E-V-DM-CNS |
 | deming.use.media | 新华社2019年的报道称，这座五层的饭店于1910年开业。 | E-V-DM-XH1910 |
-| deming.floors.media | 中新网2019年的报道称江汉饭店（原德明饭店）楼高5层，1995年重新装修；新华社同期报道也称其为五层建筑。 | E-V-DM-CNS, E-V-DM-XH1910 |
+| deming.floors.media | 中新网2019年的报道称江汉饭店（原德明饭店）楼高5层，1995年重新装修；新华社同期报道也称江汉饭店为五层建筑。 | E-V-DM-CNS, E-V-DM-XH1910 |
 | deming.status.pd19 | 人民网2019年7月报道称，江汉饭店（原德明饭店）近十年一直处于闲置状态，当年6月开始实施加固等工程；此后的现状用途暂无确切资料。 | E-V-DM-IDLE |
-| deming.name.xh | 新华社2019年的英文报道称其为“the century-old Jianghan Hotel”。 | E-V-DM-XHNAME |
+| deming.name.xh | 新华社2019年的英文报道称江汉饭店（原德明饭店）为“the century-old Jianghan Hotel”。 | E-V-DM-XHNAME |
 
 ### 汉口景明大楼（Jingming Building，检索别名）
 
@@ -508,7 +508,7 @@
 | jingming.builder.nb | 据湖北方志《宁波帮在汉口（续完）》，1908至1949年间汉协盛营造厂在武汉营造的重大建筑工程项目包括景明大楼。 | E-NB-HXS |
 | jingming.architect.cc19 | 中国网2019年转载楚天都市报的报道称，景明大楼由英资景明洋行设计建造；景明洋行由英国建筑设计师海明斯和伯克利联合创办。 | E-V-JM-DESIGN, E-V-JM-FIRM |
 | jingming.completion.cc19 | 中国网2019年转载的报道称，景明大楼1921年完工。 | E-V-JM-DESIGN |
-| jingming.style.cc19 | 该报道称，景明大楼是当时武汉“独领风骚的摩登建筑”，直接影响了武汉地区的建筑活动及趋势走向。 | E-V-JM-MODERN |
+| jingming.style.cc19 | 中国网2019年转载的楚天都市报报道称，景明大楼是当时武汉“独领风骚的摩登建筑”，直接影响了武汉地区的建筑活动及趋势走向。 | E-V-JM-MODERN |
 | jingming.now.cc19 | 2019年的报道称，汉口景明大楼旧址如今是武汉战略发展研究院办公地点。 | E-V-JM-NOW |
 
 ### 汉口新泰大楼（Xintai Building，检索别名）
@@ -530,11 +530,11 @@
 | xintai.completion.cc19 | 中国网2019年转载的报道称，1920年新泰洋行关闭后由英国茶商接手，在原址重建大楼，1924年建成；长江网2013年的介绍写作“建于1920~1924年”。 | E-V-XT-REBUILD, E-V-XT-1920 |
 | xintai.start.cjn13 | 长江网2013年的介绍称，新泰大楼建于1920~1924年。 | E-V-XT-1920 |
 | xintai.builder.cc19 | 报道称，1920年新泰洋行关闭，由英国茶商接手，在原址重建了现在的新泰大楼。 | E-V-XT-REBUILD, E-V-XT-UK |
-| xintai.notrussian.cjn13 | 长江网2013年的介绍称，人们习惯称此楼为“俄商新泰大楼”，其实它并非俄商所建；中国网转载的报道也称重建后的大楼沿用了俄商新泰大楼的名称。 | E-V-XT-NOTRU, E-V-XT-REBUILD |
+| xintai.notrussian.cjn13 | 长江网2013年的介绍称，人们习惯称新泰大楼为“俄商新泰大楼”，其实新泰大楼并非俄商所建；中国网转载的报道也称重建后的大楼沿用了俄商新泰大楼的名称。 | E-V-XT-NOTRU, E-V-XT-REBUILD |
 | xintai.use.cc19 | 报道称，重建后的新泰大楼仍然用于茶叶贸易；长江网2013年的介绍称，1866年由俄国人创办的新泰洋行旧址确为此处。 | E-V-XT-REBUILD, E-V-XT-1866 |
-| xintai.architect.cjn13 | 长江网2013年的介绍称，此楼由以古典主义风格见长的英商景明洋行设计。 | E-V-XT-DESIGN |
-| xintai.style.cjn13 | 该介绍称，景明洋行设计此楼时仍采用三段构图、中部柱式、上建塔楼等古典主义手法，但省却了繁杂的雕刻和装饰，整幢楼显得简洁清爽又不失庄重，流露着现代建筑精神。 | E-V-XT-DESIGN, E-V-XT-SIMPLE |
-| xintai.floors.cjn13 | 长江网2013年的介绍称，此楼为5层钢筋混凝土结构。 | E-V-XT-5F |
+| xintai.architect.cjn13 | 长江网2013年的介绍称，新泰大楼由以古典主义风格见长的英商景明洋行设计。 | E-V-XT-DESIGN |
+| xintai.style.cjn13 | 长江网2013年的介绍称，景明洋行设计新泰大楼时仍采用三段构图、中部柱式、上建塔楼等古典主义手法，但省却了繁杂的雕刻和装饰，整幢楼显得简洁清爽又不失庄重，流露着现代建筑精神。 | E-V-XT-DESIGN, E-V-XT-SIMPLE |
+| xintai.floors.cjn13 | 长江网2013年的介绍称，新泰大楼为5层钢筋混凝土结构。 | E-V-XT-5F |
 | xintai.height.cjn13 | 长江网2013年的介绍称，新泰大楼楼高31米，当年总造价26万元。 | E-V-XT-5F |
 
 ### 汉口赞育药房（Zanyu Pharmacy，检索别名）
@@ -576,11 +576,11 @@
 | citibank.era.gov | 国务院第八批全国重点文物保护单位名单“时代”栏对汉口花旗银行大楼旧址记为“1921年”；名单未说明这是否为建成年份。 | E-GOV-citibank |
 | citibank.renovation.ja | 2012年的《江岸区金融业“十二五”发展规划》重点项目库列有“花旗银行改建”项目：地点为沿江大道142号，内容为对优秀历史建筑进行维护、更新，引进省工行高端理财中心。 | E-JA-FIN-1 |
 | citibank.style.cc19 | 中国网2019年转载的报道称，花旗银行大楼旧址是一栋古希腊风格的5层花岗岩老建筑，正面有6根粗壮柱廊，柱头采用爱奥尼涡卷纹雕饰。 | E-V-CB-STYLE, E-V-CB-IONIC |
-| citibank.floors.cc19 | 该报道称花旗银行大楼旧址为5层花岗岩建筑。 | E-V-CB-STYLE |
-| citibank.architect.cc19 | 该报道称，在汉口的几十年内，景明洋行设计了一系列武汉著名近代建筑，其中包括花旗银行。 | E-V-CB-FIRM |
-| citibank.years.cc19 | 据该报道中该楼物业负责人的介绍，这栋大楼建于1919年至1921年，由魏清记营造厂承建。 | E-V-CB-1919 |
-| citibank.contractor.cc19 | 据中国网2019年转载报道中该楼物业负责人的介绍，花旗银行大楼由魏清记营造厂承建。 | E-V-CB-1919 |
-| citibank.start.cc19 | 据该报道中该楼物业负责人的介绍，这栋大楼于1919年开始建造。 | E-V-CB-1919 |
+| citibank.floors.cc19 | 中国网2019年转载的楚天都市报报道称，花旗银行大楼旧址为5层花岗岩建筑。 | E-V-CB-STYLE |
+| citibank.architect.cc19 | 中国网2019年转载的楚天都市报报道称，在汉口的几十年内，景明洋行设计了一系列武汉著名近代建筑，其中包括花旗银行。 | E-V-CB-FIRM |
+| citibank.years.cc19 | 据中国网2019年转载的楚天都市报报道中物业负责人的介绍，花旗银行大楼建于1919年至1921年，由魏清记营造厂承建。 | E-V-CB-1919 |
+| citibank.contractor.cc19 | 据中国网2019年转载的报道中花旗银行大楼物业负责人的介绍，花旗银行大楼由魏清记营造厂承建。 | E-V-CB-1919 |
+| citibank.start.cc19 | 据中国网2019年转载的楚天都市报报道中物业负责人的介绍，花旗银行大楼于1919年开始建造。 | E-V-CB-1919 |
 | citibank.now.cc19 | 中国网2019年转载的报道称，花旗银行大楼旧址如今是中国工商银行武汉分行的私人银行所在地；江岸区金融业“十二五”规划也记载中国工商银行湖北省分行高端理财中心入驻原花旗银行旧址。 | E-V-CB-NOW, E-V-CB-ICBC12 |
 
 ### 汉口汇丰银行旧址（the former HSBC building in Hankou，检索别名）
@@ -596,7 +596,7 @@
 | hsbc.era.hb | 湖北省省级文物保护单位公布名录“年代”栏对汉口汇丰银行旧址记为“清”；该名录未说明这是否为建成年份。 | E-HB-hsbc |
 | hsbc.national.hb | 湖北省名录备注栏记载，汉口汇丰银行大楼于2006年公布为第六批全国重点文物保护单位，公布名称为“汉口近代建筑群－汉口汇丰银行大楼”。 | E-HB-hsbc |
 | hsbc.use.wh25 | 武汉市政府门户网站2025年刊发的文章称，汉口汇丰银行大楼是香港上海汇丰银行在汉口建造的分行大楼。 | E-WH25-1 |
-| hsbc.current.wh25 | 该文同时称，这栋大楼至今还耸立在汉口沿江大道上，现为光大银行。 | E-WH25-2 |
+| hsbc.current.wh25 | 江岸区委宣传部与长江网2025年的图文报道称，汉口汇丰银行旧址至今还耸立在汉口沿江大道上，现为光大银行。 | E-WH25-2 |
 | hsbc.current.ja12 | 2012年的《江岸区金融业“十二五”发展规划》称，当时光大银行武汉分行已迁址原汇丰银行大楼。 | E-JA-FIN-3 |
 | hsbc.style.zj | 《汉口租界志》称，江汉关大楼和汇丰银行是武汉古典复兴风格的典范建筑；汇丰银行立面空柱廊运用爱奥尼克柱式，显示出庄重高大的姿态。 | E-V-HS-REVIVAL, E-V-HS-IONIC |
 | hsbc.granite.zj | 《汉口租界志》记载，汇丰银行主楼外墙麻石砌筑到顶，正面10根大柱均为麻石拼接。 | E-V-HS-GRANITE |
@@ -621,9 +621,9 @@
 | yokohama.architect.cc19 | 长江网2013年的介绍称，横滨正金银行大楼由景明洋行的英国设计师海明斯设计；中国网2019年转载的报道也把日本横滨正金银行列为景明洋行设计的武汉近代建筑之一。 | E-V-YK-HEMMINGS, E-V-CB-FIRM |
 | yokohama.built.cjn13 | 长江网2013年的介绍称，横滨正金银行1894年在汉口英租界现址开设分行，1921年拆除旧屋，建造4层大楼；该专题标注为“建于？~1921年”，未写明开工年份。 | E-V-YK-HEMMINGS, E-V-YK-1921Q |
 | yokohama.use.cjn13 | 长江网2013年的介绍称，日本横滨正金银行1894年在汉口英租界现址开设分行。 | E-V-YK-HEMMINGS |
-| yokohama.floors.cjn13 | 长江网2013年的介绍称，该楼为4层大楼。 | E-V-YK-HEMMINGS |
+| yokohama.floors.cjn13 | 长江网2013年的介绍称，横滨正金银行旧址为4层大楼。 | E-V-YK-HEMMINGS |
 | yokohama.style.zj | 《汉口租界志》把横滨正金银行列为古典复兴风格的银行建筑；长江网的介绍称其主入口设在转角处，沿两条马路的2个立面柱廊采用爱奥尼柱式双柱排列。 | E-V-YK-REVIVAL, E-V-YK-IONIC |
-| yokohama.current.cjn13 | 长江网2013年的介绍称，该楼当时由省国际信托投资公司使用；此后的用途暂无确切资料。 | E-V-YK-2013USE |
+| yokohama.current.cjn13 | 长江网2013年的介绍称，横滨正金银行旧址当时由省国际信托投资公司使用；此后的用途暂无确切资料。 | E-V-YK-2013USE |
 
 ### 汉口上海路天主堂（the Catholic church on Shanghai Road in Hankou，检索别名）
 

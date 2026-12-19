@@ -7,6 +7,8 @@
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
+| POST | `/api/v1/llm/probe` | 经本后端向 SAIG 发送一次连通性探测（1 次真实调用，需评委演示令牌，限频） |
+| GET | `/api/v1/llm/calls` | SAIG 调用记录（脱敏：无密钥、提示词只存哈希与长度；需评委演示令牌） |
 | GET | `/api/v1/health` | Health |
 | GET | `/api/v1/ready` | Ready |
 | GET | `/api/v1/buildings` | List Buildings |

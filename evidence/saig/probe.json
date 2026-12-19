@@ -1,0 +1,222 @@
+{
+  "base": "http://127.0.0.1:5123",
+  "capturedAt": "2026-12-19T03:09:32.179Z",
+  "probeText": "回复：“SAIG OK” · qwen4-max · 1968 ms · requestId 3b062f5ddb194664 · upstream resp_445ff1b5-54a6-98d3-bcd4-8231c157e7c7",
+  "answerPathNote": "SAIG 组织措辞 · 每句已核对出处",
+  "browserErrors": [],
+  "exchanges": [
+    {
+      "at": "2026-12-19T03:09:23.099Z",
+      "method": "POST",
+      "path": "/api/v1/llm/probe",
+      "status": 200,
+      "requestBody": {
+        "prompt": "只回复 SAIG OK"
+      },
+      "requestHeaders": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "http://127.0.0.1:5123/judge?demo=demo_89a47d15181a47e0b95a",
+        "accept-language": "zh-CN",
+        "x-demo-token": "[redacted]",
+        "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+        "sec-ch-ua-mobile": "?0",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "response": {
+        "reply": "SAIG OK",
+        "ok": true,
+        "model": "qwen4-max",
+        "requestId": "3b062f5ddb194664",
+        "upstreamId": "resp_445ff1b5-54a6-98d3-bcd4-8231c157e7c7",
+        "latencyMs": 1968,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": "[redacted]",
+          "completion_tokens": "[redacted]",
+          "total_tokens": "[redacted]"
+        },
+        "status": "real"
+      }
+    },
+    {
+      "at": "2026-12-19T03:09:31.206Z",
+      "method": "POST",
+      "path": "/api/v1/questions",
+      "status": 200,
+      "requestBody": {
+        "question": "新泰大楼一共几层？是什么结构的？",
+        "lang": "zh",
+        "building_id": "xintai",
+        "input_mode": "text"
+      },
+      "response": {
+        "answer": "据长江网2013年的介绍称，新泰大楼为5层钢筋混凝土结构，楼高31米，当年总造价26万元。[1]",
+        "language": "zh",
+        "status": "direct",
+        "claims": [
+          {
+            "id": "c1",
+            "kind": "generated",
+            "text": "据长江网2013年的介绍称，新泰大楼为5层钢筋混凝土结构，楼高31米，当年总造价26万元。",
+            "factId": "xintai.floors.cjn13",
+            "factIds": [
+              "xintai.floors.cjn13"
+            ],
+            "evidenceIds": [
+              "E-V-XT-5F"
+            ],
+            "citationIds": [
+              1
+            ]
+          }
+        ],
+        "citationIds": [
+          1
+        ],
+        "citations": [
+          {
+            "id": 1,
+            "fact_id": "xintai.floors.cjn13",
+            "evidence_id": "E-V-XT-5F",
+            "source_id": "S-CJN-2013",
+            "title": "010 俄商新泰大楼（长江网“老房子”专题）",
+            "org": "长江网（长江日报报业集团）",
+            "platform": "Internet Archive 存档副本（原址 http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270660.htm 已失效）",
+            "url": "http://web.archive.org/web/20170503214412/http://zt.cjn.cn:80/zt2013/wdy/fz/201305/t2270660.htm",
+            "published_at": "2013-05-20",
+            "locator": "正文第6段（自图片说明段起计；Internet Archive 2017-05-03 快照）",
+            "excerpt": "此楼为5层钢筋混凝土结构，楼高31米，当年总造价26万元。",
+            "verified_at": "2026-12-19T02:50:25+00:00",
+            "verify_ok": 1
+          }
+        ],
+        "sources": [
+          {
+            "id": "S-CJN-2013",
+            "title": "010 俄商新泰大楼（长江网“老房子”专题）",
+            "org": "长江网（长江日报报业集团）",
+            "platform": "Internet Archive 存档副本（原址 http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270660.htm 已失效）",
+            "url": "http://web.archive.org/web/20170503214412/http://zt.cjn.cn:80/zt2013/wdy/fz/201305/t2270660.htm",
+            "published_at": "2013-05-20",
+            "verified_at": "2026-12-19T02:50:25+00:00"
+          }
+        ],
+        "building": {
+          "id": "xintai",
+          "name_zh": "汉口新泰大楼",
+          "search_alias_en": "Xintai Building"
+        },
+        "clarifyOptions": [],
+        "suggestions": [
+          "汉口新泰大楼在哪里？",
+          "汉口新泰大楼是什么级别的文物保护单位？",
+          "汉口新泰大楼哪一年被公布为文物保护单位？"
+        ],
+        "turnId": "turn_32fb90767e0046469f39",
+        "turnSeq": 1,
+        "conversationId": "conv_9d11988fa6424d9a9f05",
+        "conversationToken": "[redacted]",
+        "kbVersion": "kb-6fc3b7876239",
+        "latencyMs": 6576,
+        "retrieval": {
+          "lang": "zh",
+          "building_id": "xintai",
+          "building_source": "mention",
+          "mentions": [
+            {
+              "building_id": "xintai",
+              "alias": "新泰大楼",
+              "aliases": [
+                "新泰大楼"
+              ]
+            }
+          ],
+          "ambiguous": [],
+          "out_of_scope": null,
+          "attributes": [
+            {
+              "attribute": "floors",
+              "score": 2,
+              "cues": [
+                "几层"
+              ]
+            },
+            {
+              "attribute": "structure",
+              "score": 2,
+              "cues": [
+                "结构"
+              ]
+            }
+          ],
+          "asks": [
+            "howmany"
+          ],
+          "overspecific": null,
+          "superlative": null,
+          "superlative_unsupported": false,
+          "overview": false,
+          "followup": false,
+          "list_only": false,
+          "premise_years": [],
+          "premise_levels": [],
+          "premise_address": null,
+          "fact_ids": [
+            "xintai.floors.cjn13"
+          ],
+          "related_fact_ids": [],
+          "missing_attributes": [
+            "structure"
+          ],
+          "conflicts": [],
+          "context_reset": false,
+          "confidence": 0.61,
+          "reason": "matched",
+          "evidence_candidates": [
+            "E-V-XT-5F"
+          ]
+        },
+        "contextReset": false,
+        "inputMode": "text",
+        "transcriptId": null,
+        "idempotentReplay": null,
+        "requestId": "8079634382f4492e",
+        "generation": {
+          "requested": "auto",
+          "path": "saig",
+          "nlu": {
+            "status": "ok",
+            "hint": {
+              "building_ids": [
+                "xintai"
+              ],
+              "slot": "floors",
+              "also_slots": [
+                "structure"
+              ],
+              "is_followup": false,
+              "asks_speculation": false,
+              "rewritten": "汉口新泰大楼一共有几层？是什么结构的？"
+            }
+          },
+          "compose": {
+            "status": "ok",
+            "dropped": []
+          },
+          "model": "qwen4-max",
+          "llmCalls": 2,
+          "llmLatencyMs": 6544,
+          "llmRequestIds": [
+            "8079634382f4492e"
+          ],
+          "upstreamIds": [
+            "resp_d4c23659-2c4c-9e2c-bd67-3efd5c62b3f4",
+            "resp_d3febc07-2b67-9fc9-a47b-538764020f09"
+          ]
+        }
+      }
+    }
+  ]
+}

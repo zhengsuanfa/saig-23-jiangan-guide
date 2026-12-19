@@ -54,7 +54,7 @@ def run_eval(conn, job, client: httpx.Client) -> dict:
         t0 = time.perf_counter()
         status, resp, err = None, None, None
         try:
-            r = client.post("/api/v1/questions", json=body, headers={**headers, "Idempotency-Key": f"{run_id}:{it['case_id']}"}, timeout=30)
+            r = client.post("/api/v1/questions", json=body, headers={**headers, "Idempotency-Key": f"{run_id}:{it['case_id']}"}, timeout=60)
             status = r.status_code
             data = r.json()
             if status == 200:

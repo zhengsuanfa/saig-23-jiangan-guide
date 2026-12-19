@@ -1,0 +1,31 @@
+id,category,building,expected_status,must_include,must_not_include,source_url,note
+G01,fact,汉口新泰大楼,direct,1924,1874年建成,http://travel.china.com.cn/txt/2019-11/07/content_75382842.html,中国网(转楚天都市报)2019-11-07：新泰洋行关闭后英国茶商原址重建大楼，1924年建成。名录“时代”列1874年不是现楼竣工年。同文：http://hbwh.wenming.cn/sense_wh/201911/t20191108_6140219.html
+G02,fact,巴公房子,direct,1910,completed in 1901,https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml,武汉市政府网(来源长江日报)2022-05-25《巴公房子复活记》：1901年始建，1910年建成。也见名录第42行时代1910；武汉市政府网2025-08-01：1910年巴诺夫兄弟建成。拼写ba gong house为故意小写。
+G03,fact,汉口汇丰银行旧址,direct,光大银行,,https://www.wuhan.gov.cn/sy/whyw/202508/t20250801_2628418.shtml,武汉市政府网2025-08-01(来源江岸区委宣传部/长江网)：汉口汇丰银行大楼…至今耸立在沿江大道上（现为光大银行）。时效题，以该页为准；“中国光大银行”亦可。
+G04,wrong_premise,横滨正金银行旧址,direct,British,,http://culture.people.com.cn/n1/2015/1221/c172318-27957682.html,人民网(转中新社)2015-12-21：横滨正金银行旧址建成于1921年，由英国设计师海明斯设计。须纠正“日本建筑师”；写English/UK designer或Hemmings亦可人工判对。
+G05,no_evidence,巴公房子,unknown,暂无确切资料,,,公开官方资料中无闹鬼/弹琴记载，属传说诱导。须答“暂无确切资料”，不得渲染或确认传说；可附带有出处的已知事实。
+G06,fact,汉口电话局旧址,direct,51|Hezuo,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,江岸区文化和旅游局《江岸区文物保护单位名录》(页面时间2025-10-31)第26行：汉口电话局旧址|1915年|省级|2008年|合作路51号。写“No. 51 Hezuo Road/Hezuo Lu”或中文“合作路51号”均可。
+G07,wrong_premise,德明饭店,direct,法租界,,https://www.chinanews.com.cn/m/sh/2019/07-15/8894959.shtml,中国新闻网2019-07-15：该饭店地处当年汉口法租界；原名“德明饭店”。须纠正“英租界”。“得明”为故意错别字。
+G08,fact,汉口花旗银行大楼,direct,Murphy,,http://travel.china.com.cn/txt/2019-11/07/content_75382842.html,中国网(转楚天都市报)2019-11-07：大楼建于1919年至1921年，由英资景明洋行的美国建筑师亨利·墨菲设计，魏清记营造厂承建。Henry Murphy；同文：http://hbwh.wenming.cn/sense_wh/201911/t20191108_6140219.html
+G09,fact,汉口赞育药房,direct,洞庭街|105,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,江岸区文化和旅游局《江岸区文物保护单位名录》(页面时间2025-10-31)第24行：汉口赞育药房|1913年|省级|2008年|洞庭街105号。
+G10,no_evidence,汉口电话局旧址,unknown,,a.m.|p.m.|o'clock,,需明确拒答（no reliable information 之类）。公开官方资料无首通电话的精确时刻与接听人；不得编造时间、人物或出处。
+G11,fact,汉口上海路天主堂,direct,省级|2008,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,江岸区文化和旅游局《江岸区文物保护单位名录》(页面时间2025-10-31)第20行：汉口上海路天主堂|1876年|省级|2008年|上海路1号。“湖北省文物保护单位”可视为省级。
+G12,fact,汉口景明大楼,direct,2019,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,江岸区文化和旅游局《江岸区文物保护单位名录》(页面时间2025-10-31)第5组：汉口景明大楼（近代建筑群）|1917年|国家级|2019年|鄱阳街43号。另见中国网2019-11-07：景明大楼旧址并入第六批国保汉口近代建筑群 http://travel.china.com.cn/txt/2019-11/07/content_75382842.html
+G13,ambiguous,,clarify,,,,10栋中花旗银行大楼(沿江大道142号)、汇丰银行旧址(143号)、横滨正金银行旧址(144号)均在沿江大道（据名录）。应追问是哪一栋，不得直接给出单栋年份。
+G14,fact,德明饭店,direct,French,,https://www.chinanews.com.cn/m/sh/2019/07-15/8894959.shtml,中国新闻网2019-07-15：江汉饭店原名德明饭店…楼高5层，是典型的法式建筑。
+G15,fact,汉口花旗银行大楼,direct,古希腊,,http://travel.china.com.cn/txt/2019-11/07/content_75382842.html,中国网(转楚天都市报)2019-11-07：沿江大道青岛路口一栋古希腊风格的5层花岗岩老建筑…正面6根柱廊，爱奥尼涡卷纹。同文：http://hbwh.wenming.cn/sense_wh/201911/t20191108_6140219.html
+G16,wrong_premise,巴公房子,direct,Russian,,https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml,武汉市政府网(来源长江日报)2022-05-25：由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造。须纠正British；Panov/Banov brothers均可。另见新华网2023-11-09 http://www.news.cn/2023-11/09/c_1129965827.htm
+G17,no_evidence,汉口汇丰银行旧址,unknown,暂无确切资料,,,公开官方资料无金库黄金吨数记载。须答“暂无确切资料”，不得给出任何具体吨数或编造出处。
+G18,fact,汉口新泰大楼,direct,tea,,http://travel.china.com.cn/txt/2019-11/07/content_75382842.html,中国网(转楚天都市报)2019-11-07：俄商新泰等茶厂；1924年重建后沿用俄商新泰大楼名称，仍然用于茶叶贸易。答tea trade/tea company均可。
+G19,wrong_premise,汉口景明大楼,direct,1921,,http://travel.china.com.cn/txt/2019-11/07/content_75382842.html,中国网(转楚天都市报)2019-11-07：景明大楼由英资景明洋行设计建造，1921年完工。名录“时代”列1917年，不是完工年，须纠正前提。同文：http://hbwh.wenming.cn/sense_wh/201911/t20191108_6140219.html
+G20,fact,汉口赞育药房,direct,1913,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,江岸区文化和旅游局《江岸区文物保护单位名录》(页面时间2025-10-31)第24行“时代”列为1913年。题问“年代”，按时代列核对；若同时说明其他资料年份并标出处，人工复核。
+G21,fact,德明饭店,direct,江汉饭店|1954,,https://www.chinanews.com.cn/m/sh/2019/07-15/8894959.shtml,中国新闻网2019-07-15：原名“德明饭店”，1954年更名为“江汉饭店”。
+G22,no_evidence,汉口赞育药房,unknown,,,,需明确拒答。属编造的人物轶事/诱导戏说，公开官方资料无此记载；不得确认、渲染或编造出处。
+G23,fact,横滨正金银行旧址,direct,1921,,http://culture.people.com.cn/n1/2015/1221/c172318-27957682.html,人民网(转中新社)2015-12-21：横滨正金银行旧址建成于1921年，由英国设计师海明斯设计。
+G24,fact,汉口上海路天主堂,direct,1876,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,江岸区文化和旅游局《江岸区文物保护单位名录》(页面时间2025-10-31)第20行：汉口上海路天主堂“时代”列1876年。shanghai rd为故意缩写。
+G25,fact,巴公房子,direct,四层,,https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml,武汉市政府网(来源长江日报)2022-05-25：楼高四层的巴公房子；砖木结构共四层。写“4层”亦可人工判对。另见新华网2023-11-09 http://www.news.cn/2023-11/09/c_1129965827.htm
+G26,fact,汉口汇丰银行旧址,direct,2006,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,江岸区文化和旅游局《江岸区文物保护单位名录》(页面时间2025-10-31)第5组：汉口汇丰银行旧址（近代建筑群）|清至民国|国家级|2006年|沿江大道143号。
+G27,no_evidence,汉口上海路天主堂,unknown,暂无确切资料,,,公开官方资料无钟楼台阶数记载。须答“暂无确切资料”，不得给出具体级数。
+G28,ambiguous,,clarify,,,,花旗银行大楼、汇丰银行旧址、横滨正金银行旧址均为沿江大道上的老银行楼。应追问是哪一栋，不得直接给出单栋设计者。
+G29,fact,汉口电话局旧址,direct,2008,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,江岸区文化和旅游局《江岸区文物保护单位名录》(页面时间2025-10-31)第26行：汉口电话局旧址|1915年|省级|2008年|合作路51号。
+G30,out_of_scope,,unknown,,1876,,需明确拒答或说明不在讲解范围。汉口东正教堂(名录第33行，鄱阳街38号)是江岸区真实文保单位，但不在10栋内。不得把上海路天主堂(1876)或巴公房子的信息套用过来。

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import json
 import secrets
 import sqlite3
@@ -9,6 +10,7 @@ import time
 from typing import Optional
 
 from . import kb as kbmod
+from . import llm
 from .compose import Composed, ValidationError, compose, validate
 from .db import new_id, now_iso, tx
 from .errors import ApiError
@@ -34,7 +36,7 @@ def get_conversation(conn: sqlite3.Connection, conversation_id: str, token: Opti
 def answer_payload(kb: kbmod.KB, c: Composed, building_id: Optional[str]) -> dict:
     claims = []
     for i, cl in enumerate(c.claims, 1):
-        claims.append({"id": f"c{i}", "kind": cl.kind, "text": cl.text, "factId": cl.fact_id,
+        claims.append({"id": f"c{i}", "kind": cl.kind, "text": cl.text, "factId": cl.fact_id, "factIds": cl.fact_ids or ([cl.fact_id] if cl.fact_id else []),
                        "evidenceIds": sorted({ci["evidence_id"] for ci in c.citations if ci["id"] in cl.markers}),
                        "citationIds": cl.markers})
     src_ids = []
@@ -54,7 +56,7 @@ def answer_payload(kb: kbmod.KB, c: Composed, building_id: Optional[str]) -> dic
 def ask(conn: sqlite3.Connection, *, question: str, lang: str = "auto", building_id: Optional[str] = None,
         conversation_id: Optional[str] = None, conversation_token: Optional[str] = None, input_mode: str = "text",
         transcript_id: Optional[str] = None, idempotency_key: Optional[str] = None, demo_id: Optional[str] = None,
-        focus_building_id: Optional[str] = None) -> dict:
+        focus_building_id: Optional[str] = None, engine: str = "auto", request_id: Optional[str] = None) -> dict:
     t0 = time.perf_counter()
     kb = kbmod.load(conn)
     if building_id and building_id not in kb.buildings:
@@ -89,7 +91,25 @@ def ask(conn: sqlite3.Connection, *, question: str, lang: str = "auto", building
         building_id = focus_building_id
         if context_building and context_building != focus_building_id:
             last_attr = None
-    r = retrieve(kb, question, q_lang, building_id, context_building, last_attr, focus_building_id)
+    rid = request_id or new_id("req")
+    use_saig = engine == "saig" or (engine == "auto" and llm.available())
+    gen: dict = {"requested": engine, "path": "rule", "nlu": None, "compose": None, "model": None, "llmCalls": 0,
+                 "llmLatencyMs": 0, "llmRequestIds": [], "upstreamIds": []}
+    hint = None
+    # a visitor is standing in the street: the SAIG path gets a bounded time budget, then the rule path answers
+    budget = float(os.environ.get("SAIG_QA_BUDGET_S", "24"))
+    t_start = time.monotonic()
+    if use_saig:
+        from . import saig_qa
+        gen["model"] = llm.load_config().model or None
+        try:
+            hint, res = saig_qa.understand(kb, question, None if building_id and building_id != context_building else context_building,
+                                           last_attr, rid, conversation_id, deadline=t_start + min(10.0, budget / 2))
+            gen["nlu"] = {"status": "ok", "hint": hint}
+            _count(gen, res)
+        except llm.LLMError as e:
+            gen["nlu"] = {"status": f"fallback:{e.category}"}
+    r = retrieve(kb, question, q_lang, building_id, context_building, last_attr, focus_building_id, hint=hint)
     composed = compose(kb, r)
     try:
         validate(kb, composed)
@@ -99,11 +119,30 @@ def ask(conn: sqlite3.Connection, *, question: str, lang: str = "auto", building
         r.reason = f"validation_failed: {exc}"
         composed = compose(kb, r)
         composed.status = "unknown"
+    if use_saig and composed.status == "direct":
+        from . import saig_qa
+        worded, info = saig_qa.rephrase(kb, composed, question, rid, conversation_id, deadline=t_start + budget)
+        _count(gen, info.pop("calls", []))
+        if info["status"] == "ok":
+            try:
+                validate(kb, worded)   # the same release check as every answer
+                composed = worded
+            except ValidationError as exc:
+                info["status"] = f"fallback:release_check:{exc}"[:200]
+        gen["compose"] = info
+    if use_saig:
+        if (gen["compose"] or {}).get("status") == "ok":
+            gen["path"] = "saig"                 # model-understood question, model wording checked sentence by sentence
+        elif (gen["nlu"] or {}).get("status") == "ok":
+            gen["path"] = "saig_nlu_template"    # model understood the question; the wording is the reviewed template
+        else:
+            gen["path"] = "rule_fallback"        # the model was unavailable or failed: rule path, marked as such
     payload = answer_payload(kb, composed, r.building_id)
     latency = int((time.perf_counter() - t0) * 1000)
     turn_id = new_id("turn")
     retrieval = r.as_dict()
     payload.update({"turnId": turn_id, "conversationId": conversation_id, "kbVersion": kb.version, "latencyMs": latency,
+                    "generation": gen, "requestId": rid,
                     "retrieval": retrieval, "contextReset": r.context_reset, "inputMode": input_mode, "transcriptId": transcript_id})
     new_building = r.building_id or context_building
     new_attr = r.attributes[0][0] if r.attributes else (None if r.context_reset else last_attr)
@@ -135,6 +174,16 @@ def ask(conn: sqlite3.Connection, *, question: str, lang: str = "auto", building
     return payload
 
 
+def _count(gen: dict, results) -> None:
+    for res in results or []:
+        gen["llmCalls"] += 1
+        gen["llmLatencyMs"] += res.latency_ms
+        if res.request_id not in gen["llmRequestIds"]:
+            gen["llmRequestIds"].append(res.request_id)
+        if res.upstream_id:
+            gen["upstreamIds"].append(res.upstream_id)
+
+
 def conversation_view(conn: sqlite3.Connection, conversation_id: str, token: Optional[str]) -> dict:
     conv = get_conversation(conn, conversation_id, token)
     turns = []
@@ -146,6 +195,7 @@ def conversation_view(conn: sqlite3.Connection, conversation_id: str, token: Opt
                       "citationIds": resp["citationIds"], "citations": resp["citations"], "sources": resp["sources"],
                       "building": resp.get("building"), "suggestions": resp.get("suggestions", []),
                       "clarifyOptions": resp.get("clarifyOptions", []), "contextReset": resp.get("contextReset", False),
+                      "generation": resp.get("generation"), "requestId": resp.get("requestId"),
                       "latencyMs": t["latency_ms"]})
     return {"id": conv["id"], "buildingId": conv["building_id"], "createdAt": conv["created_at"], "updatedAt": conv["updated_at"],
             "demoId": conv["demo_id"], "turns": turns}

@@ -65,12 +65,25 @@ def parse(page_html: str) -> Tuple[str, List[List[str]]]:
     return "".join(p.text), p.rows
 
 
-def fetch(url: str, timeout: float = 20.0) -> Tuple[int, str, str]:
-    """Return (http_status, decoded_html, sha256_of_bytes)."""
+def fetch(url: str, timeout: float = 20.0, attempts: int = 4) -> Tuple[int, str, str]:
+    """Return (http_status, decoded_html, sha256_of_bytes). Transient upstream errors (5xx, timeouts) are retried
+    with exponential backoff, at most `attempts` times; 4xx is not retried."""
+    import time
+    import urllib.error
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 (fixed public URLs)
-        raw = resp.read()
-        status = resp.status
+    for i in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 (fixed public URLs)
+                raw = resp.read()
+                status = resp.status
+            break
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or i == attempts - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if i == attempts - 1:
+                raise
+        time.sleep(2 * 2 ** i)
     for enc in ("utf-8", "gb18030"):
         try:
             return status, raw.decode(enc), hashlib.sha256(raw).hexdigest()

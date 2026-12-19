@@ -317,3 +317,30 @@ def test_U42_contractor_cues_and_short_bank_name(kb):
     assert r.building_id == "citibank" and c.status == "direct" and "Wei Qingji" in _text(c)
     r, _ = _ask(kb, "正金那栋楼有几层？")
     assert r.building_id == "yokohama"
+
+
+def test_U43_superlative_answers_sourced_fact_with_note(kb):
+    # a ranking word the sources do not use: give the sourced year, say the sources make no such claim
+    r, c = _ask(kb, "上海路天主堂算不算武汉最老的教堂？")
+    assert c.status == "direct" and r.superlative_unsupported
+    t = _text(c)
+    assert "现有资料没有作出" in t and "1876" in t
+    r, c = _ask(kb, "Is the Xintai Building the tallest old building on the riverfront?", lang="en")
+    assert c.status == "direct" and "make no claim" in _text(c) and "31" in _text(c)
+    # "originally" is not a ranking
+    r, c = _ask(kb, "横滨正金银行最早是做什么的？")
+    assert r.superlative is None
+    r, _ = _ask(kb, "What was the Citibank building first used for?", lang="en")
+    assert r.superlative is None
+    # no fact bears on it: still refuse
+    r, c = _ask(kb, "赞育药房是不是汉口唯一的西药房？")
+    assert c.status == "unknown"
+
+
+def test_U44_every_fact_sentence_reads_on_its_own(kb):
+    import re
+    bad_zh = re.compile(r"^(该文|该报道|同文|此外|另外|同时)|同时称|该文|该报道|该介绍|此楼|该楼|称其为")
+    bad_en = re.compile(r"^(The same|It |Its |This |Also|The report |The article |The feature )|the same (report|article)", re.I)
+    for f in kb.facts.values():
+        assert not bad_zh.search(f.statement_zh), f.id
+        assert not bad_en.search(f.statement_en), f.id

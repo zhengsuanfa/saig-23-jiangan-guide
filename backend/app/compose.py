@@ -21,6 +21,7 @@ T = {
     "unknown_topic": {"zh": "现有公开资料未记载{topic}，本导览不作推测。", "en": "The public sources collected here do not record {topic}, and this guide does not speculate."},
     "unknown_no_attr": {"zh": "这个问题在已收录的资料里找不到可靠依据，本导览不作推测。", "en": "Nothing in the collected sources answers this reliably, and this guide does not speculate."},
     "superlative": {"zh": "现有资料没有作出“{word}”这样的判断。", "en": "The sources make no claim about being the “{word}”."},
+    "superlative_note": {"zh": "现有资料没有作出“{word}”这样的判断；资料原文记载如下：", "en": "The sources make no claim that it is the “{word}”; here is what they do record:"},
     "related": {"zh": "有出处可查的相关资料：", "en": "Related information that is sourced:"},
     "conflict": {"zh": "不同资料的记载不一致，暂无法确定：", "en": "The sources disagree, so this cannot be settled:"},
     "premise_wrong": {"zh": "这个说法与资料不符。", "en": "That does not match the sources."},
@@ -61,10 +62,11 @@ LEVEL_EN = {"国家级": "national", "省级": "provincial", "市级": "municipa
 
 @dataclass
 class Claim:
-    kind: str                 # fact | connector
+    kind: str                 # fact | connector | generated (SAIG wording of cited facts, checked sentence by sentence)
     text: str
     fact_id: Optional[str] = None
     markers: List[int] = field(default_factory=list)
+    fact_ids: List[str] = field(default_factory=list)
 
 
 @dataclass
@@ -193,6 +195,8 @@ def compose(kb: KB, r: Retrieval) -> Composed:
                     claims.append(conn("premise_wrong"))
             elif r.premise_years <= primary_years:
                 claims.append(conn("premise_yes"))
+        if r.superlative_unsupported and r.superlative:
+            claims.append(conn("superlative_note", word=r.superlative))
         for f in r.facts + extra_facts:
             claims.append(fact_claim(f))
         # a built/completed year from reports: show the heritage lists' period column when it gives another year
@@ -259,6 +263,21 @@ def validate(kb: KB, c: Composed) -> None:
     connector_texts = {v[c.language] for v in T.values()}
     by_marker = {ci["id"]: ci for ci in c.citations}
     for cl in c.claims:
+        if cl.kind == "generated":
+            from .saig_qa import check_sentence
+            facts = [kb.facts[x] for x in cl.fact_ids if x in kb.facts]
+            if len(facts) != len(cl.fact_ids) or not cl.markers:
+                raise ValidationError("generated sentence cites an unknown fact or no evidence")
+            for m in cl.markers:
+                ci = by_marker.get(m)
+                if not ci or not any(ci["evidence_id"] in f.evidence_ids for f in facts):
+                    raise ValidationError(f"citation [{m}] does not belong to the cited facts")
+                if kb.evidence[ci["evidence_id"]]["verify_ok"] == 0:
+                    raise ValidationError(f"evidence {ci['evidence_id']} failed online verification")
+            why = check_sentence(kb, cl.text, facts, c.language)
+            if why:
+                raise ValidationError(f"generated sentence not supported: {why}")
+            continue
         if cl.kind == "fact":
             f = kb.facts.get(cl.fact_id or "")
             if not f:

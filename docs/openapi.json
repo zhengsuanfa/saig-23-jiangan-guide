@@ -6,6 +6,232 @@
   "version": "0.9.0"
  },
  "paths": {
+  "/api/v1/llm/probe": {
+   "post": {
+    "tags": [
+     "llm"
+    ],
+    "summary": "经本后端向 SAIG 发送一次连通性探测（1 次真实调用，需评委演示令牌，限频）",
+    "operationId": "llm_probe_api_v1_llm_probe_post",
+    "parameters": [
+     {
+      "name": "x-demo-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Demo-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProbeIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unauthorized"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Request Entity Too Large"
+     },
+     "415": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unsupported Media Type"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     },
+     "502": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Bad Gateway"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     },
+     "504": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Gateway Timeout"
+     }
+    }
+   }
+  },
+  "/api/v1/llm/calls": {
+   "get": {
+    "tags": [
+     "llm"
+    ],
+    "summary": "SAIG 调用记录（脱敏：无密钥、提示词只存哈希与长度；需评委演示令牌）",
+    "operationId": "llm_calls_api_v1_llm_calls_get",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 30,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "x-demo-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Demo-Token"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/health": {
    "get": {
     "tags": [
@@ -4340,6 +4566,30 @@
        }
       ],
       "title": "Idempotentreplay"
+     },
+     "requestId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Requestid"
+     },
+     "generation": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Generation",
+      "description": "回答路径：path=rule | saig | saig_nlu_template | rule_fallback；nlu/compose 各自状态、模型名、调用次数、耗时与请求 ID"
      }
     },
     "type": "object",
@@ -4515,6 +4765,14 @@
       ],
       "title": "Factid"
      },
+     "factIds": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Factids",
+      "description": "该句依据的事实 id（SAIG 措辞句可合并多条事实）"
+     },
      "evidenceIds": {
       "items": {
        "type": "string"
@@ -4615,6 +4873,19 @@
     "type": "object",
     "title": "HTTPValidationError"
    },
+   "ProbeIn": {
+    "properties": {
+     "prompt": {
+      "type": "string",
+      "maxLength": 60,
+      "title": "Prompt",
+      "description": "固定的连通性探测语句，只能是这一句或其英文版",
+      "default": "只回复 SAIG OK"
+     }
+    },
+    "type": "object",
+    "title": "ProbeIn"
+   },
    "QuestionIn": {
     "properties": {
      "question": {
@@ -4686,6 +4957,13 @@
       ],
       "title": "Focus Building Id",
       "description": "澄清（clarify）后游客选中的建筑，覆盖问题中的歧义"
+     },
+     "engine": {
+      "type": "string",
+      "pattern": "^(auto|rule|saig)$",
+      "title": "Engine",
+      "description": "auto：SAIG 可用时走 SAIG 路径（模型理解问题 + 受约束措辞），否则规则路径；rule：只用规则路径；saig：要求 SAIG，失败则回落规则路径并在 generation.path 标明",
+      "default": "auto"
      }
     },
     "type": "object",

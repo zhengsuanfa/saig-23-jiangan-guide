@@ -1,5 +1,5 @@
 {
- "kb_version": "kb-ccb7cbd05cda",
+ "kb_version": "kb-6fc3b7876239",
  "built_on": "2026-12-19",
  "note": "英文名称为检索别名，不是官方译名。地址、级别、公布时间、时代均按名录原栏位分别存储；“时代”栏不等于建成年份。",
  "sources": [
@@ -3224,8 +3224,8 @@
    "building_id": "bagong",
    "attribute": "builder",
    "value": "由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造",
-   "statement_zh": "报道记载，巴公房子由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造。",
-   "statement_en": "The report states that Bagong House was built jointly by two brothers, Russian tea merchants whose names the article gives in Chinese as “大巴公” J·K·巴诺夫 (“Big Bagong”) and “小巴公” 齐诺·巴诺夫 (“Little Bagong”).",
+   "statement_zh": "长江日报《巴公房子复活记》（2022年，武汉市政府网转载）记载，巴公房子由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造。",
+   "statement_en": "The Changjiang Daily report “Revival of Bagong House” (2022, reprinted on the Wuhan government website) states that Bagong House was built jointly by two brothers, Russian tea merchants whose names the article gives in Chinese as “大巴公” J·K·巴诺夫 (“Big Bagong”) and “小巴公” 齐诺·巴诺夫 (“Little Bagong”).",
    "evidence_ids": [
     "E-BG-HIST-1"
    ],
@@ -4268,8 +4268,8 @@
    "building_id": "hsbc",
    "attribute": "current_use",
    "value": "现为光大银行",
-   "statement_zh": "该文同时称，这栋大楼至今还耸立在汉口沿江大道上，现为光大银行。",
-   "statement_en": "The same 2025 article says the building still stands on Yanjiang Avenue in Hankou and is now used by China Everbright Bank.",
+   "statement_zh": "江岸区委宣传部与长江网2025年的图文报道称，汉口汇丰银行旧址至今还耸立在汉口沿江大道上，现为光大银行。",
+   "statement_en": "A 2025 photo feature by the Jiang'an District publicity department and cjn.cn says the former HSBC building in Hankou still stands on Yanjiang Avenue and is now used by China Everbright Bank.",
    "evidence_ids": [
     "E-WH25-2"
    ],
@@ -4325,7 +4325,7 @@
    "attribute": "style",
    "value": "颇具俄罗斯建筑风格",
    "statement_zh": "《巴公房子复活记》称，巴公房子整个大楼外观立面严谨对称，颇具俄罗斯建筑风格。",
-   "statement_en": "The report “Revival of Bagong House” says the facade of the whole building is strictly symmetrical, with a distinctly Russian architectural flavour.",
+   "statement_en": "The Changjiang Daily report “Revival of Bagong House” (2022) says the facade of the whole building is strictly symmetrical, with a distinctly Russian architectural flavour.",
    "evidence_ids": [
     "E-V-BG-STYLE-RU"
    ],
@@ -4483,7 +4483,7 @@
    "building_id": "bagong",
    "attribute": "builder",
    "value": "J.K. Banov and Chino Banov",
-   "statement_zh": "武汉市政府英文网站2023年的报道称，俄国茶商兄弟J.K. Banov和Chino Banov于1910年共同建成此楼。",
+   "statement_zh": "武汉市政府英文网站2023年的报道称，俄国茶商兄弟J.K. Banov和Chino Banov于1910年共同建成巴公房子。",
    "statement_en": "A 2023 report on the Wuhan government's English site says the Russian tea-merchant brothers J.K. Banov and Chino Banov built it together in 1910.",
    "evidence_ids": [
     "E-V-BG-BANOV-EN"
@@ -4616,7 +4616,7 @@
    "building_id": "deming",
    "attribute": "floors",
    "value": "楼高5层",
-   "statement_zh": "中新网2019年的报道称江汉饭店（原德明饭店）楼高5层，1995年重新装修；新华社同期报道也称其为五层建筑。",
+   "statement_zh": "中新网2019年的报道称江汉饭店（原德明饭店）楼高5层，1995年重新装修；新华社同期报道也称江汉饭店为五层建筑。",
    "statement_en": "A 2019 China News Service report says the Jianghan Hotel (formerly Deming Hotel) has 5 floors and was refurbished in 1995; Xinhua also described it as a five-story building.",
    "evidence_ids": [
     "E-V-DM-CNS",
@@ -4661,8 +4661,8 @@
    "building_id": "deming",
    "attribute": "name",
    "value": "Jianghan Hotel",
-   "statement_zh": "新华社2019年的英文报道称其为“the century-old Jianghan Hotel”。",
-   "statement_en": "Xinhua's 2019 English report calls it “the century-old Jianghan Hotel”.",
+   "statement_zh": "新华社2019年的英文报道称江汉饭店（原德明饭店）为“the century-old Jianghan Hotel”。",
+   "statement_en": "Xinhua's 2019 English report calls the Jianghan Hotel (formerly Deming Hotel) “the century-old Jianghan Hotel”.",
    "evidence_ids": [
     "E-V-DM-XHNAME"
    ],
@@ -4727,8 +4727,8 @@
    "building_id": "jingming",
    "attribute": "style",
    "value": "摩登建筑",
-   "statement_zh": "该报道称，景明大楼是当时武汉“独领风骚的摩登建筑”，直接影响了武汉地区的建筑活动及趋势走向。",
-   "statement_en": "The report calls the Jingming Building the leading “modern-style building” of Wuhan in its day, one that directly influenced building trends in the region.",
+   "statement_zh": "中国网2019年转载的楚天都市报报道称，景明大楼是当时武汉“独领风骚的摩登建筑”，直接影响了武汉地区的建筑活动及趋势走向。",
+   "statement_en": "A 2019 Chutian Metropolis Daily report reprinted by China.com.cn calls the Jingming Building the leading “modern-style building” of Wuhan in its day, one that directly influenced building trends in the region.",
    "evidence_ids": [
     "E-V-JM-MODERN"
    ],
@@ -4834,8 +4834,8 @@
    "building_id": "xintai",
    "attribute": "name",
    "value": "俄商新泰大楼",
-   "statement_zh": "长江网2013年的介绍称，人们习惯称此楼为“俄商新泰大楼”，其实它并非俄商所建；中国网转载的报道也称重建后的大楼沿用了俄商新泰大楼的名称。",
-   "statement_en": "A 2013 Changjiang Net feature notes that people habitually call it the “Russian merchants' Xintai Building”, although it was not built by Russian merchants; the 2019 report adds that the rebuilt block kept that name.",
+   "statement_zh": "长江网2013年的介绍称，人们习惯称新泰大楼为“俄商新泰大楼”，其实新泰大楼并非俄商所建；中国网转载的报道也称重建后的大楼沿用了俄商新泰大楼的名称。",
+   "statement_en": "A 2013 Changjiang Net feature notes that people habitually call the Xintai Building the “Russian merchants' Xintai Building”, although it was not built by Russian merchants; the 2019 report adds that the rebuilt block kept that name.",
    "evidence_ids": [
     "E-V-XT-NOTRU",
     "E-V-XT-REBUILD"
@@ -4882,7 +4882,7 @@
    "building_id": "xintai",
    "attribute": "architect",
    "value": "景明洋行",
-   "statement_zh": "长江网2013年的介绍称，此楼由以古典主义风格见长的英商景明洋行设计。",
+   "statement_zh": "长江网2013年的介绍称，新泰大楼由以古典主义风格见长的英商景明洋行设计。",
    "statement_en": "A 2013 Changjiang Net feature says the building was designed by the British firm 景明洋行, known for its classical style.",
    "evidence_ids": [
     "E-V-XT-DESIGN"
@@ -4903,8 +4903,8 @@
    "building_id": "xintai",
    "attribute": "style",
    "value": "古典主义",
-   "statement_zh": "该介绍称，景明洋行设计此楼时仍采用三段构图、中部柱式、上建塔楼等古典主义手法，但省却了繁杂的雕刻和装饰，整幢楼显得简洁清爽又不失庄重，流露着现代建筑精神。",
-   "statement_en": "The feature says the design keeps classical devices — a three-part composition, central columns and a tower on top — but leaves out elaborate carving, so the building looks clean yet dignified, with a modern spirit.",
+   "statement_zh": "长江网2013年的介绍称，景明洋行设计新泰大楼时仍采用三段构图、中部柱式、上建塔楼等古典主义手法，但省却了繁杂的雕刻和装饰，整幢楼显得简洁清爽又不失庄重，流露着现代建筑精神。",
+   "statement_en": "The 2013 Changjiang Net feature says the design of the Xintai Building keeps classical devices — a three-part composition, central columns and a tower on top — but leaves out elaborate carving, so the building looks clean yet dignified, with a modern spirit.",
    "evidence_ids": [
     "E-V-XT-DESIGN",
     "E-V-XT-SIMPLE"
@@ -4925,8 +4925,8 @@
    "building_id": "xintai",
    "attribute": "floors",
    "value": "5层",
-   "statement_zh": "长江网2013年的介绍称，此楼为5层钢筋混凝土结构。",
-   "statement_en": "The 2013 Changjiang Net feature says it is a 5-storey reinforced-concrete building.",
+   "statement_zh": "长江网2013年的介绍称，新泰大楼为5层钢筋混凝土结构。",
+   "statement_en": "The 2013 Changjiang Net feature says the Xintai Building is a 5-storey reinforced-concrete building.",
    "evidence_ids": [
     "E-V-XT-5F"
    ],
@@ -4991,8 +4991,8 @@
    "building_id": "citibank",
    "attribute": "floors",
    "value": "5层",
-   "statement_zh": "该报道称花旗银行大楼旧址为5层花岗岩建筑。",
-   "statement_en": "The same report says it is a five-storey granite building.",
+   "statement_zh": "中国网2019年转载的楚天都市报报道称，花旗银行大楼旧址为5层花岗岩建筑。",
+   "statement_en": "A 2019 Chutian Metropolis Daily report reprinted by China.com.cn says the former Citibank building is a five-storey granite building.",
    "evidence_ids": [
     "E-V-CB-STYLE"
    ],
@@ -5012,8 +5012,8 @@
    "building_id": "citibank",
    "attribute": "architect",
    "value": "景明洋行",
-   "statement_zh": "该报道称，在汉口的几十年内，景明洋行设计了一系列武汉著名近代建筑，其中包括花旗银行。",
-   "statement_en": "The report says that over several decades in Hankou the firm 景明洋行 designed a series of well-known modern buildings in Wuhan, including the Citibank building.",
+   "statement_zh": "中国网2019年转载的楚天都市报报道称，在汉口的几十年内，景明洋行设计了一系列武汉著名近代建筑，其中包括花旗银行。",
+   "statement_en": "A 2019 Chutian Metropolis Daily report reprinted by China.com.cn says that over several decades in Hankou the firm 景明洋行 designed a series of well-known modern buildings in Wuhan, including the Citibank building.",
    "evidence_ids": [
     "E-V-CB-FIRM"
    ],
@@ -5033,8 +5033,8 @@
    "building_id": "citibank",
    "attribute": "completion_year",
    "value": "1921年",
-   "statement_zh": "据该报道中该楼物业负责人的介绍，这栋大楼建于1919年至1921年，由魏清记营造厂承建。",
-   "statement_en": "According to the building's property manager quoted in the report, it was built from 1919 to 1921 by the Wei Qingji construction firm (魏清记营造厂).",
+   "statement_zh": "据中国网2019年转载的楚天都市报报道中物业负责人的介绍，花旗银行大楼建于1919年至1921年，由魏清记营造厂承建。",
+   "statement_en": "According to the property manager quoted in a 2019 Chutian Metropolis Daily report reprinted by China.com.cn, the Citibank building was built from 1919 to 1921 by the Wei Qingji construction firm (魏清记营造厂).",
    "evidence_ids": [
     "E-V-CB-1919"
    ],
@@ -5054,7 +5054,7 @@
    "building_id": "citibank",
    "attribute": "builder",
    "value": "魏清记营造厂承建",
-   "statement_zh": "据中国网2019年转载报道中该楼物业负责人的介绍，花旗银行大楼由魏清记营造厂承建。",
+   "statement_zh": "据中国网2019年转载的报道中花旗银行大楼物业负责人的介绍，花旗银行大楼由魏清记营造厂承建。",
    "statement_en": "According to the building's property manager quoted in the 2019 report reprinted by China.com.cn, the Citibank building was constructed by the Wei Qingji construction firm (魏清记营造厂).",
    "evidence_ids": [
     "E-V-CB-1919"
@@ -5075,8 +5075,8 @@
    "building_id": "citibank",
    "attribute": "start_year",
    "value": "1919年",
-   "statement_zh": "据该报道中该楼物业负责人的介绍，这栋大楼于1919年开始建造。",
-   "statement_en": "According to the property manager quoted in the report, construction began in 1919.",
+   "statement_zh": "据中国网2019年转载的楚天都市报报道中物业负责人的介绍，花旗银行大楼于1919年开始建造。",
+   "statement_en": "According to the property manager quoted in a 2019 Chutian Metropolis Daily report reprinted by China.com.cn, construction of the Citibank building began in 1919.",
    "evidence_ids": [
     "E-V-CB-1919"
    ],
@@ -5358,8 +5358,8 @@
    "building_id": "yokohama",
    "attribute": "floors",
    "value": "4层",
-   "statement_zh": "长江网2013年的介绍称，该楼为4层大楼。",
-   "statement_en": "Changjiang Net's 2013 feature describes it as a 4-storey building.",
+   "statement_zh": "长江网2013年的介绍称，横滨正金银行旧址为4层大楼。",
+   "statement_en": "Changjiang Net's 2013 feature describes the former Yokohama Specie Bank building as a 4-storey building.",
    "evidence_ids": [
     "E-V-YK-HEMMINGS"
    ],
@@ -5401,8 +5401,8 @@
    "building_id": "yokohama",
    "attribute": "current_use",
    "value": "省国际信托投资公司",
-   "statement_zh": "长江网2013年的介绍称，该楼当时由省国际信托投资公司使用；此后的用途暂无确切资料。",
-   "statement_en": "Changjiang Net's 2013 feature says the building was then used by the provincial international trust and investment company; its use since then is not recorded in the sources collected here.",
+   "statement_zh": "长江网2013年的介绍称，横滨正金银行旧址当时由省国际信托投资公司使用；此后的用途暂无确切资料。",
+   "statement_en": "Changjiang Net's 2013 feature says the former Yokohama Specie Bank building was then used by the provincial international trust and investment company; its use since then is not recorded in the sources collected here.",
    "evidence_ids": [
     "E-V-YK-2013USE"
    ],
@@ -5551,7 +5551,7 @@
     {
      "kind": "fact",
      "fact_id": "bagong.builder.wh",
-     "text": "报道记载，巴公房子由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造。"
+     "text": "长江日报《巴公房子复活记》（2022年，武汉市政府网转载）记载，巴公房子由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造。"
     },
     {
      "kind": "fact",
@@ -5625,7 +5625,7 @@
     {
      "kind": "fact",
      "fact_id": "bagong.builder.wh",
-     "text": "The report states that Bagong House was built jointly by two brothers, Russian tea merchants whose names the article gives in Chinese as “大巴公” J·K·巴诺夫 (“Big Bagong”) and “小巴公” 齐诺·巴诺夫 (“Little Bagong”)."
+     "text": "The Changjiang Daily report “Revival of Bagong House” (2022, reprinted on the Wuhan government website) states that Bagong House was built jointly by two brothers, Russian tea merchants whose names the article gives in Chinese as “大巴公” J·K·巴诺夫 (“Big Bagong”) and “小巴公” 齐诺·巴诺夫 (“Little Bagong”)."
     },
     {
      "kind": "fact",
@@ -5694,7 +5694,7 @@
     {
      "kind": "fact",
      "fact_id": "deming.floors.media",
-     "text": "中新网2019年的报道称江汉饭店（原德明饭店）楼高5层，1995年重新装修；新华社同期报道也称其为五层建筑。"
+     "text": "中新网2019年的报道称江汉饭店（原德明饭店）楼高5层，1995年重新装修；新华社同期报道也称江汉饭店为五层建筑。"
     },
     {
      "kind": "fact",
@@ -5709,7 +5709,7 @@
     {
      "kind": "fact",
      "fact_id": "deming.name.xh",
-     "text": "新华社2019年的英文报道称其为“the century-old Jianghan Hotel”。"
+     "text": "新华社2019年的英文报道称江汉饭店（原德明饭店）为“the century-old Jianghan Hotel”。"
     },
     {
      "kind": "fact",
@@ -5793,7 +5793,7 @@
     {
      "kind": "fact",
      "fact_id": "deming.name.xh",
-     "text": "Xinhua's 2019 English report calls it “the century-old Jianghan Hotel”."
+     "text": "Xinhua's 2019 English report calls the Jianghan Hotel (formerly Deming Hotel) “the century-old Jianghan Hotel”."
     },
     {
      "kind": "fact",
@@ -5867,7 +5867,7 @@
     {
      "kind": "fact",
      "fact_id": "jingming.style.cc19",
-     "text": "该报道称，景明大楼是当时武汉“独领风骚的摩登建筑”，直接影响了武汉地区的建筑活动及趋势走向。"
+     "text": "中国网2019年转载的楚天都市报报道称，景明大楼是当时武汉“独领风骚的摩登建筑”，直接影响了武汉地区的建筑活动及趋势走向。"
     },
     {
      "kind": "fact",
@@ -5956,7 +5956,7 @@
     {
      "kind": "fact",
      "fact_id": "jingming.style.cc19",
-     "text": "The report calls the Jingming Building the leading “modern-style building” of Wuhan in its day, one that directly influenced building trends in the region."
+     "text": "A 2019 Chutian Metropolis Daily report reprinted by China.com.cn calls the Jingming Building the leading “modern-style building” of Wuhan in its day, one that directly influenced building trends in the region."
     },
     {
      "kind": "fact",
@@ -6045,7 +6045,7 @@
     {
      "kind": "fact",
      "fact_id": "xintai.architect.cjn13",
-     "text": "长江网2013年的介绍称，此楼由以古典主义风格见长的英商景明洋行设计。"
+     "text": "长江网2013年的介绍称，新泰大楼由以古典主义风格见长的英商景明洋行设计。"
     },
     {
      "kind": "fact",
@@ -6055,12 +6055,12 @@
     {
      "kind": "fact",
      "fact_id": "xintai.style.cjn13",
-     "text": "该介绍称，景明洋行设计此楼时仍采用三段构图、中部柱式、上建塔楼等古典主义手法，但省却了繁杂的雕刻和装饰，整幢楼显得简洁清爽又不失庄重，流露着现代建筑精神。"
+     "text": "长江网2013年的介绍称，景明洋行设计新泰大楼时仍采用三段构图、中部柱式、上建塔楼等古典主义手法，但省却了繁杂的雕刻和装饰，整幢楼显得简洁清爽又不失庄重，流露着现代建筑精神。"
     },
     {
      "kind": "fact",
      "fact_id": "xintai.floors.cjn13",
-     "text": "长江网2013年的介绍称，此楼为5层钢筋混凝土结构。"
+     "text": "长江网2013年的介绍称，新泰大楼为5层钢筋混凝土结构。"
     },
     {
      "kind": "fact",
@@ -6075,7 +6075,7 @@
     {
      "kind": "fact",
      "fact_id": "xintai.notrussian.cjn13",
-     "text": "长江网2013年的介绍称，人们习惯称此楼为“俄商新泰大楼”，其实它并非俄商所建；中国网转载的报道也称重建后的大楼沿用了俄商新泰大楼的名称。"
+     "text": "长江网2013年的介绍称，人们习惯称新泰大楼为“俄商新泰大楼”，其实新泰大楼并非俄商所建；中国网转载的报道也称重建后的大楼沿用了俄商新泰大楼的名称。"
     },
     {
      "kind": "fact",
@@ -6174,12 +6174,12 @@
     {
      "kind": "fact",
      "fact_id": "xintai.style.cjn13",
-     "text": "The feature says the design keeps classical devices — a three-part composition, central columns and a tower on top — but leaves out elaborate carving, so the building looks clean yet dignified, with a modern spirit."
+     "text": "The 2013 Changjiang Net feature says the design of the Xintai Building keeps classical devices — a three-part composition, central columns and a tower on top — but leaves out elaborate carving, so the building looks clean yet dignified, with a modern spirit."
     },
     {
      "kind": "fact",
      "fact_id": "xintai.floors.cjn13",
-     "text": "The 2013 Changjiang Net feature says it is a 5-storey reinforced-concrete building."
+     "text": "The 2013 Changjiang Net feature says the Xintai Building is a 5-storey reinforced-concrete building."
     },
     {
      "kind": "fact",
@@ -6194,7 +6194,7 @@
     {
      "kind": "fact",
      "fact_id": "xintai.notrussian.cjn13",
-     "text": "A 2013 Changjiang Net feature notes that people habitually call it the “Russian merchants' Xintai Building”, although it was not built by Russian merchants; the 2019 report adds that the rebuilt block kept that name."
+     "text": "A 2013 Changjiang Net feature notes that people habitually call the Xintai Building the “Russian merchants' Xintai Building”, although it was not built by Russian merchants; the 2019 report adds that the rebuilt block kept that name."
     },
     {
      "kind": "fact",
@@ -6454,22 +6454,22 @@
     {
      "kind": "fact",
      "fact_id": "citibank.start.cc19",
-     "text": "据该报道中该楼物业负责人的介绍，这栋大楼于1919年开始建造。"
+     "text": "据中国网2019年转载的楚天都市报报道中物业负责人的介绍，花旗银行大楼于1919年开始建造。"
     },
     {
      "kind": "fact",
      "fact_id": "citibank.years.cc19",
-     "text": "据该报道中该楼物业负责人的介绍，这栋大楼建于1919年至1921年，由魏清记营造厂承建。"
+     "text": "据中国网2019年转载的楚天都市报报道中物业负责人的介绍，花旗银行大楼建于1919年至1921年，由魏清记营造厂承建。"
     },
     {
      "kind": "fact",
      "fact_id": "citibank.contractor.cc19",
-     "text": "据中国网2019年转载报道中该楼物业负责人的介绍，花旗银行大楼由魏清记营造厂承建。"
+     "text": "据中国网2019年转载的报道中花旗银行大楼物业负责人的介绍，花旗银行大楼由魏清记营造厂承建。"
     },
     {
      "kind": "fact",
      "fact_id": "citibank.architect.cc19",
-     "text": "该报道称，在汉口的几十年内，景明洋行设计了一系列武汉著名近代建筑，其中包括花旗银行。"
+     "text": "中国网2019年转载的楚天都市报报道称，在汉口的几十年内，景明洋行设计了一系列武汉著名近代建筑，其中包括花旗银行。"
     },
     {
      "kind": "fact",
@@ -6479,7 +6479,7 @@
     {
      "kind": "fact",
      "fact_id": "citibank.floors.cc19",
-     "text": "该报道称花旗银行大楼旧址为5层花岗岩建筑。"
+     "text": "中国网2019年转载的楚天都市报报道称，花旗银行大楼旧址为5层花岗岩建筑。"
     },
     {
      "kind": "fact",
@@ -6558,12 +6558,12 @@
     {
      "kind": "fact",
      "fact_id": "citibank.start.cc19",
-     "text": "According to the property manager quoted in the report, construction began in 1919."
+     "text": "According to the property manager quoted in a 2019 Chutian Metropolis Daily report reprinted by China.com.cn, construction of the Citibank building began in 1919."
     },
     {
      "kind": "fact",
      "fact_id": "citibank.years.cc19",
-     "text": "According to the building's property manager quoted in the report, it was built from 1919 to 1921 by the Wei Qingji construction firm (魏清记营造厂)."
+     "text": "According to the property manager quoted in a 2019 Chutian Metropolis Daily report reprinted by China.com.cn, the Citibank building was built from 1919 to 1921 by the Wei Qingji construction firm (魏清记营造厂)."
     },
     {
      "kind": "fact",
@@ -6573,7 +6573,7 @@
     {
      "kind": "fact",
      "fact_id": "citibank.architect.cc19",
-     "text": "The report says that over several decades in Hankou the firm 景明洋行 designed a series of well-known modern buildings in Wuhan, including the Citibank building."
+     "text": "A 2019 Chutian Metropolis Daily report reprinted by China.com.cn says that over several decades in Hankou the firm 景明洋行 designed a series of well-known modern buildings in Wuhan, including the Citibank building."
     },
     {
      "kind": "fact",
@@ -6583,7 +6583,7 @@
     {
      "kind": "fact",
      "fact_id": "citibank.floors.cc19",
-     "text": "The same report says it is a five-storey granite building."
+     "text": "A 2019 Chutian Metropolis Daily report reprinted by China.com.cn says the former Citibank building is a five-storey granite building."
     },
     {
      "kind": "fact",
@@ -6702,7 +6702,7 @@
     {
      "kind": "fact",
      "fact_id": "hsbc.current.wh25",
-     "text": "该文同时称，这栋大楼至今还耸立在汉口沿江大道上，现为光大银行。"
+     "text": "江岸区委宣传部与长江网2025年的图文报道称，汉口汇丰银行旧址至今还耸立在汉口沿江大道上，现为光大银行。"
     },
     {
      "kind": "fact",
@@ -6811,7 +6811,7 @@
     {
      "kind": "fact",
      "fact_id": "hsbc.current.wh25",
-     "text": "The same 2025 article says the building still stands on Yanjiang Avenue in Hankou and is now used by China Everbright Bank."
+     "text": "A 2025 photo feature by the Jiang'an District publicity department and cjn.cn says the former HSBC building in Hankou still stands on Yanjiang Avenue and is now used by China Everbright Bank."
     },
     {
      "kind": "fact",
@@ -6905,12 +6905,12 @@
     {
      "kind": "fact",
      "fact_id": "yokohama.floors.cjn13",
-     "text": "长江网2013年的介绍称，该楼为4层大楼。"
+     "text": "长江网2013年的介绍称，横滨正金银行旧址为4层大楼。"
     },
     {
      "kind": "fact",
      "fact_id": "yokohama.current.cjn13",
-     "text": "长江网2013年的介绍称，该楼当时由省国际信托投资公司使用；此后的用途暂无确切资料。"
+     "text": "长江网2013年的介绍称，横滨正金银行旧址当时由省国际信托投资公司使用；此后的用途暂无确切资料。"
     },
     {
      "kind": "fact",
@@ -6984,12 +6984,12 @@
     {
      "kind": "fact",
      "fact_id": "yokohama.floors.cjn13",
-     "text": "Changjiang Net's 2013 feature describes it as a 4-storey building."
+     "text": "Changjiang Net's 2013 feature describes the former Yokohama Specie Bank building as a 4-storey building."
     },
     {
      "kind": "fact",
      "fact_id": "yokohama.current.cjn13",
-     "text": "Changjiang Net's 2013 feature says the building was then used by the provincial international trust and investment company; its use since then is not recorded in the sources collected here."
+     "text": "Changjiang Net's 2013 feature says the former Yokohama Specie Bank building was then used by the provincial international trust and investment company; its use since then is not recorded in the sources collected here."
     },
     {
      "kind": "fact",

@@ -1,0 +1,30 @@
+{
+ "checked_at": "2026-12-19",
+ "how": "backend/app/llm.py through the configured gateway (key never printed); json_schema and invalid-key checks sent directly with the same HTTP transport",
+ "gateway_host": "llm.markyin.com",
+ "model": "qwen4-max",
+ "calls": 4,
+ "results": {
+  "plain_chat": {
+   "ok": true,
+   "reply": "SAIG OK",
+   "latency_ms": 2301,
+   "upstream_id": "resp_e83df901-eb6b-95bd-abd9-0bb75c889247"
+  },
+  "response_format_json_object": {
+   "ok": true,
+   "reply": "{\"ok\": true, \"word\": \"SAIG\"}",
+   "note": "strict JSON returned: used as SAIG_JSON_MODE=json_object"
+  },
+  "response_format_json_schema": {
+   "http": 200,
+   "reply": "```json\n{\"ok\": true}\n```",
+   "note": "accepted but not enforced (reply wrapped in a code fence): not used; schema checked by our own validators"
+  },
+  "invalid_key": {
+   "http": 401,
+   "category": "auth",
+   "note": "classified as auth, never retried"
+  }
+ }
+}

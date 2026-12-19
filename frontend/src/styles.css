@@ -1886,3 +1886,31 @@ a {
   flex-wrap: wrap;
   gap: 10px;
 }
+
+/* answer path note (which engine produced the wording) and the judge's SAIG probe */
+.pathnote {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-3, #8a7b6f);
+}
+.pathnote.rule_fallback {
+  color: #9a5b16;
+}
+.jalert.ok {
+  background: #eef7ef;
+  border-color: #bfdcc3;
+  color: #1f5a2a;
+}
+.probe {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+.probe .jalert {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  word-break: break-all;
+}

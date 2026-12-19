@@ -130,6 +130,17 @@ OVERSPECIFIC: List[Tuple[List[str], List[str], str]] = [
      ["make up", "made up", "invent", "imagine", "pretend", "guess", "speculate", "fictional", "fiction"], "invent"),
 ]
 SUPERLATIVES = (["最早", "第一", "最老", "最古老", "最高", "最大", "唯一", "最先"], ["first", "earliest", "oldest", "tallest", "largest", "biggest", "the only", "highest"])
+# "最早是做什么的 / what was it first used for" means "originally", not a comparison with other buildings
+ORIGINALLY_ZH = re.compile(r"(最早|最先)(是|叫|为|做|作|用|由|在|建|于|开|那|时|期|啥|什么|干|归|属|当)|第一任|第一代")
+ORIGINALLY_EN = re.compile(r"\b(first|earliest) (used|use|built|build|called|named|known|opened|open|owned|occupied|designed|constructed|home)\b|\bat first\b|\bits first (owner|use|name|occupant|tenant)s?\b")
+RANK_SCOPE_ZH = ("武汉", "汉口", "江岸", "中国", "全国", "湖北", "国内", "全市", "之一", "最早的", "第一座", "第一家", "第一栋", "第一个", "第一所", "第一幢", "最老的", "最高的", "最大的")
+# when no attribute is asked besides the superlative, the plain facts that bear on it (stated with a note that the
+# sources make no such ranking claim): age words -> years, height words -> height/floors, size words -> floors/height
+SUPERLATIVE_ATTRS = {"最早": ["completion_year", "start_year"], "第一": ["completion_year", "start_year"], "最老": ["completion_year", "start_year"],
+                     "最古老": ["completion_year", "start_year"], "最先": ["completion_year", "start_year"], "first": ["completion_year", "start_year"],
+                     "earliest": ["completion_year", "start_year"], "oldest": ["completion_year", "start_year"],
+                     "最高": ["height", "floors"], "tallest": ["height", "floors"], "highest": ["height", "floors"],
+                     "最大": ["floors", "height"], "largest": ["floors", "height"], "biggest": ["floors", "height"]}
 LEVEL_WORDS = {"国家级": ["国家级", "国保", "全国重点"], "省级": ["省级", "省保"], "市级": ["市级", "市保"]}
 LEVEL_WORDS_EN = {"国家级": ["national"], "省级": ["provincial"], "市级": ["municipal", "city level", "city-level"]}
 LIST_HINT = (["名录"], ["heritage list", "the list", "directory"])
@@ -144,6 +155,15 @@ ATTR_TYPE = {"address": "address", "location_desc": "address", "protection_level
 
 def _has_en(qn: str, cue: str) -> bool:
     return re.search(r"(?<![a-z])" + re.escape(cue) + r"(?![a-z])", qn) is not None
+
+
+def _says_superlative(kb: KB, f: Fact, word: str) -> bool:
+    texts = [f.statement_zh, f.statement_en.lower()] + [kb.evidence.get(e, {}).get("excerpt", "").lower() for e in f.evidence_ids]
+    # listing batches and floor numbers are not rankings
+    texts = [re.sub(r"第一(批|次|层|楼)|first (batch|group|floor|storey|story)", "", t) for t in texts]
+    if re.search(r"[a-z]", word):
+        return any(_has_en(t, word) for t in texts)
+    return any(word in t for t in texts)
 
 
 def _cue_hits(qc: str, qn: str, cues: Tuple[List[str], List[str]]) -> List[str]:
@@ -164,6 +184,7 @@ class Retrieval:
     asks: Set[str] = field(default_factory=set)
     overspecific: Optional[str] = None
     superlative: Optional[str] = None
+    superlative_unsupported: bool = False
     overview: bool = False
     followup: bool = False
     list_only: bool = False
@@ -184,6 +205,7 @@ class Retrieval:
             "mentions": self.mentions, "ambiguous": self.ambiguous, "out_of_scope": self.out_of_scope,
             "attributes": [{"attribute": a, "score": round(s, 2), "cues": c} for a, s, c in self.attributes],
             "asks": sorted(self.asks), "overspecific": self.overspecific, "superlative": self.superlative,
+            "superlative_unsupported": self.superlative_unsupported,
             "overview": self.overview, "followup": self.followup, "list_only": self.list_only,
             "premise_years": sorted(self.premise_years), "premise_levels": sorted(self.premise_levels), "premise_address": self.premise_address,
             "fact_ids": [f.id for f in self.facts], "related_fact_ids": [f.id for f in self.related],
@@ -324,7 +346,9 @@ def find_buildings(kb: KB, question: str) -> Tuple[List[dict], Optional[str], Li
 
 
 def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], context_building: Optional[str],
-             last_attribute: Optional[str], focus_building: Optional[str] = None) -> Retrieval:
+             last_attribute: Optional[str], focus_building: Optional[str] = None, hint: Optional[dict] = None) -> Retrieval:
+    """hint: the SAIG question-understanding output (closed vocabulary). It is used only where these rules find
+    nothing: no building named in the question, or no slot cue. It can add a refusal, never remove one."""
     qn = norm(question)
     qc = qn.replace(" ", "")
     r = Retrieval(lang=lang, question_norm=qn)
@@ -346,7 +370,20 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
         r.reason = "out_of_scope_site"
         return r
     mentioned_ids = [m["building_id"] for m in mentions]
-    if focus_building:
+    hint_ids = [b for b in (hint or {}).get("building_ids", []) if b in kb.buildings]
+    if hint and not mentioned_ids and not focus_building and not generic and not other:
+        if len(hint_ids) == 1 and (not base or hint_ids[0] != base) and not (hint.get("is_followup") and base):
+            # a misspelt or unlisted name the model recognised; a follow-up keeps the current building
+            r.building_id, r.building_source = hint_ids[0], "nlu"
+            if base and base != r.building_id:
+                r.context_reset = True
+        elif len(hint_ids) > 1:
+            r.ambiguous = hint_ids
+            r.reason = "several_buildings_mentioned"
+            return r
+    if r.building_source == "nlu":
+        pass
+    elif focus_building:
         pass
     elif len(set(mentioned_ids)) > 1:
         r.ambiguous = list(dict.fromkeys(mentioned_ids))
@@ -386,6 +423,11 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
             r.overspecific = key
             break
     sup = [x for x in _cue_hits(qc, qn, SUPERLATIVES) if not (x == "第一" and ("第一批" in qc or "第一次" in qc))]
+    q0 = r.question_norm   # unmasked: "the Citibank building first used" must not read as "the first"
+    if sup and set(sup) <= {"最早", "最先", "第一"} and ORIGINALLY_ZH.search(qc) and not any(w in q0.replace(" ", "") for w in RANK_SCOPE_ZH):
+        sup = []
+    if sup and set(sup) <= {"first", "earliest"} and ORIGINALLY_EN.search(q0) and not re.search(r"\bthe (very )?(first|earliest) (?!used|use|built|called|named|opened|owned)", q0):
+        sup = []
     if sup:
         r.superlative = sup[0].replace("the ", "")
     r.premise_years = years_in(question)
@@ -460,17 +502,41 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
     if not r.attributes and last_attribute and not r.overview and _cue_hits(qc, qn, FOLLOWUP):
         r.attributes = [(last_attribute, 1.0, ["followup"])]
         r.followup = True
+    if hint:
+        if hint.get("asks_speculation") and not r.overspecific:
+            r.overspecific = "invent"
+        if not r.attributes and not r.overview:
+            slot = hint.get("slot")
+            if slot == "overview" and not r.superlative:
+                r.overview = True
+            elif slot in ATTR_TYPE or slot in LEXICON:
+                r.attributes = [(slot, 0.8, ["nlu"])] + [(a, 0.6, ["nlu"]) for a in hint.get("also_slots", []) if a in ATTR_TYPE or a in LEXICON]
+                if hint.get("is_followup") and slot == last_attribute:
+                    r.followup = True
 
     facts = kb.facts_by_building.get(r.building_id, [])
     if r.overspecific:
         r.reason = f"overspecific:{r.overspecific}"
         return r
+    if r.superlative and not r.overview:
+        # a fact whose own wording or excerpt makes the ranking claim answers it directly
+        said = [f for f in facts if _says_superlative(kb, f, r.superlative)]
+        if said and not r.attributes:
+            r.facts = said
+            r.confidence = 0.7
+            r.reason = "matched"
+            return r
     if not r.attributes and r.superlative and not r.overview:
-        # e.g. "Is it the only/oldest ...?" with no other attribute: no source makes such a claim
-        r.missing_attributes.append("superlative")
-        r.related = _related(facts, r.missing_attributes)
-        r.reason = "attribute_not_in_sources"
-        return r
+        # "Is it the oldest ...?" with no other attribute: give the plain facts that bear on it, saying the sources
+        # make no such ranking claim; with no such facts, refuse
+        attrs = [a for a in SUPERLATIVE_ATTRS.get(r.superlative, []) if any(f.attribute == a for f in facts)]
+        if attrs:
+            r.attributes = [(attrs[0], 1.0, [r.superlative])] + [(a, 0.9, [r.superlative]) for a in attrs[1:]]
+        else:
+            r.missing_attributes.append("superlative")
+            r.related = _related(facts, r.missing_attributes)
+            r.reason = "attribute_not_in_sources"
+            return r
     if not r.attributes:
         if r.overview:
             r.facts = _overview(facts)
@@ -520,9 +586,9 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
             r.related, r.facts = r.facts, []
         elif "who" in r.asks:
             r.facts = [f for f in r.facts if f.answer_type == "person"]
-    if r.facts and r.superlative and not any(r.superlative in (f.statement_zh + " " + f.statement_en.lower()) for f in r.facts):
-        r.missing_attributes.append("superlative")
-        r.related, r.facts = r.facts, []
+    if r.facts and r.superlative and not any(_says_superlative(kb, f, r.superlative) for f in r.facts):
+        # answer with what the sources do say, and state that they make no such ranking claim
+        r.superlative_unsupported = True
     if r.missing_attributes and not r.related:
         r.related = _related(facts, r.missing_attributes)
     top = r.attributes[0][1] if r.attributes else 0

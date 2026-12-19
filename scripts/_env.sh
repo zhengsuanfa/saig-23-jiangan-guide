@@ -11,4 +11,12 @@ RUN_DIR="$VAR_DIR/run"
 mkdir -p "$RUN_DIR"
 if [ -d "$HOME/.local/node/bin" ]; then export PATH="$HOME/.local/node/bin:$PATH"; fi
 PY="$ROOT/backend/.venv/bin/python"
+# SAIG key fallback (dev only): when neither the environment nor .env has it, try the login keychain quietly; failure
+# simply means "not configured". The value is never echoed (xtrace off) and this never creates a keychain item.
+if [ "$MODE" = dev ] && [ -z "${SAIG_API_KEY:-}" ] && ! grep -qE '^SAIG_API_KEY=.+' "$ROOT/.env" 2>/dev/null && command -v security >/dev/null; then
+  { set +x; } 2>/dev/null
+  _k="$(security find-generic-password -s SAIG-2026-Claude-Code -a qidu -w 2>/dev/null || true)"
+  if [ -n "$_k" ]; then export SAIG_API_KEY="$_k"; fi
+  unset _k
+fi
 alive() { [ -f "$RUN_DIR/$1.pid" ] && kill -0 "$(cat "$RUN_DIR/$1.pid")" 2>/dev/null; }

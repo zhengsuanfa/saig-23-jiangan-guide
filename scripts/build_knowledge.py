@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -205,8 +206,8 @@ add_fact("bagong.start.wh", BG, "start_year", "1901年始建",
          "巴公房子于1901年始建。", "Construction of Bagong House began in 1901.", [e_bg1], answer_type="year",
          questions={"zh": ["巴公房子哪年开始建造？"], "en": ["When did construction of Bagong House begin?"]})
 add_fact("bagong.builder.wh", BG, "builder", "由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造",
-         "报道记载，巴公房子由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造。",
-         "The report states that Bagong House was built jointly by two brothers, Russian tea merchants whose names the article gives in Chinese as “大巴公” J·K·巴诺夫 (“Big Bagong”) and “小巴公” 齐诺·巴诺夫 (“Little Bagong”).",
+         "长江日报《巴公房子复活记》（2022年，武汉市政府网转载）记载，巴公房子由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造。",
+         "The Changjiang Daily report “Revival of Bagong House” (2022, reprinted on the Wuhan government website) states that Bagong House was built jointly by two brothers, Russian tea merchants whose names the article gives in Chinese as “大巴公” J·K·巴诺夫 (“Big Bagong”) and “小巴公” 齐诺·巴诺夫 (“Little Bagong”).",
          [e_bg1], answer_type="person",
          questions={"zh": ["巴公房子是谁建的？", "大巴公是谁？"], "en": ["Who built Bagong House?"]})
 add_fact("bagong.location.wh", BG, "location_desc", "鄱阳街、洞庭街、兰陵路、黎黄陂路交会处",
@@ -426,6 +427,12 @@ def main() -> int:
             extra = numbers_in(f[lang]) - allowed
             if extra:
                 errors.append(f"fact {f['id']} {lang} has numbers {sorted(extra)} not in its evidence")
+    # every statement is shown on its own (one claim per sentence), so it must not lean on a previous sentence
+    dangling_zh = re.compile(r"^(该文|该报道|该书|该志|该篇|该介绍|同文|同篇|文中|此文|上文|前文|同时|此外|另外|另据|又称|还称|其|它|这栋|该楼|该建筑)|同时称|还称|又称|该文|该报道|该介绍|此楼|该楼|该建筑|此建筑|该大楼|称其为")
+    dangling_en = re.compile(r"^(The same|Same |It |Its |It's |This |That |Also|In addition|Moreover|The report |The article |The source |The feature )|\bthe same (report|article|source)\b", re.I)
+    for f in facts:
+        if dangling_zh.search(f["statement_zh"]) or dangling_en.search(f["statement_en"]):
+            errors.append(f"fact {f['id']} statement depends on a previous sentence; name the source and the building")
     if len({f["id"] for f in facts}) != len(facts):
         errors.append("duplicate fact ids")
     per_building = {}

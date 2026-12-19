@@ -127,9 +127,10 @@ export interface Citation {
 }
 export interface Claim {
   id: string
-  kind: 'fact' | 'connector'
+  kind: 'fact' | 'connector' | 'generated'
   text: string
   factId: string | null
+  factIds?: string[]
   evidenceIds: string[]
   citationIds: number[]
 }
@@ -151,6 +152,16 @@ export interface Answer {
   contextReset: boolean
   inputMode: string
   retrieval: Record<string, unknown>
+  requestId?: string
+  generation?: {
+    requested: string
+    path: 'rule' | 'saig' | 'saig_nlu_template' | 'rule_fallback'
+    model: string | null
+    llmCalls: number
+    llmLatencyMs: number
+    nlu: { status: string } | null
+    compose: { status: string; dropped: { text: string; reason: string }[] } | null
+  }
 }
 export interface NarrationSeg {
   seq: number
@@ -199,7 +210,7 @@ export const api = {
       method: 'POST',
       body: { ...body, conversation_id: conv?.id },
       headers: { 'Idempotency-Key': crypto.randomUUID(), ...(conv ? { 'X-Conversation-Token': conv.token } : {}) },
-      timeoutMs: 15000,
+      timeoutMs: 35000,   // the SAIG path has a 24 s server-side budget before it falls back to the rule path
       retries: 1,
       signal,
     }),

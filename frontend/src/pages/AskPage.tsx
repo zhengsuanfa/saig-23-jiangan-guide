@@ -502,6 +502,7 @@ function AnswerCard({ a, question, en, from, onPlay, playing, loading, onAsk }: 
             </span>
           ))}
         </p>
+        <PathNote a={a} en={en} />
         {a.status === 'clarify' && (
           <div className="clarify" data-testid="clarify">
             <ClarifyButtons a={a} question={question} onAsk={onAsk} />
@@ -515,6 +516,20 @@ function AnswerCard({ a, question, en, from, onPlay, playing, loading, onAsk }: 
       </div>
     </div>
   )
+}
+
+function PathNote({ a, en }: { a: Answer; en: boolean }) {
+  const g = a.generation
+  if (!g || a.status !== 'direct') return null
+  const text: Record<string, [string, string]> = {
+    saig: ['SAIG 组织措辞 · 每句已核对出处', 'Worded by SAIG · every sentence checked against its sources'],
+    saig_nlu_template: ['SAIG 理解问题 · 措辞为审定原句', 'Question read by SAIG · reviewed wording'],
+    rule_fallback: ['模型暂不可用 · 已用规则检索回答', 'Model unavailable · answered by rule retrieval'],
+    rule: ['规则检索 · 审定原句', 'Rule retrieval · reviewed wording'],
+  }
+  const t = text[g.path]
+  if (!t) return null
+  return <p className={`pathnote ${g.path}`} data-testid="answer-path" data-path={g.path}>{en ? t[1] : t[0]}</p>
 }
 
 function ClarifyButtons({ a, question, onAsk }: { a: Answer; question: string; onAsk: (q: string, focus?: string) => void }) {
