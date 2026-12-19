@@ -267,7 +267,7 @@ def report_rows(view: dict) -> List[dict]:
             "evidence_ids": " ".join(c.get("evidence_id", "") for c in resp.get("citations") or []),
             "expected": exp.get("expected", ""), "expected_url": exp.get("url", ""), "latency_ms": it["latencyMs"], "http_status": it["httpStatus"],
             "auto_verdict": auto.get("verdict", "untested"),
-            "auto_basis": "；".join(f"{'✓' if c['ok'] else '✗'}{c['check']}:{c['detail']}" for c in auto.get("checks", [])),
+            "auto_basis": "；".join(f"{'◻' if c.get('manual') else ('✓' if c['ok'] else '✗')}{c['check']}:{c['detail']}" for c in auto.get("checks", [])),
             "human_verdict": human.get("verdict", "待复核"), "human_note": human.get("note") or "",
             "mode": "real-local", "executed_at": it["executedAt"],
         })

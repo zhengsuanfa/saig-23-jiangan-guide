@@ -25,6 +25,7 @@ from . import kb as kbmod
 from . import qa, speech
 from .config import ROOT, get_settings
 from .db import connect, migrate, now_iso, schema_version, tx
+from .compose import LABELS
 from .errors import ERROR_CODES, ApiError
 from .main_services import (audio_view, building_detail, building_summary, narration, synthesize_narration, synthesize_texts)
 
@@ -56,6 +57,7 @@ class QuestionIn(BaseModel):
     conversation_id: Optional[str] = Field(None, max_length=60)
     input_mode: str = Field("text", pattern="^(text|voice)$")
     transcript_id: Optional[str] = Field(None, max_length=60)
+    focus_building_id: Optional[str] = Field(None, max_length=40, description="澄清（clarify）后游客选中的建筑，覆盖问题中的歧义")
 
 
 class ClaimOut(BaseModel):
@@ -357,7 +359,10 @@ def get_source(source_id: str, conn=Depends(get_conn)):
         fs = [f for f in kb.facts.values() if e["id"] in f.evidence_ids]
         evs.append({"id": e["id"], "locator": e["locator"], "excerpt": e["excerpt"], "verified_at": e["verified_at"], "verify_ok": e["verify_ok"],
                     "excerpt_sha256": e["excerpt_sha256"],
-                    "facts": [{"id": f.id, "building_id": f.building_id, "statement_zh": f.statement_zh, "statement_en": f.statement_en} for f in fs]})
+                    "facts": [{"id": f.id, "building_id": f.building_id, "attribute": f.attribute, "value": f.value,
+                               "label_zh": LABELS.get(f.attribute, (f.attribute, f.attribute))[0],
+                               "label_en": LABELS.get(f.attribute, (f.attribute, f.attribute))[1],
+                               "statement_zh": f.statement_zh, "statement_en": f.statement_en} for f in fs]})
     return {**{k: s[k] for k in s}, "evidence": evs, "kbVersion": kb.version}
 
 
@@ -376,7 +381,7 @@ def post_question(body: QuestionIn, request: Request, conn=Depends(get_conn),
     try:
         return qa.ask(conn, question=body.question.strip(), lang=body.lang, building_id=body.building_id, conversation_id=body.conversation_id,
                       conversation_token=x_conversation_token, input_mode=body.input_mode, transcript_id=body.transcript_id,
-                      idempotency_key=idempotency_key, demo_id=demo_id)
+                      idempotency_key=idempotency_key, demo_id=demo_id, focus_building_id=body.focus_building_id)
     except ApiError:
         raise
     except Exception as exc:

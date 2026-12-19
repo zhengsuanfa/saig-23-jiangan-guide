@@ -18,6 +18,8 @@ from .config import ROOT
 FIXTURES = ROOT / "docs" / "fixtures"
 REFUSAL_MARKERS = ("暂无确切资料", "No reliable information is currently available")
 CONNECTIVES = ("亦列", "也列", "或作")
+# clauses in the key that tell the grader what to watch for (not content the answer must repeat)
+INSTRUCTION_PREFIXES = ("不要", "不得", "必须", "按", "不杜撰", "不捏造", "cite", "must", "do not")
 
 
 def load_cases() -> List[dict]:
@@ -40,17 +42,30 @@ def _n(s: str) -> str:
     return re.sub(r"\s+", "", s)
 
 
+def _is_instruction(part: str) -> bool:
+    return part.strip().lower().startswith(INSTRUCTION_PREFIXES)
+
+
 def key_fragments(expected: str) -> List[str]:
-    """First sentence of the expected answer, split into comparable fragments (no semantics inferred)."""
+    """Content fragments of the expected answer's first sentence (grader instructions excluded; no semantics inferred)."""
     first = re.split(r"[。]|\.\s", expected.strip(), maxsplit=1)[0]
     parts = [p.strip() for p in re.split(r"[，,；;]", first) if p.strip()]
     out = []
     for p in parts:
+        if _is_instruction(p):
+            continue
         for c in CONNECTIVES:
             if p.startswith(c):
                 p = p[len(c):]
         out.append(p)
     return out
+
+
+def key_instructions(expected: str) -> List[str]:
+    """Grader instructions in the key (e.g. “不要把始建和建成混为一谈”). They are shown for human review and never
+    auto-marked as passed."""
+    parts = [p.strip().rstrip(".。") for p in re.split(r"[。，,；;]|\.\s", expected.strip()) if p.strip()]
+    return [p for p in parts if _is_instruction(p)]
 
 
 def score_item(case_id: str, question_lang: str, response: Optional[dict], http_status: Optional[int], key: Optional[dict]) -> dict:
@@ -90,5 +105,8 @@ def score_item(case_id: str, question_lang: str, response: Optional[dict], http_
         add("language", response.get("language") == "en", f"英文题需英文作答（实际 {response.get('language')}）")
     elif question_lang.startswith("中文"):
         add("language", response.get("language") == "zh", f"中文题中文作答（实际 {response.get('language')}）")
-    verdict = "pass" if all(c["ok"] for c in checks) else "fail"
+    for ins in key_instructions(expected):
+        checks.append({"check": "human_review", "ok": None, "manual": True, "detail": f"需人工核对：{ins}"})
+    auto = [c for c in checks if not c.get("manual")]
+    verdict = "pass" if all(c["ok"] for c in auto) else "fail"
     return {"verdict": verdict, "checks": checks}

@@ -53,11 +53,14 @@ def answer_payload(kb: kbmod.KB, c: Composed, building_id: Optional[str]) -> dic
 
 def ask(conn: sqlite3.Connection, *, question: str, lang: str = "auto", building_id: Optional[str] = None,
         conversation_id: Optional[str] = None, conversation_token: Optional[str] = None, input_mode: str = "text",
-        transcript_id: Optional[str] = None, idempotency_key: Optional[str] = None, demo_id: Optional[str] = None) -> dict:
+        transcript_id: Optional[str] = None, idempotency_key: Optional[str] = None, demo_id: Optional[str] = None,
+        focus_building_id: Optional[str] = None) -> dict:
     t0 = time.perf_counter()
     kb = kbmod.load(conn)
     if building_id and building_id not in kb.buildings:
         raise ApiError(422, "VALIDATION_ERROR", "未知建筑 / unknown building_id", {"field": "building_id"})
+    if focus_building_id and focus_building_id not in kb.buildings:
+        raise ApiError(422, "VALIDATION_ERROR", "未知建筑 / unknown focus_building_id", {"field": "focus_building_id"})
     new_token = None
     if conversation_id:
         conv = get_conversation(conn, conversation_id, conversation_token)
@@ -82,7 +85,11 @@ def ask(conn: sqlite3.Connection, *, question: str, lang: str = "auto", building
     last_attr = conv["last_attribute"]
     if building_id and context_building and building_id != context_building:
         last_attr = None   # the user moved to another building: clear context
-    r = retrieve(kb, question, q_lang, building_id, context_building, last_attr)
+    if focus_building_id:
+        building_id = focus_building_id
+        if context_building and context_building != focus_building_id:
+            last_attr = None
+    r = retrieve(kb, question, q_lang, building_id, context_building, last_attr, focus_building_id)
     composed = compose(kb, r)
     try:
         validate(kb, composed)
@@ -137,6 +144,8 @@ def conversation_view(conn: sqlite3.Connection, conversation_id: str, token: Opt
                       "inputMode": t["input_mode"], "transcriptId": t["transcript_id"], "createdAt": t["created_at"],
                       "status": t["status"], "answer": t["answer"], "language": t["answer_lang"], "claims": resp["claims"],
                       "citationIds": resp["citationIds"], "citations": resp["citations"], "sources": resp["sources"],
-                      "building": resp.get("building"), "latencyMs": t["latency_ms"]})
+                      "building": resp.get("building"), "suggestions": resp.get("suggestions", []),
+                      "clarifyOptions": resp.get("clarifyOptions", []), "contextReset": resp.get("contextReset", False),
+                      "latencyMs": t["latency_ms"]})
     return {"id": conv["id"], "buildingId": conv["building_id"], "createdAt": conv["created_at"], "updatedAt": conv["updated_at"],
             "demoId": conv["demo_id"], "turns": turns}

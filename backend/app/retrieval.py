@@ -187,7 +187,7 @@ def find_buildings(kb: KB, question: str) -> Tuple[List[dict], Optional[str], Li
 
 
 def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], context_building: Optional[str],
-             last_attribute: Optional[str]) -> Retrieval:
+             last_attribute: Optional[str], focus_building: Optional[str] = None) -> Retrieval:
     qn = norm(question)
     qc = qn.replace(" ", "")
     r = Retrieval(lang=lang, question_norm=qn)
@@ -199,16 +199,23 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
     base = request_building or context_building
     if request_building and context_building and request_building != context_building:
         r.context_reset = True
-    if other and not mentions:
+    if focus_building:
+        # the visitor picked one building from a clarification: it overrides ambiguous mentions in the question
+        r.building_id, r.building_source = focus_building, "clarified"
+        if base and base != focus_building:
+            r.context_reset = True
+    elif other and not mentions:
         r.out_of_scope = other
         r.reason = "out_of_scope_site"
         return r
     mentioned_ids = [m["building_id"] for m in mentions]
-    if len(set(mentioned_ids)) > 1:
+    if focus_building:
+        pass
+    elif len(set(mentioned_ids)) > 1:
         r.ambiguous = list(dict.fromkeys(mentioned_ids))
         r.reason = "several_buildings_mentioned"
         return r
-    if mentioned_ids:
+    elif mentioned_ids:
         r.building_id, r.building_source = mentioned_ids[0], "mention"
         if base and base != r.building_id:
             r.context_reset = True
