@@ -20,6 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "backend" / "data" / "knowledge.json"
 SUPPLEMENT = ROOT / "backend" / "data" / "supplement.json"
+# visitor basics (completion, designer, use, style, names...), researched and re-verified 2026-12-19
+SUPPLEMENT_VISITOR = ROOT / "backend" / "data" / "supplement-visitor.json"
 
 LIST_URL = "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml"
 BAGONG_URL = "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
@@ -83,20 +85,20 @@ LEVEL_EN = {"国家级": "national", "省级": "provincial", "市级": "municipa
 
 BUILDINGS = [
     # id, seq, official Chinese name (as listed), English *search alias* (not an official translation), extra aliases
-    ("bagong", 1, "巴公房子", "Bagong House", ["巴公房子", "巴公", "巴公楼", "大巴公", "小巴公"], ["bagong house", "bagong", "ba gong house", "ba gong", "ba-gong"]),
-    ("deming", 2, "德明饭店", "Déming Hotel", ["德明饭店", "德明"], ["deming hotel", "deming", "de ming hotel"]),
-    ("jingming", 3, "汉口景明大楼", "Jingming Building", ["汉口景明大楼", "景明大楼", "景明洋行", "景明"], ["jingming building", "jingming", "jing ming building", "jingming house"]),
-    ("xintai", 4, "汉口新泰大楼", "Xintai Building", ["汉口新泰大楼", "新泰大楼", "俄商新泰大楼", "新泰洋行", "新泰"], ["xintai building", "xintai", "xin tai building"]),
-    ("zanyu", 5, "汉口赞育药房", "Zanyu Pharmacy", ["汉口赞育药房", "赞育药房", "赞育", "药房"], ["zanyu pharmacy", "zanyu", "zan yu pharmacy", "pharmacy", "drugstore"]),
-    ("telephone", 6, "汉口电话局旧址", "the former Hankou Telephone Bureau", ["汉口电话局旧址", "汉口电话局", "电话局旧址", "电话局"], ["hankou telephone bureau", "telephone bureau", "telephone office", "telephone exchange"]),
-    ("citibank", 7, "汉口花旗银行大楼", "the Citibank building in Hankou", ["汉口花旗银行大楼", "花旗银行大楼", "花旗银行", "花旗"], ["citibank building", "citibank", "citi bank", "national city bank"]),
-    ("hsbc", 8, "汉口汇丰银行旧址", "the former HSBC building in Hankou", ["汉口汇丰银行旧址", "汇丰银行旧址", "汉口汇丰银行大楼", "汇丰银行大楼", "汇丰银行", "汇丰"], ["hsbc building", "hsbc", "hongkong and shanghai bank", "hong kong and shanghai bank"]),
-    ("yokohama", 9, "横滨正金银行旧址", "the former Yokohama Specie Bank building", ["横滨正金银行旧址", "横滨正金银行", "横滨正金", "正金银行", "横滨银行"], ["yokohama specie bank", "yokohama specie", "yokohama bank", "specie bank", "yokohama"]),
-    ("catholic", 10, "汉口上海路天主堂", "the Catholic church on Shanghai Road in Hankou", ["汉口上海路天主堂", "上海路天主堂", "上海路教堂", "天主堂", "天主教堂", "教堂"], ["shanghai road catholic church", "catholic church on shanghai road", "shanghai road church", "catholic church", "church", "cathedral"]),
+    ("bagong", 1, "巴公房子", "Bagong House", ["巴公房子", "巴公", "巴公楼", "大巴公", "小巴公"], ["bagong house", "bagong", "ba gong house", "ba gong", "ba-gong", "bagong fangzi", "ba gong fang zi", "bagongfangzi", "bagong mansion", "ba gong mansion", "bagong apartments", "bagong apartment", "bagong building", "panoff mansion", "panoff house", "panoff", "banov house", "banov mansion", "banoff house", "banoff", "panov house", "panov", "banov"]),
+    ("deming", 2, "德明饭店", "Deming Hotel", ["德明饭店", "德明", "江汉饭店", "原德明饭店"], ["deming hotel", "deming", "de ming hotel", "deming fandian", "de ming fan dian", "jianghan hotel", "jiang han hotel", "jianghan fandian"]),
+    ("jingming", 3, "汉口景明大楼", "Jingming Building", ["汉口景明大楼", "景明大楼", "景明洋行", "景明", "景明洋行大楼"], ["jingming building", "jingming", "jing ming building", "jingming house", "jingming dalou", "jing ming da lou"]),
+    ("xintai", 4, "汉口新泰大楼", "Xintai Building", ["汉口新泰大楼", "新泰大楼", "俄商新泰大楼", "新泰洋行", "新泰", "新泰洋行大楼"], ["xintai building", "xintai", "xin tai building", "xintai dalou", "xin tai da lou"]),
+    ("zanyu", 5, "汉口赞育药房", "Zanyu Pharmacy", ["汉口赞育药房", "赞育药房", "赞育", "药房", "赞育药房旧址"], ["zanyu pharmacy", "zanyu", "zan yu pharmacy", "pharmacy", "drugstore", "zanyu yaofang", "zan yu yao fang", "zanyu drugstore", "zanyu dispensary"]),
+    ("telephone", 6, "汉口电话局旧址", "the former Hankou Telephone Bureau", ["汉口电话局旧址", "汉口电话局", "电话局旧址", "电话局", "电话局大楼", "汉口电话局大楼", "老电话局"], ["hankou telephone bureau", "telephone bureau", "telephone office", "telephone exchange", "hankou dianhuaju", "dianhuaju", "telephone building", "phone bureau", "telephone company", "old telephone office", "telephone office building"]),
+    ("citibank", 7, "汉口花旗银行大楼", "the Citibank building in Hankou", ["汉口花旗银行大楼", "花旗银行大楼", "花旗银行", "花旗", "美国花旗银行", "花旗大楼", "花旗银行旧址"], ["citibank building", "citibank", "citi bank", "national city bank", "huaqi yinhang", "huaqi bank", "citibank hankou", "citi bank building"]),
+    ("hsbc", 8, "汉口汇丰银行旧址", "the former HSBC building in Hankou", ["汉口汇丰银行旧址", "汇丰银行旧址", "汉口汇丰银行大楼", "汇丰银行大楼", "汇丰银行", "汇丰", "汇丰大楼", "英国汇丰银行"], ["hsbc building", "hsbc", "hongkong and shanghai bank", "hong kong and shanghai bank", "huifeng yinhang", "huifeng bank", "hsbc bank", "hongkong and shanghai banking corporation", "hong kong and shanghai banking corporation", "hongkong bank", "hsbc hankou", "hongkong shanghai banking", "hong kong shanghai banking", "hongkong shanghai bank"]),
+    ("yokohama", 9, "横滨正金银行旧址", "the former Yokohama Specie Bank building", ["横滨正金银行旧址", "横滨正金银行", "横滨正金", "正金银行", "横滨银行", "日本横滨正金银行", "横滨正金银行大楼"], ["yokohama specie bank", "yokohama specie", "yokohama bank", "specie bank", "yokohama", "hengbin zhengjin yinhang", "hengbin bank", "zhengjin bank", "yokohama specie bank building"]),
+    ("catholic", 10, "汉口上海路天主堂", "the Catholic church on Shanghai Road in Hankou", ["汉口上海路天主堂", "上海路天主堂", "上海路教堂", "天主堂", "天主教堂", "教堂", "上海路天主教堂", "汉口天主堂", "圣若瑟堂", "圣若瑟天主堂", "圣若瑟天主教堂", "圣约瑟堂", "汉口圣若瑟堂"], ["shanghai road catholic church", "catholic church on shanghai road", "shanghai road church", "catholic church", "church", "cathedral", "shanghai lu tianzhutang", "shanghai lu church", "shanghai lu catholic church", "hankou catholic church", "catholic cathedral", "st joseph cathedral", "st joseph church", "st joseph catholic church", "st josephs", "st joseph"]),
 ]
 
 NAME_EN_SHORT = {
-    "bagong": "Bagong House", "deming": "Déming Hotel", "jingming": "Jingming Building", "xintai": "Xintai Building",
+    "bagong": "Bagong House", "deming": "Deming Hotel", "jingming": "Jingming Building", "xintai": "Xintai Building",
     "zanyu": "Zanyu Pharmacy", "telephone": "the former Hankou Telephone Bureau", "citibank": "the Citibank building in Hankou",
     "hsbc": "the former HSBC building in Hankou", "yokohama": "the former Yokohama Specie Bank building",
     "catholic": "the Catholic church on Shanghai Road",
@@ -277,8 +279,10 @@ add_fact("bagong.plan.wh", BG, "current_use", "巴公邸酒店",
 
 # ---- supplementary, individually re-verified facts for the other buildings (see supplement.json) ----
 supp_sources, supp = [], {"sources": [], "evidence": [], "facts": []}
-if SUPPLEMENT.exists():
-    supp = json.loads(SUPPLEMENT.read_text(encoding="utf-8"))
+for _path in (SUPPLEMENT, SUPPLEMENT_VISITOR):
+    if not _path.exists():
+        continue
+    supp = json.loads(_path.read_text(encoding="utf-8"))
     SOURCES.extend(supp.get("sources", []))
     for e in supp.get("evidence", []):
         add_evidence(e["id"], e["source_id"], e["locator"], e["excerpt"], e.get("match", "sentence"), e.get("under"))
@@ -303,8 +307,13 @@ fact_by_id = {f["id"]: f for f in facts}
 for bid, seq, name_zh, alias_en, _zh, _en in BUILDINGS:
     order = NARRATION_ORDER.get(bid)
     if not order:
-        order = [f"{bid}.{x}" for x in DEFAULT_ORDER if f"{bid}.{x}" in fact_by_id]
-        order += [f["id"] for f in facts if f["building_id"] == bid and f["id"] not in order and f["id"].count(".list") == 0]
+        # story first (when it was built, by whom, for what, how it looks, what it is now), then the heritage-list entries
+        story = ["start_year", "completion_year", "builder", "architect", "original_use", "style", "floors", "structure", "height",
+                 "name", "current_use", "renovation"]
+        own = [f for f in facts if f["building_id"] == bid]
+        order = [f["id"] for a in story for f in own if f["attribute"] == a]
+        order += [f"{bid}.{x}" for x in DEFAULT_ORDER if f"{bid}.{x}" in fact_by_id and f"{bid}.{x}" not in order]
+        order += [f["id"] for f in own if f["id"] not in order and f["id"].count(".list") == 0]
     en_name = NAME_EN_SHORT[bid]
     for lang in ("zh", "en"):
         segs = [{"kind": "guide", "text": (f"现在为你讲解{name_zh}。下面每一句史实都标有出处，点开即可核对原文。" if lang == "zh"

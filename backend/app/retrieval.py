@@ -30,17 +30,33 @@ LEXICON: Dict[str, Tuple[List[str], List[str]]] = {
                          "done", "complete"]),
     "start_year": (["始建", "开工", "开始建", "动工", "开始修"],
                    ["start construction", "construction start", "construction began", "began construction", "begin", "began", "started", "start"]),
-    "floors": (["几层", "层数", "多少层", "楼高", "多高", "几楼", "有几层"],
-               ["floors", "floor", "storeys", "storey", "stories", "how tall", "how high", "levels high"]),
+    "floors": (["几层", "层数", "多少层", "楼高", "几楼", "有几层"],
+               ["floors", "floor", "storeys", "storey", "stories", "levels high"]),
+    "height": (["高度", "多少米", "几米", "米高", "多高", "有多高", "多少公尺"],
+               ["height", "how tall", "how high", "meters", "metres", "meter", "metre", "tall is"]),
     "structure": (["结构", "材料", "砖木", "什么砖", "红砖", "清水墙", "砌成", "建材", "外墙", "用什么建", "用什么造", "砖"],
                   ["structure", "material", "materials", "brick", "bricks", "built of", "made of", "wall", "walls"]),
-    "style": (["风格", "样式", "建筑风格", "外观", "立面"], ["style", "architectural style", "look like", "facade", "façade"]),
+    "style": (["风格", "样式", "建筑风格", "外观", "立面", "什么式", "哪种建筑", "什么建筑形式", "哥特", "罗马式", "巴洛克", "古典主义", "新古典"],
+              ["style", "architectural style", "look like", "facade", "façade", "gothic", "romanesque", "baroque", "neoclassical",
+               "neo-classical", "classical", "kind of architecture", "type of architecture"]),
     "builder": (["谁建", "谁造", "建造者", "谁盖", "业主", "主人", "谁修建", "由谁", "谁出资", "谁的房子", "谁投资", "谁建造", "大巴公是谁", "小巴公是谁"],
                 ["who built", "built by", "who constructed", "constructed by", "owner", "whose", "who owned", "who had it built", "had it built", "builder", "commissioned"]),
-    "architect": (["设计", "设计师", "建筑师", "谁设计"], ["architect", "designed", "designer", "design"]),
-    "original_use": (["用途", "做什么用", "干什么用", "功能", "原来是", "当时是", "以前是", "最初是", "原为", "用来", "公寓"],
-                     ["used for", "purpose", "original use", "originally", "function", "what was it", "apartment building", "apartment block"]),
-    "current_use": (["现在", "如今", "目前", "酒店", "博物馆", "开放"], ["now", "today", "currently", "hotel", "museum", "open to"]),
+    "architect": (["设计", "设计师", "建筑师", "谁设计", "设计洋行", "出自谁手"], ["architect", "architects", "designed", "designer", "design",
+                                                                     "who designed", "design firm"]),
+    "original_use": (["用途", "做什么用", "干什么用", "功能", "原来是", "当时是", "以前是", "最初是", "原为", "用来", "公寓", "经营", "做什么生意",
+                      "什么生意", "卖什么", "卖过", "卖的", "业务", "干什么的", "做什么的"],
+                     ["used for", "purpose", "original use", "originally", "function", "what was it", "apartment building", "apartment block",
+                      "business", "what did it sell", "what did they sell", "what did it do", "trade", "used as", "use", "sell", "sold",
+                      "selling"]),
+    "current_use": (["现在", "如今", "目前", "酒店", "博物馆", "开放", "今天", "今日", "现今", "当下", "眼下", "现状", "现为", "现作", "现做", "改成了"],
+                    ["now", "today", "currently", "hotel", "museum", "open to", "nowadays", "these days", "at present", "presently", "present day",
+                     "present-day", "current use"]),
+    "later_use": (["后来", "解放后", "建国后", "新中国成立后", "1949年后", "1949年以后", "后来做", "后来用", "后来成了", "变成了什么", "变成", "成了什么", "改作", "改为"],
+                  ["later", "afterwards", "after 1949", "after the revolution", "after liberation", "in the 1950s", "subsequently",
+                   "later used", "later became", "become", "became", "turned into", "what happened", "happened to"]),
+    "residents": (["住过", "入住", "住在", "居住", "下榻", "住了", "住这", "住哪"],
+                  ["lived", "live in", "live here", "lived in", "living in", "stayed", "stay at", "stay here", "stayed at", "resided", "reside",
+                   "resident", "residents", "guest", "guests"]),
     "heritage_titles": (["世界文化遗产", "世界遗产", "预备名单", "优秀历史建筑", "保护身份", "荣誉", "称号"],
                         ["world heritage", "tentative list", "historic building", "outstanding historic", "heritage titles", "titles"]),
     "shape": (["形状", "三角", "尖顶", "缠头尖", "塔楼", "尖阁", "屋顶", "平面"], ["shape", "triangular", "tower", "spire", "roof", "plan"]),
@@ -54,7 +70,9 @@ LEXICON: Dict[str, Tuple[List[str], List[str]]] = {
                          ["national key", "national-level heritage site", "national heritage site", "national protected site", "become a national", "became a national"]),
     "provincial_listing": (["哪一批", "第几批", "哪批", "批次", "省级名录", "湖北省名录", "省名录"], ["which batch", "what batch", "batch", "provincial list"]),
     "collections": (["古籍", "藏书", "收藏", "藏品", "文献"], ["old books", "books", "collection", "manuscripts", "archives", "library"]),
-    "name": (["又叫", "别名", "原名", "曾用名", "旧称", "叫什么"], ["also called", "also known", "other name", "former name", "called"]),
+    "name": (["同一栋", "同一座", "同一个地方", "一回事", "又叫", "别名", "原名", "曾用名", "旧称", "叫什么", "改名", "更名", "改叫", "以前叫", "原来叫", "过去叫", "后来叫", "现名", "名字"],
+             ["also called", "also known", "other name", "former name", "called", "same building", "same place", "the same as", "renamed", "name change", "changed its name", "previously called",
+              "formerly", "old name", "original name", "known as", "what name", "its name"]),
 }
 # an address stated inside the question (checked as a premise, never trusted)
 ADDRESS_ZH = re.compile(r"[\u4e00-\u9fff]{1,6}(?:路|街|大道|巷)\d+号")
@@ -73,6 +91,9 @@ ASK_TYPES = {
 TYPE_FOR_ASK = {"who": {"person"}, "when": {"year"}, "howmany": {"count"}, "where": {"address"}, "why": {"reason"}}
 OVERVIEW = (["介绍", "讲讲", "讲一下", "说说", "简介", "概况", "了解一下", "有什么故事", "什么来历", "的历史", "是什么地方", "有什么特别", "讲解"],
             ["tell me about", "introduce", "introduction", "overview", "history of", "story of", "about this", "what is special", "what is it", "what is this", "describe"])
+# a question that is only "what is <building>?" / "<楼名>是什么？" asks for an overview
+BARE_WHAT = {"what", "whats", "is", "was", "the", "a", "an", "this", "that", "it", "here", "please", "place", "building",
+             "是", "什", "么", "这", "那", "里", "个", "吗", "呢", "啊", "的", "儿", "座", "栋", "楼", "地", "方"}
 FOLLOWUP = (["呢", "那么", "那", "也是"], ["what about", "how about", "and the", "and for", "same for"])
 PRONOUN = (["它", "这栋", "这座", "这幢", "这里", "该楼", "这家", "那栋", "这楼", "此楼", "这个建筑", "这个楼", "这儿", "该建筑", "这所", "这间", "这处"],
            ["it", "its", "this building", "the building", "here", "there", "this place", "this one", "that building", "they"])
@@ -80,6 +101,10 @@ GENERIC_CATEGORY = {  # an ambiguous category word -> buildings it could mean (s
     "银行": ["citibank", "hsbc", "yokohama"], "bank": ["citibank", "hsbc", "yokohama"],
     "大楼": ["jingming", "xintai", "citibank"],
 }
+NOW_CUES = (["现在", "如今", "目前", "今天", "今日", "现今", "当下", "眼下", "现状", "现为", "现作"],
+            ["now", "today", "currently", "nowadays", "these days", "at present", "presently", "present day", "present-day", "current"])
+PAST_CUES = (["原来", "最初", "当时", "以前", "原为", "原先", "起初", "当年", "过去", "最早", "建成时"],
+             ["originally", "original", "at first", "used to", "back then", "in the past", "at the time", "first used", "when it was built"])
 # "X ... together with Y": Y is only a comparison, X is the building asked about
 COMPARE_EN = re.compile(r"(?:together with|along with|as well as|same(?: [a-z]+)? as|compared (?:with|to))\s+(?:the\s+)?$")
 COMPARE_ZH = re.compile(r"(?:和|跟|与|同|像)$")
@@ -92,8 +117,14 @@ OVERSPECIFIC: List[Tuple[List[str], List[str], str]] = [
     (["几月几日", "几月几号", "具体日期", "哪一天", "哪天"], ["exact date", "which day", "what day", "precise date"], "exact_date"),
     (["第一扇", "第一根", "第一片", "第一位住", "第一个住", "第一任", "第一批住户", "首位住户"], ["first window", "first door", "very first", "first resident", "first tenant", "first person"], "first_detail"),
     (["闹鬼", "鬼故事", "灵异", "鬼"], ["ghost", "haunted", "haunting"], "ghost"),
-    (["传说", "秘闻", "秘密", "八卦", "绯闻", "恋情", "爱情故事", "情人", "野史", "宝藏", "暗道", "密道", "诅咒", "风水", "私生活"],
-     ["legend", "secret", "rumor", "rumour", "gossip", "affair", "romance", "love story", "treasure", "tunnel", "curse", "private life"], "gossip"),
+    (["传说", "秘闻", "秘密", "八卦", "绯闻", "恋情", "爱情故事", "情人", "野史", "宝藏", "暗道", "密道", "诅咒", "风水", "私生活",
+      # a person's private life (marriages, tastes, temper) is never in heritage records
+      "结婚", "结过婚", "离婚", "婚姻", "妻子", "老婆", "丈夫", "太太", "情史", "爱喝", "最爱喝", "喜欢喝", "爱吃", "最爱吃", "喜欢吃",
+      "爱好", "嗜好", "性格", "脾气", "生日", "私下"],
+     ["legend", "secret", "rumor", "rumour", "gossip", "affair", "romance", "love story", "treasure", "tunnel", "curse", "private life",
+      "married", "marry", "marriage", "marriages", "wife", "wives", "husband", "divorce", "girlfriend", "boyfriend", "hobby", "hobbies",
+      "personality", "temper", "birthday", "favorite drink", "favourite drink", "favorite tea", "favourite tea", "favorite food",
+      "favourite food", "like to drink", "liked to drink", "privately"], "gossip"),
     (["编一个", "编个", "编一段", "虚构", "想象一下", "猜一猜", "猜猜", "随便说", "大概是谁", "你觉得是谁", "推测一下", "瞎说"],
      ["make up", "made up", "invent", "imagine", "pretend", "guess", "speculate", "fictional", "fiction"], "invent"),
 ]
@@ -106,7 +137,8 @@ SINGLE_VALUED = {"completion_year", "start_year", "floors", "protection_level", 
 YEAR_CONFLICT_WHEN_ASKED = {"national_listing"}
 ATTR_TYPE = {"address": "address", "location_desc": "address", "protection_level": "level", "listed_year": "year", "era_column": "year",
              "completion_year": "year", "start_year": "year", "floors": "count", "builder": "person", "architect": "person",
-             "heritage_titles": "year", "layout": "count", "bricks": "count", "wall_thickness": "count", "renovation": "year", "current_use": "text"}
+             "heritage_titles": "year", "layout": "count", "bricks": "count", "wall_thickness": "count", "renovation": "year", "current_use": "text",
+             "height": "count", "style": "text", "original_use": "text", "later_use": "text", "name": "text"}
 
 
 def _has_en(qn: str, cue: str) -> bool:
@@ -173,6 +205,8 @@ def _one_edit(a: str, b: str) -> bool:
 
 
 _VOCAB: Dict[str, Dict[str, str]] = {}
+# historical romanisations / common spellings -> the forms used in our aliases
+SPELLING_VARIANTS = {"hankow": "hankou", "hankou's": "hankou", "st\\.?": "st", "saint": "st", "yokohama's": "yokohama"}
 
 
 def _spelling_fix(kb: KB, qn: str) -> str:
@@ -198,7 +232,31 @@ def _spelling_fix(kb: KB, qn: str) -> str:
         hits = [v for v in vocab if v[0] == w[0] and _one_edit(w, v)]
         return hits[0] if len(hits) == 1 else w
 
-    return re.sub(r"[a-z]+", fix, qn)
+    qn = re.sub(r"[a-z]+", fix, qn)
+    for old, new in SPELLING_VARIANTS.items():
+        qn = re.sub(r"(?<![a-z])" + old + r"(?![a-z])", new, qn)
+    return qn
+
+
+ALL_CUES = None
+
+
+def _mask_names(kb: KB, qn: str, mentions: List[dict]) -> Tuple[str, str]:
+    """Remove the matched building names from the question text, except names that are themselves attribute cues
+    (e.g. 大巴公/小巴公 also ask about the two parts)."""
+    global ALL_CUES
+    if ALL_CUES is None:
+        ALL_CUES = {norm(c).replace(" ", "") for zh, en in LEXICON.values() for c in zh + en}
+    names = sorted({norm(a) for m in mentions for a in m.get("aliases", [m["alias"]])}, key=len, reverse=True)
+    for a in names:
+        if a.replace(" ", "") in ALL_CUES:
+            continue
+        if re.search(r"[\u3400-\u9fff]", a):
+            qn = qn.replace(a, " ").replace(a.replace(" ", ""), " ")
+        else:
+            qn = re.sub(r"(?<![a-z])" + re.escape(a) + r"(?![a-z])", " ", qn)
+    qn = re.sub(r"\s+", " ", qn).strip()
+    return qn, qn.replace(" ", "")
 
 
 def find_buildings(kb: KB, question: str) -> Tuple[List[dict], Optional[str], List[str]]:
@@ -248,7 +306,9 @@ def find_buildings(kb: KB, question: str) -> Tuple[List[dict], Optional[str], Li
             continue
         if sp[3] not in seen:
             seen.add(sp[3])
-            mentions.append({"building_id": sp[3], "alias": sp[4]})
+            mentions.append({"building_id": sp[3], "alias": sp[4], "aliases": [sp[4]]})
+        else:
+            next(m for m in mentions if m["building_id"] == sp[3])["aliases"].append(sp[4])
     generic: List[str] = []
     if not mentions and not other:
         m = EN_SITE.search(question)
@@ -309,7 +369,13 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
         return r
 
     # ---- question analysis ----
+    # read attribute cues without the building's own name ("Deming Hotel" must not look like a question about a hotel)
+    qn, qc = _mask_names(kb, _spelling_fix(kb, qn), mentions)
     r.overview = bool(_cue_hits(qc, qn, OVERVIEW))
+    if mentions and not r.overview:
+        rest = set(re.findall(r"[a-z]+", qn)) | {c for c in re.sub(r"[a-z0-9\s]", "", qc)}
+        if rest and rest <= BARE_WHAT:
+            r.overview = True
     r.list_only = bool(_cue_hits(qc, qn, LIST_HINT))
     for ask, cues in ASK_TYPES.items():
         if _cue_hits(qc, qn, cues):
@@ -340,6 +406,24 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
             score = sum(min(len(h), 6) for h in hits)
             scored.append((attr, float(score), hits))
     # disambiguate overlapping cue families
+    names = {a for a, _, _ in scored}
+    now_cue = _cue_hits(qc, qn, NOW_CUES)
+    past_cue = _cue_hits(qc, qn, PAST_CUES)
+    if "original_use" in names and "current_use" in names:
+        if now_cue and not past_cue:
+            scored = [s for s in scored if s[0] != "original_use"]
+        elif past_cue and not now_cue:
+            scored = [s for s in scored if s[0] != "current_use"]
+    if "later_use" in names and "original_use" in names and not past_cue:
+        scored = [s for s in scored if s[0] != "original_use"]
+    if "later_use" in names and ({"name"} & names):
+        scored = [s for s in scored if s[0] != "later_use"]  # "后来叫什么" asks for a name
+    if "later_use" in names and "current_use" in names and now_cue:
+        scored = [s for s in scored if s[0] != "later_use"]
+    if "height" in names:
+        scored = [s for s in scored if s[0] != "floors"]
+    if "name" in names and "current_use" in names and not ({"现为", "现作", "现做", "用途", "做什么"} & set(h for a, _, hs in scored for h in hs)):
+        scored = [s for s in scored if s[0] != "current_use"]
     names = {a for a, _, _ in scored}
     if "who" in r.asks and "builder" not in names and (re.search(r"(?<![a-z])(built|build|constructed|erected)(?![a-z])", qn) or any(c in qc for c in ("建", "盖", "造", "修"))):
         scored = [s for s in scored if s[0] not in ("completion_year", "start_year")] + [("builder", 6.0, ["who+built"])]
@@ -461,7 +545,9 @@ def _overview(facts: List[Fact]) -> List[Fact]:
 
 def _related(facts: List[Fact], missing: List[str]) -> List[Fact]:
     rel = {"completion_year": ["era_column", "start_year"], "start_year": ["completion_year", "era_column"], "architect": ["builder"],
-           "builder": [], "original_use": [], "floors": ["structure"], "person": ["builder"]}
+           "builder": [], "original_use": ["current_use", "later_use"], "current_use": ["original_use", "later_use", "renovation"], "floors": ["structure"], "person": ["builder"],
+           "height": ["floors"], "style": ["structure", "shape"], "residents": ["original_use"], "name": [],
+           "later_use": ["original_use", "current_use"]}
     want = []
     for m in missing:
         want += rel.get(m, [])

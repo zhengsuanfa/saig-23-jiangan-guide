@@ -101,7 +101,7 @@ def test_J04_demo_isolation_and_reset_scope(http, demo, worker):
 
 
 def test_J05_material_import_and_run_needs_human_review(http, demo, worker):
-    good = "id,language,question\n1,zh,汉口电话局旧址在哪里？\n2,en,Who designed the HSBC building?\n".encode("utf-8")
+    good = "id,language,question\n1,zh,汉口电话局旧址在哪里？\n2,en,Who designed the Hankou Telephone Bureau?\n".encode("utf-8")
     m = http.post("/api/v1/judge/materials", files={"file": ("new.csv", good, "text/csv")}, headers=demo["h"])
     assert m.status_code == 201, m.text
     mid = m.json()["id"]
@@ -110,7 +110,7 @@ def test_J05_material_import_and_run_needs_human_review(http, demo, worker):
     s = http.post(f"/api/v1/judge/runs/{r['runId']}/score", headers=demo["h"]).json()
     assert all(it["verdicts"]["auto"]["verdict"] == "needs_review" for it in s["items"])
     st = {it["question"]: it["response"]["status"] for it in v["items"]}
-    assert st["汉口电话局旧址在哪里？"] == "direct" and st["Who designed the HSBC building?"] == "unknown"
+    assert st["汉口电话局旧址在哪里？"] == "direct" and st["Who designed the Hankou Telephone Bureau?"] == "unknown"
     assert_error(http.post("/api/v1/judge/materials", files={"file": ("x.zip", b"PK\x03\x04zz", "application/zip")}, headers=demo["h"]), 415, "UNSUPPORTED_MEDIA_TYPE")
     assert_error(http.post("/api/v1/judge/materials", files={"file": ("x.csv", "question\n你好\n".encode("gbk"), "text/csv")}, headers=demo["h"]), 415, "UNSUPPORTED_MEDIA_TYPE")
     assert_error(http.post("/api/v1/judge/materials", files={"file": ("x.csv", b"id,text\n1,hi\n", "text/csv")}, headers=demo["h"]), 422, "VALIDATION_ERROR")

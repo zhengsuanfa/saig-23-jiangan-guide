@@ -25,6 +25,7 @@ T = {
     "conflict": {"zh": "不同资料的记载不一致，暂无法确定：", "en": "The sources disagree, so this cannot be settled:"},
     "premise_wrong": {"zh": "这个说法与资料不符。", "en": "That does not match the sources."},
     "premise_yes": {"zh": "是的。", "en": "Yes."},
+    "era_note": {"zh": "另：文物保护名录“时代/年代”栏的记载与此不同：", "en": "Note: the period column of the heritage lists gives a different year:"},
     "premise_differs": {"zh": "不同资料对此记载不一，分别如下：", "en": "The sources give different years for this:"},
     "level_not": {"zh": "不是{x}。", "en": "No, it is not {x}-level."},
     "clarify_many": {"zh": "你想问的是哪一栋？", "en": "Which building do you mean?"},
@@ -39,11 +40,12 @@ LABELS = {
     "original_use": ("原始用途", "the original use"), "current_use": ("现状用途", "the current use"),
     "heritage_titles": ("其他保护身份", "other heritage titles"), "shape": ("形制", "the shape"), "layout": ("内部布局", "the interior layout"),
     "two_parts": ("组成部分", "its parts"), "bricks": ("用砖数量", "the number of bricks"), "wall_thickness": ("墙体厚度", "the wall thickness"),
-    "renovation": ("修缮情况", "restoration work"), "cluster": ("所属建筑群", "a building group"), "name": ("别名", "other names"),
+    "renovation": ("修缮情况", "restoration work"), "cluster": ("所属建筑群", "a building group"), "name": ("曾用名或别名", "other or former names"),
     "person": ("相关人物", "the person involved"), "address": ("地址", "an address"), "protection_level": ("保护级别", "a protection level"),
     "listed_year": ("公布时间", "an announcement year"), "national_listing": ("全国重点文物保护单位公布情况", "a national-level listing"),
     "provincial_listing": ("省级文物保护单位批次", "a provincial listing batch"), "collections": ("收藏情况", "collections"), "era_column": ("名录时代栏", "a period entry"), "superlative": ("这类判断", "such a claim"),
     "reason": ("相关原因", "the reason behind this"),
+    "height": ("高度", "the height"), "later_use": ("后来的用途", "later uses"), "residents": ("入住或居住过的人物", "any residents or guests"),
 }
 TOPICS = {
     "first_brick": ("铺下第一块砖的人", "who laid the first brick"),
@@ -182,7 +184,7 @@ def compose(kb: KB, r: Retrieval) -> Composed:
             if not (r.premise_years & primary_years):
                 # the stated year may still appear in another source for this building: then the sources differ
                 alt = [f for f in kb.facts_by_building.get(r.building_id, [])
-                       if f.attribute in ("national_listing", "provincial_listing", "listed_year", "completion_year", "start_year")
+                       if f.attribute in ("national_listing", "provincial_listing", "listed_year", "completion_year", "start_year", "era_column")
                        and f not in r.facts and r.premise_years & (numbers_in(f.value) | numbers_in(f.statement_zh))]
                 if alt:
                     claims.append(conn("premise_differs"))
@@ -193,6 +195,19 @@ def compose(kb: KB, r: Retrieval) -> Composed:
                 claims.append(conn("premise_yes"))
         for f in r.facts + extra_facts:
             claims.append(fact_claim(f))
+        # a built/completed year from reports: show the heritage lists' period column when it gives another year
+        built = [f for f in r.facts if f.attribute in ("completion_year", "start_year")]
+        if built and not r.premise_years:
+            said = set()
+            for f in built:
+                said |= {y for y in numbers_in(f.value + f.statement_zh) if 1000 < y < 2100}
+            shown = {f.id for f in r.facts + extra_facts}
+            eras = [f for f in kb.facts_by_building.get(r.building_id, []) if f.attribute == "era_column" and f.id not in shown
+                    and {y for y in numbers_in(f.value) if 1000 < y < 2100} and not ({y for y in numbers_in(f.value)} & said)]
+            if eras:
+                claims.append(conn("era_note"))
+                for f in eras:
+                    claims.append(fact_claim(f))
         status = "direct"
     else:
         claims.append(conn("unknown"))
@@ -202,8 +217,13 @@ def compose(kb: KB, r: Retrieval) -> Composed:
                 for f in group:
                     claims.append(fact_claim(f))
         elif r.missing_attributes:
-            m = r.missing_attributes[-1] if {"superlative", "person", "reason"} & set(r.missing_attributes) else r.missing_attributes[0]
-            if m == "superlative":
+            distinct = list(dict.fromkeys(r.missing_attributes))
+            special = [x for x in distinct if x in ("superlative", "person", "reason")]
+            # name the missing slot only when it is unambiguous; otherwise use the generic refusal
+            m = special[-1] if special else (distinct[0] if len(distinct) == 1 else None)
+            if m is None or (m not in LABELS and m != "superlative"):
+                claims.append(conn("unknown_generic"))
+            elif m == "superlative":
                 claims.append(conn("superlative", word=r.superlative or ""))
             else:
                 zh_l, en_l = LABELS.get(m, ("这一信息", "this information"))

@@ -1,0 +1,1775 @@
+{
+ "note": "Visitor basics added 2026-12-19 from verified public sources; each excerpt re-fetched and matched verbatim.",
+ "sources": [
+  {
+   "id": "S-WH-BAGONG2024",
+   "title": "百年巴公房子变身酒店对外开放 门窗上的五金构件专门定制",
+   "title_en": "Century-old Bagong House reopens as a hotel",
+   "org": "武汉市人民政府门户网站（转载长江日报）",
+   "platform": "武汉市人民政府门户网站",
+   "url": "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml",
+   "published_at": "2024-12-06",
+   "published_note": "",
+   "kind": "government_site_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-HBD-BAGONG2024",
+   "title": "百年巴公房子华丽归来",
+   "title_en": "Century-old Bagong House returns",
+   "org": "湖北日报",
+   "platform": "湖北日报新闻客户端",
+   "url": "https://news.hubeidaily.net/pc/c_3412585.html",
+   "published_at": "2024-12-06",
+   "published_note": "",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-HBD-BAGONG2026",
+   "title": "来武汉旅拍必打卡的老建筑“巴公房子”，为何如此受游客青睐？",
+   "title_en": "Why Bagong House is popular with visitors",
+   "org": "湖北日报",
+   "platform": "湖北日报新闻客户端",
+   "url": "https://news.hubeidaily.net/pc/c_5980531.html",
+   "published_at": "2026-09-16",
+   "published_note": "",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-WHEN-PANOFF2023",
+   "title": "Renovated heritage building in Wuhan wins Berlin Design Awards",
+   "title_en": "Renovated heritage building in Wuhan wins Berlin Design Awards",
+   "org": "武汉市人民政府英文网站",
+   "platform": "english.wuhan.gov.cn",
+   "url": "https://english.wuhan.gov.cn/H_1/NWP/202302/t20230216_2154594.shtml",
+   "published_at": "2023-02-16",
+   "published_note": "页面未显示日期，取 URL 路径日期",
+   "kind": "government_site",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-WHEN-BAGONG2022",
+   "title": "Heritage building in Wuhan to embrace big change",
+   "title_en": "Heritage building in Wuhan to embrace big change",
+   "org": "武汉市人民政府英文网站",
+   "platform": "english.wuhan.gov.cn",
+   "url": "https://english.wuhan.gov.cn/H_1/NWP/202204/t20220413_1954893.shtml",
+   "published_at": "2022-04-13",
+   "published_note": "页面未显示日期，取 URL 路径日期",
+   "kind": "government_site",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-CD-BAGONG2026",
+   "title": "Restoring urban memory",
+   "title_en": "Restoring urban memory",
+   "org": "中国日报",
+   "platform": "chinadaily.com.cn",
+   "url": "http://usa.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html",
+   "published_at": "2026-07-02",
+   "published_note": "",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-CJRB-ESSAY2026",
+   "title": "三岔口的巴公房子",
+   "title_en": "Bagong House at the three-way junction (signed essay)",
+   "org": "长江日报（第8版“江花”·“我与老房子”专栏，署名随笔）",
+   "platform": "长江日报数字报",
+   "url": "https://cjrb.cjn.cn/html/2026-02/04/content_151736_3110697.htm",
+   "published_at": "2026-02-04",
+   "published_note": "署名随笔，非新闻报道；仅用于转述其中提到的学术质疑",
+   "kind": "official_media_essay",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-HBD-HOTELS2026",
+   "title": "均价超千元/晚的高奢酒店，为何“跑步”进场武汉？",
+   "title_en": "Why luxury hotels are rushing into Wuhan",
+   "org": "湖北日报",
+   "platform": "湖北日报新闻客户端",
+   "url": "https://news.hubeidaily.net/pc/c_5512369.html",
+   "published_at": "2026-05-15",
+   "published_note": "",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-CNS-JIANGHAN2019",
+   "title": "武汉百年老建筑江汉饭店突发大火",
+   "title_en": "Fire at the century-old Jianghan Hotel in Wuhan",
+   "org": "中国日报网（转载中新网）",
+   "platform": "中国日报网内容交换频道",
+   "url": "http://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/e27tqk/stories/WS5d2bb30ea310a6dd41e85cdb.html",
+   "published_at": "2019-07-15",
+   "published_note": "",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-PD-JIANGHAN2019",
+   "title": "武汉管线拆除发生意外火情 百年老建筑江汉饭店失火",
+   "title_en": "Fire at the century-old Jianghan Hotel during pipe removal",
+   "org": "人民网",
+   "platform": "人民网图片频道",
+   "url": "http://pic.people.com.cn/n1/2019/0715/c1016-31233957.html",
+   "published_at": "2019-07-15",
+   "published_note": "",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-XH-JIANGHAN2019A",
+   "title": "10 suspects detained for fire at Wuhan's iconic hotel",
+   "title_en": "10 suspects detained for fire at Wuhan's iconic hotel",
+   "org": "新华社",
+   "platform": "xinhuanet.com",
+   "url": "http://www.xinhuanet.com/english/2019-07/16/c_138231723.htm",
+   "published_at": "2019-07-16",
+   "published_note": "",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-XH-JIANGHAN2019B",
+   "title": "Fire under control at century-old Wuhan hotel, no casualties",
+   "title_en": "Fire under control at century-old Wuhan hotel, no casualties",
+   "org": "新华社",
+   "platform": "xinhuanet.com",
+   "url": "http://www.xinhuanet.com/english/2019-07/14/c_138226066.htm",
+   "published_at": "2019-07-14",
+   "published_note": "",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-CHINACOM-2019",
+   "title": "湖北：走近新晋国保文物 触摸江城历史脉搏",
+   "title_en": "Hubei: a closer look at newly listed national heritage sites",
+   "org": "中国网·旅游中国（转载楚天都市报）",
+   "platform": "travel.china.com.cn",
+   "url": "http://travel.china.com.cn/txt/2019-11/07/content_75382842.html",
+   "published_at": "2019-11-07",
+   "published_note": "楚天都市报原文站点抓取失败，使用中国网转载页",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-CJN-2013",
+   "title": "010 俄商新泰大楼（长江网“老房子”专题）",
+   "title_en": "No. 010 Xintai Building (Changjiang Net “Old Houses” feature)",
+   "org": "长江网（长江日报报业集团）",
+   "platform": "Internet Archive 存档副本（原址 http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270660.htm 已失效）",
+   "url": "http://web.archive.org/web/20170503214412/http://zt.cjn.cn:80/zt2013/wdy/fz/201305/t2270660.htm",
+   "published_at": "2013-05-20",
+   "published_note": "原页面已失效，使用 Internet Archive 2017-05-03 快照核验",
+   "kind": "official_media_archived",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-ZJ-HKZJ",
+   "title": "汉口租界志 · 第二章 经济活动 · 第九节 建筑业与主要建筑 · 概述",
+   "title_en": "Hankou Concessions Gazetteer, ch. 2 §9: construction and major buildings (overview)",
+   "org": "武汉地方志数字方志馆（武汉市地方志编纂委员会办公室）",
+   "platform": "武汉地方志数字方志馆（Internet Archive 2025-02-24 快照）",
+   "url": "https://web.archive.org/web/20250224052944/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/1091/category_id/417104.html",
+   "published_at": "",
+   "published_note": "原站点 2026-12-19 无法访问（502/重定向至404），使用 Internet Archive 快照核验；原始地址：http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/1091/category_id/417104.html",
+   "kind": "local_chronicle_archived",
+   "reuse_note": "仅保存定位句的短摘；方志页面未标发布日期。"
+  },
+  {
+   "id": "S-ZJ-RWZ",
+   "title": "武汉市志（1840—1985）· 人物志 · 宗教",
+   "title_en": "Wuhan Gazetteer (1840–1985), biographies: religion",
+   "org": "武汉地方志数字方志馆（武汉市地方志编纂委员会办公室）",
+   "platform": "武汉地方志数字方志馆（Internet Archive 2022-01-23 快照）",
+   "url": "https://web.archive.org/web/20220123153430/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/243/category_id/89979.html",
+   "published_at": "",
+   "published_note": "原站点 2026-12-19 无法访问（502/重定向至404），使用 Internet Archive 快照核验；原始地址：http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/243/category_id/89979.html",
+   "kind": "local_chronicle_archived",
+   "reuse_note": "仅保存定位句的短摘；方志页面未标发布日期。"
+  },
+  {
+   "id": "S-ZJ-JMDB-REL",
+   "title": "武汉市志简明读本 · 社会 · 宗教 ·【天主教】",
+   "title_en": "Concise Wuhan Gazetteer: society, religion (Catholicism)",
+   "org": "武汉地方志数字方志馆（武汉市地方志编纂委员会办公室）",
+   "platform": "武汉地方志数字方志馆（Internet Archive 2025-05-14 快照）",
+   "url": "https://web.archive.org/web/20250514075457/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/361065.html",
+   "published_at": "",
+   "published_note": "原站点 2026-12-19 无法访问（502/重定向至404），使用 Internet Archive 快照核验；原始地址：http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/361065.html",
+   "kind": "local_chronicle_archived",
+   "reuse_note": "仅保存定位句的短摘；方志页面未标发布日期。"
+  },
+  {
+   "id": "S-ZJ-JMDB-BANK",
+   "title": "武汉市志简明读本 · 经济 · 金融业 · 外资银行",
+   "title_en": "Concise Wuhan Gazetteer: economy, finance (foreign banks)",
+   "org": "武汉地方志数字方志馆（武汉市地方志编纂委员会办公室）",
+   "platform": "武汉地方志数字方志馆（Internet Archive 2025-02-07 快照）",
+   "url": "https://web.archive.org/web/20250207120535/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/360623.html",
+   "published_at": "",
+   "published_note": "原站点 2026-12-19 无法访问（502/重定向至404），使用 Internet Archive 快照核验；原始地址：http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/360623.html",
+   "kind": "local_chronicle_archived",
+   "reuse_note": "仅保存定位句的短摘；方志页面未标发布日期。"
+  },
+  {
+   "id": "S-CJN-2013-HSBC",
+   "title": "002 汇丰银行（长江网“老房子”专题）",
+   "title_en": "No. 002 HSBC (Changjiang Net “Old Houses” feature)",
+   "org": "长江网（长江日报报业集团）",
+   "platform": "长江网（Internet Archive 2013-09-01 快照）",
+   "url": "https://web.archive.org/web/20130901130635/http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270668.htm",
+   "published_at": "2013-05-20",
+   "published_note": "原站点 2026-12-19 无法访问（502/重定向至404），使用 Internet Archive 快照核验；原始地址：http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270668.htm",
+   "kind": "official_media_archived",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-CJN-2013-YK",
+   "title": "004 日本横滨正金银行大楼（长江网“老房子”专题）",
+   "title_en": "No. 004 Yokohama Specie Bank building (Changjiang Net “Old Houses” feature)",
+   "org": "长江网（长江日报报业集团）",
+   "platform": "长江网（Internet Archive 2013-09-01 快照）",
+   "url": "https://web.archive.org/web/20130901123303/http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270666.htm",
+   "published_at": "2013-05-20",
+   "published_note": "原站点 2026-12-19 无法访问（502/重定向至404），使用 Internet Archive 快照核验；原始地址：http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270666.htm",
+   "kind": "official_media_archived",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-WH-OVERVIEW",
+   "title": "武汉市概况",
+   "title_en": "Wuhan at a glance",
+   "org": "武汉市人民政府门户网站（来源：武汉年鉴）",
+   "platform": "武汉市人民政府门户网站",
+   "url": "https://www.wuhan.gov.cn/zjwh/whgk/202004/t20200414_999422.shtml",
+   "published_at": "2025-11-17",
+   "published_note": "页面显示更新时间",
+   "kind": "government_site",
+   "reuse_note": "仅保存定位句的短摘。"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E-V-BG-STYLE-RU",
+   "source_id": "S-WH-BAGONG",
+   "locator": "正文末“巴公房子历史背景”小节第2段第2句",
+   "excerpt": "整个大楼外观立面严谨对称，颇具俄罗斯建筑风格。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-BG-FLOORS24",
+   "source_id": "S-WH-BAGONG2024",
+   "locator": "正文第3段（工作人员介绍段）首句",
+   "excerpt": "带领记者探店的工作人员介绍，巴公房子属近代古典复兴式建筑，用红砖砌成，砖木结构，地下一层地上三层，廊檐、露台、曲栏、拱券和立柱各显精致，是当时汉口最大的高等公寓楼。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-BG-HOTEL24",
+   "source_id": "S-HBD-BAGONG2024",
+   "locator": "正文第1段第1句",
+   "excerpt": "2024年12月5日，经过修缮保护的114岁的汉口历史风貌区老建筑——巴公房子焕然一新，变身武汉风貌巴公邸酒店正式开业。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-BG-VISIT26",
+   "source_id": "S-HBD-BAGONG2026",
+   "locator": "正文第6段第3句",
+   "excerpt": "酒店一楼设置了咖啡厅等公共空间，庭院对外开放，配套的万里茶道展览馆以科技手段讲述巴诺夫兄弟与茶叶贸易的故事，游客可预约参观。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-BG-PANOFF",
+   "source_id": "S-WHEN-PANOFF2023",
+   "locator": "正文第1段（截取句首）",
+   "excerpt": "The Panoff Mansion, a century-old heritage building in Wuhan, won the 2023",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-BG-BANOV-EN",
+   "source_id": "S-WHEN-PANOFF2023",
+   "locator": "正文第2段第2句",
+   "excerpt": "Russian tea merchant brothers J.K. Banov and Chino Banov built it together in 1910.",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-BG-BAGONGS",
+   "source_id": "S-WHEN-BAGONG2022",
+   "locator": "正文第1句",
+   "excerpt": "Photo taken on April 10, shows the Bagong’s House in Wuhan, capital city of Hubei Province.",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-BG-BANOVS",
+   "source_id": "S-CD-BAGONG2026",
+   "locator": "正文第4段首句（插图说明之后）",
+   "excerpt": "Known today as Bagong House (Banov's House), the complex has become one of the most recognizable stops on Wuhan's growing city-walk circuit.",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-BG-1949",
+   "source_id": "S-CD-BAGONG2026",
+   "locator": "正文“Over time, however”之后一段首句",
+   "excerpt": "After the founding of the People's Republic of China in 1949, the property was taken into public ownership and repurposed as staff housing for bank employees.",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-BG-ROOMS26",
+   "source_id": "S-CD-BAGONG2026",
+   "locator": "正文“Two views of Lihuangpi Road streetscape”图注之后首句",
+   "excerpt": "Today, the building contains 45 guest rooms, most of them suites, reflecting the scale and layout of the original apartments.",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-BG-DOUBT",
+   "source_id": "S-CJRB-ESSAY2026",
+   "locator": "正文第2节倒数第3段",
+   "excerpt": "2025年8月，王汗吾先生公开发表《大巴公和小巴公是兄弟吗》，对二人身份是否真实存在提出质疑。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-FORMER",
+   "source_id": "S-HBD-HOTELS2026",
+   "locator": "正文“那些年 与武汉‘擦肩而过’的高奢酒店”小节第2段",
+   "excerpt": "接待过外国政要的江汉饭店（原德明饭店）、因“武昌鱼”而闻名的璇宫饭店，与建国后建成的汉口饭店、胜利饭店，并称为“江城四少”。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-ADDR",
+   "source_id": "S-CNS-JIANGHAN2019",
+   "locator": "正文第3张图片说明",
+   "excerpt": "7月14日，武汉市江岸区胜利街245号江汉饭店发生火灾。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-CNS",
+   "source_id": "S-CNS-JIANGHAN2019",
+   "locator": "正文第1张图片说明第2句",
+   "excerpt": "江汉饭店于上世纪10年代建成开业，1995年重新装修，楼高5层。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-PD1910",
+   "source_id": "S-PD-JIANGHAN2019",
+   "locator": "正文第2段第1句",
+   "excerpt": "江汉饭店于20世纪1910年建成开业，1995年重新装修，是湖北省首家拥有金钥匙的中外合资酒店。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-IDLE",
+   "source_id": "S-PD-JIANGHAN2019",
+   "locator": "正文第2段第2句",
+   "excerpt": "但江汉饭店在近十年的时间里，一直处在闲置的状态，而在今年6月份开始实施了加固等工程。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-XH1910",
+   "source_id": "S-XH-JIANGHAN2019A",
+   "locator": "正文第5段",
+   "excerpt": "The five-story hotel opened business in 1910.",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-XHNAME",
+   "source_id": "S-XH-JIANGHAN2019B",
+   "locator": "正文第2段",
+   "excerpt": "The fire started at around 3 p.m. on the top floor of the century-old Jianghan Hotel, according to the local fire department.",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-JM-NOW",
+   "source_id": "S-CHINACOM-2019",
+   "locator": "正文第42段（自“10月中旬，国务院印发”段起计，小标题计为一段）",
+   "excerpt": "汉口景明大楼旧址位于青岛路与鄱阳街交会处，如今是武汉战略发展研究院办公地点。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-JM-DESIGN",
+   "source_id": "S-CHINACOM-2019",
+   "locator": "正文第43段（自“10月中旬，国务院印发”段起计，小标题计为一段）第1句",
+   "excerpt": "据介绍，景明大楼由英资景明洋行设计建造，1921年完工。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-JM-FIRM",
+   "source_id": "S-CHINACOM-2019",
+   "locator": "正文第43段（自“10月中旬，国务院印发”段起计，小标题计为一段）第2句",
+   "excerpt": "景明洋行由英国建筑设计师海明斯和伯克利联合创办，是武汉近代最重要的建筑设计机构。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-JM-MODERN",
+   "source_id": "S-CHINACOM-2019",
+   "locator": "正文第45段（自“10月中旬，国务院印发”段起计，小标题计为一段）",
+   "excerpt": "景明大楼地处当时汉口核心地段，为武汉当时独领风骚的摩登建筑，直接影响了武汉地区的建筑活动及趋势走向，具有较高的科学和艺术价值。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-XT-REBUILD",
+   "source_id": "S-CHINACOM-2019",
+   "locator": "正文第27段（自“10月中旬，国务院印发”段起计，小标题计为一段）第2句",
+   "excerpt": "1920年，新泰洋行关闭，由英国茶商接手，在新泰大楼原址重建大楼，1924年建成，沿用俄商新泰大楼的名称，仍然用于茶叶贸易。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-XT-1920",
+   "source_id": "S-CJN-2013",
+   "locator": "正文第4段（自图片说明段起计；Internet Archive 2017-05-03 快照）",
+   "excerpt": "建于1920~1924年",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-XT-5F",
+   "source_id": "S-CJN-2013",
+   "locator": "正文第6段（自图片说明段起计；Internet Archive 2017-05-03 快照）",
+   "excerpt": "此楼为5层钢筋混凝土结构，楼高31米，当年总造价26万元。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-XT-NOTRU",
+   "source_id": "S-CJN-2013",
+   "locator": "正文第7段（自图片说明段起计；Internet Archive 2017-05-03 快照）第1句",
+   "excerpt": "人们习惯称此楼为俄商新泰大楼，其实，它并非俄商所建。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-XT-1866",
+   "source_id": "S-CJN-2013",
+   "locator": "正文第7段（自图片说明段起计；Internet Archive 2017-05-03 快照）第2句",
+   "excerpt": "1866年，由俄国人创办的新泰洋行旧址确为此处。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-XT-UK",
+   "source_id": "S-CJN-2013",
+   "locator": "正文第7段（自图片说明段起计；Internet Archive 2017-05-03 快照）第3句",
+   "excerpt": "新泰于1920年关闭，英国茶商接手后，重建了现在的新泰大楼。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-XT-DESIGN",
+   "source_id": "S-CJN-2013",
+   "locator": "正文第8段（自图片说明段起计；Internet Archive 2017-05-03 快照）第1句",
+   "excerpt": "以古典主义风格见长的英商景明洋行在设计此楼时，比以往的作品有很大改善，虽然仍采取三段构图，中部柱式、上建塔楼等古典主义手法，但比之过去，却省却了繁杂的雕刻和装饰。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-XT-SIMPLE",
+   "source_id": "S-CJN-2013",
+   "locator": "正文第8段（自图片说明段起计；Internet Archive 2017-05-03 快照）第2句",
+   "excerpt": "删繁就简后，整幢楼显得简洁清爽又不失庄重，流露着现代建筑精神。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-CB-STYLE",
+   "source_id": "S-CHINACOM-2019",
+   "locator": "正文第37段（自“10月中旬，国务院印发”段起计，小标题计为一段）第1句",
+   "excerpt": "车水马龙的汉口沿江大道青岛路口，静静矗立着一栋古希腊风格的5层花岗岩老建筑。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-CB-IONIC",
+   "source_id": "S-CHINACOM-2019",
+   "locator": "正文第37段（自“10月中旬，国务院印发”段起计，小标题计为一段）第2句",
+   "excerpt": "其正面的6根粗壮柱廊，柱头采用爱奥尼涡卷纹雕饰，在沿江大道诸多百年建筑中独具特色。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-CB-NOW",
+   "source_id": "S-CHINACOM-2019",
+   "locator": "正文第37段（自“10月中旬，国务院印发”段起计，小标题计为一段）第3句",
+   "excerpt": "这栋建筑便是花旗银行大楼旧址，如今是中国工商银行武汉分行的私人银行所在地。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-CB-1919",
+   "source_id": "S-CHINACOM-2019",
+   "locator": "正文第38段（自“10月中旬，国务院印发”段起计，小标题计为一段）",
+   "excerpt": "10月30日，该楼物业负责人钟先生介绍，这栋大楼建于1919年至1921年，由英资景明洋行的美国建筑师亨利·墨菲设计，魏清记营造厂承建。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-CB-FIRM",
+   "source_id": "S-CHINACOM-2019",
+   "locator": "正文第44段（自“10月中旬，国务院印发”段起计，小标题计为一段）",
+   "excerpt": "在汉口的几十年内，景明洋行设计了一系列武汉的著名近代建筑：花旗银行、日本横滨正金银行、汉口电灯公司……构成了武汉此时期建筑发展的一个缩影。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-CB-ICBC12",
+   "source_id": "S-JA-FIN12",
+   "locator": "一、发展基础及环境分析 >（一）“十一五”时期产业发展回顾 > 2、金融业布局日趋成熟，“二是沿江大道沿线的金融高端商务区”一句中的分句",
+   "excerpt": "中国工商银行湖北省分行高端理财中心入驻原花旗银行旧址；",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-HS-REVIVAL",
+   "source_id": "S-ZJ-HKZJ",
+   "locator": "同节正文第12段第1句",
+   "excerpt": "江汉关大楼和汇丰银行是武汉古典复兴风格的典范建筑。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-HS-GRANITE",
+   "source_id": "S-ZJ-HKZJ",
+   "locator": "同节正文第12段第4句，句中节选（自句首至第一个分号）",
+   "excerpt": "汇丰银行主楼外墙麻石砌筑到顶，正面10根大柱均为麻石拼接，显得坚固威严；",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-HS-IONIC",
+   "source_id": "S-ZJ-HKZJ",
+   "locator": "同节正文第12段第4句，句中节选（最后一个分号之后至句末）",
+   "excerpt": "立面空柱廊运用爱奥尼克柱式，丰富建筑物的体型，显示出庄重高大的姿态。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-HS-1920",
+   "source_id": "S-CJN-2013-HSBC",
+   "locator": "正文开头信息栏第3行（“汇丰银行大楼 / 江岸区沿江大道143号 / 建于1917~1920年 / 省文物保护单位”）",
+   "excerpt": "建于1917~1920年",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-HS-4F",
+   "source_id": "S-CJN-2013-HSBC",
+   "locator": "正文第2段（全段一句；原文“也是是”照录）",
+   "excerpt": "汇丰银行耸立在汉口长江之畔，一幢豪华的建有屋顶花园的4层大楼，是三镇最典型的古典主义风格的建筑，也是是汉口最早使用钢筋水泥的建筑。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-HS-PAINA",
+   "source_id": "S-CJN-2013-HSBC",
+   "locator": "正文第3段第1句",
+   "excerpt": "设计师为上海汇丰总行的英籍工程师派纳。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-HS-TREASURY",
+   "source_id": "S-ZJ-JMDB-BANK",
+   "locator": "“经济—金融业—外资银行”正文第3段（全段）",
+   "excerpt": "汉口海关关税向由英国汇丰银行控制，汇丰银行为海关金库。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-HS-1950",
+   "source_id": "S-ZJ-JMDB-BANK",
+   "locator": "同节正文第13段第2句",
+   "excerpt": "不久，东方汇理银行又报经批准，于1949年8月1日停业；汇丰银行则根据该行香港管辖行指示，报经批准，于1950年3月31日起停止营业。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-HS-SHEN",
+   "source_id": "S-HB-NINGBO",
+   "locator": "正文第“五”部分第5段（以“1908年由沈祝三在汉口六合路成立的汉协盛营造厂”开头），引号内王世杰演讲第2句；“他”指沈祝三",
+   "excerpt": "他的出身原很微贱，在汉口经营建筑事业有数十年之久，汉口的大部分主要建筑如汇丰银行等都是他造的。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-YK-REVIVAL",
+   "source_id": "S-ZJ-HKZJ",
+   "locator": "同节正文第11段（全段一句）",
+   "excerpt": "古典复兴风格的建筑有花旗银行、汇丰银行、台湾银行、横滨正金银行、上海商业储蓄银行、交通银行、盐业银行、浙江实业银行等银行建筑，以及汉口电灯公司、捷臣洋行、日清洋行、日信洋行等工商业建筑，还有圣若瑟天主教堂等宗教建筑。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-YK-1921Q",
+   "source_id": "S-CJN-2013-YK",
+   "locator": "正文开头信息栏第3行",
+   "excerpt": "建于？~1921年",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-YK-HEMMINGS",
+   "source_id": "S-CJN-2013-YK",
+   "locator": "正文第2段第2句",
+   "excerpt": "1894年，它在汉口英租界现址开设分行，1921年拆除旧屋，建造4层大楼，由景明洋行的英国设计师海明斯设计，建筑面积5632平方米。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-YK-IONIC",
+   "source_id": "S-CJN-2013-YK",
+   "locator": "正文第2段第3句",
+   "excerpt": "主入口设在转角处，沿两条马路的2个立面柱廊采用爱奥尼柱式双柱排列。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-YK-2013USE",
+   "source_id": "S-CJN-2013-YK",
+   "locator": "正文末段",
+   "excerpt": "现为省国际信托投资公司使用。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-CA-1876",
+   "source_id": "S-ZJ-RWZ",
+   "locator": "“宗教”类人物“明位笃（Eustachius Zanoli）”条第5句",
+   "excerpt": "即在武昌丁家山（现花园山）购置大批地皮，修建规模宏大的主教公署，扩建大修院，1876年建成上海路天主堂，1880年创办天主堂医院（现市二医院前身）。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-CA-BUILT",
+   "source_id": "S-ZJ-JMDB-REL",
+   "locator": "“社会—宗教—【天主教】”正文第3段第2句；“他”指明位笃",
+   "excerpt": "他还通过法国驻华公使向中国政府索赔3万银元，要回30年前的在汉产业，并在武昌新修主教公署和大修院，在汉口修建大教堂（即上海路天主堂）及经理处。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-CA-REOPEN",
+   "source_id": "S-ZJ-JMDB-REL",
+   "locator": "同节正文第6段第3句，句中节选（两个分号之间）",
+   "excerpt": "逐步收回、修复和开放汉口上海路、武昌花园山、汉阳显正街3座教堂，恢复宗教活动；",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-CA-KEYSITE",
+   "source_id": "S-WH-OVERVIEW",
+   "locator": "“宗教”段（以“武汉宗教历史悠久”开头）倒数第2句（“全市有全国重点寺观…”句）分号之后至句末",
+   "excerpt": "全省重点宗教场所有佛教莲溪寺、古德寺，伊斯兰教汉口民权路清真寺、二七街清真寺、武昌起义门清真寺，天主教汉口上海路教堂、武昌花园山教堂、汉阳显正街教堂，基督教汉口荣光堂、救世堂和武昌堂、青山堂。",
+   "match": "sentence"
+  }
+ ],
+ "facts": [
+  {
+   "id": "bagong.style2.wh",
+   "building_id": "bagong",
+   "attribute": "style",
+   "value": "颇具俄罗斯建筑风格",
+   "statement_zh": "《巴公房子复活记》称，巴公房子整个大楼外观立面严谨对称，颇具俄罗斯建筑风格。",
+   "statement_en": "The report “Revival of Bagong House” says the facade of the whole building is strictly symmetrical, with a distinctly Russian architectural flavour.",
+   "evidence_ids": [
+    "E-V-BG-STYLE-RU"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "巴公房子外观有什么特点？",
+     "巴公房子像哪国建筑？"
+    ],
+    "en": [
+     "What does the facade of Bagong House look like?",
+     "Does Bagong House look Russian?"
+    ]
+   }
+  },
+  {
+   "id": "bagong.levels.wh24",
+   "building_id": "bagong",
+   "attribute": "structure",
+   "value": "地下一层地上三层",
+   "statement_zh": "2024年长江日报的报道（武汉市政府网转载）称，巴公房子为砖木结构，地下一层、地上三层。",
+   "statement_en": "A 2024 Changjiang Daily report (reprinted on the Wuhan government site) describes Bagong House as a brick-and-timber building with one floor below ground and three above.",
+   "evidence_ids": [
+    "E-V-BG-FLOORS24"
+   ],
+   "answer_type": "count",
+   "questions": {
+    "zh": [
+     "巴公房子地上几层、地下几层？"
+    ],
+    "en": [
+     "How many floors does Bagong House have above and below ground?"
+    ]
+   }
+  },
+  {
+   "id": "bagong.hotel.hbd24",
+   "building_id": "bagong",
+   "attribute": "current_use",
+   "value": "武汉风貌巴公邸酒店",
+   "statement_zh": "湖北日报报道，2024年12月5日，经过修缮保护的巴公房子变身武汉风貌巴公邸酒店正式开业。",
+   "statement_en": "Hubei Daily reported that on 5 December 2024 the restored Bagong House opened as a hotel, the Wuhan Fengmao Bagongdi Hotel (武汉风貌巴公邸酒店).",
+   "evidence_ids": [
+    "E-V-BG-HOTEL24"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "巴公房子现在是做什么的？",
+     "巴公房子什么时候变成酒店的？"
+    ],
+    "en": [
+     "What is Bagong House used for now?",
+     "When did Bagong House become a hotel?"
+    ]
+   }
+  },
+  {
+   "id": "bagong.visit.hbd26",
+   "building_id": "bagong",
+   "attribute": "current_use",
+   "value": "庭院对外开放",
+   "statement_zh": "湖北日报2026年9月报道，巴公房子酒店一楼设有咖啡厅等公共空间，庭院对外开放，配套的万里茶道展览馆可预约参观。",
+   "statement_en": "Hubei Daily reported in September 2026 that the hotel's ground floor has a café and other public spaces, the courtyard is open to the public, and the accompanying Tea Road exhibition hall can be visited by reservation.",
+   "evidence_ids": [
+    "E-V-BG-VISIT26"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "游客能进巴公房子参观吗？",
+     "巴公房子里面有展览吗？"
+    ],
+    "en": [
+     "Can visitors go inside Bagong House?",
+     "Is there an exhibition in Bagong House?"
+    ]
+   }
+  },
+  {
+   "id": "bagong.rooms.cd26",
+   "building_id": "bagong",
+   "attribute": "current_use",
+   "value": "45 guest rooms",
+   "statement_zh": "中国日报2026年7月报道，巴公房子如今有45间客房，其中大部分是套房。",
+   "statement_en": "China Daily reported in July 2026 that the building today contains 45 guest rooms, most of them suites.",
+   "evidence_ids": [
+    "E-V-BG-ROOMS26"
+   ],
+   "answer_type": "count",
+   "questions": {
+    "zh": [
+     "巴公房子酒店有多少间客房？"
+    ],
+    "en": [
+     "How many guest rooms does Bagong House have today?"
+    ]
+   }
+  },
+  {
+   "id": "bagong.later.cd26",
+   "building_id": "bagong",
+   "attribute": "later_use",
+   "value": "staff housing for bank employees",
+   "statement_zh": "中国日报2026年7月报道，1949年中华人民共和国成立后，巴公房子收归公有，改作银行职工宿舍。",
+   "statement_en": "China Daily reported in July 2026 that after the founding of the People's Republic of China in 1949 the property was taken into public ownership and used as staff housing for bank employees.",
+   "evidence_ids": [
+    "E-V-BG-1949"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "巴公房子解放后做什么用？",
+     "1949年以后巴公房子是什么？"
+    ],
+    "en": [
+     "What was Bagong House used for after 1949?",
+     "What happened to Bagong House after 1949?"
+    ]
+   }
+  },
+  {
+   "id": "bagong.names.en",
+   "building_id": "bagong",
+   "attribute": "name",
+   "value": "Panoff Mansion",
+   "statement_zh": "武汉市政府英文网站的报道把巴公房子称作“the Panoff Mansion”，也写作“Bagong’s House”；中国日报写作“Bagong House (Banov's House)”。",
+   "statement_en": "English-language reports on the Wuhan government site call it “the Panoff Mansion” and also “Bagong’s House”; China Daily writes “Bagong House (Banov's House)”.",
+   "evidence_ids": [
+    "E-V-BG-PANOFF",
+    "E-V-BG-BAGONGS",
+    "E-V-BG-BANOVS"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "巴公房子的英文名叫什么？",
+     "巴公房子还有什么别名？"
+    ],
+    "en": [
+     "What is the English name of Bagong House?",
+     "What else is Bagong House called?"
+    ]
+   }
+  },
+  {
+   "id": "bagong.builder.en23",
+   "building_id": "bagong",
+   "attribute": "builder",
+   "value": "J.K. Banov and Chino Banov",
+   "statement_zh": "武汉市政府英文网站2023年的报道称，俄国茶商兄弟J.K. Banov和Chino Banov于1910年共同建成此楼。",
+   "statement_en": "A 2023 report on the Wuhan government's English site says the Russian tea-merchant brothers J.K. Banov and Chino Banov built it together in 1910.",
+   "evidence_ids": [
+    "E-V-BG-BANOV-EN"
+   ],
+   "answer_type": "person",
+   "questions": {
+    "zh": [
+     "巴诺夫兄弟的英文名怎么写？"
+    ],
+    "en": [
+     "Who were the Banov brothers who built Bagong House?"
+    ]
+   }
+  },
+  {
+   "id": "bagong.builder.doubt",
+   "building_id": "bagong",
+   "attribute": "builder",
+   "value": "对二人身份是否真实存在提出质疑",
+   "statement_zh": "长江日报2026年2月刊登的一篇署名随笔提到：2025年8月，王汗吾先生公开发表《大巴公和小巴公是兄弟吗》，对二人身份是否真实存在提出质疑。",
+   "statement_en": "A signed essay in Changjiang Daily (February 2026) notes that in August 2025 Wang Hanwu published “Were Big Bagong and Little Bagong brothers?”, questioning whether the two men really existed as described.",
+   "evidence_ids": [
+    "E-V-BG-DOUBT"
+   ],
+   "answer_type": "person",
+   "questions": {
+    "zh": [
+     "巴诺夫兄弟真的存在吗？"
+    ],
+    "en": [
+     "Is there any doubt about who built Bagong House?"
+    ]
+   },
+   "note": "学术质疑的转述，不作为结论；与政府页面的建造者记载并列给出"
+  },
+  {
+   "id": "deming.name.hbd26",
+   "building_id": "deming",
+   "attribute": "name",
+   "value": "江汉饭店（原德明饭店）",
+   "statement_zh": "湖北日报2026年的报道写作“江汉饭店（原德明饭店）”，即德明饭店后来称江汉饭店。",
+   "statement_en": "A 2026 Hubei Daily report writes “Jianghan Hotel (formerly Deming Hotel)”, i.e. Deming Hotel was later called the Jianghan Hotel.",
+   "evidence_ids": [
+    "E-V-DM-FORMER"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "德明饭店后来叫什么？",
+     "江汉饭店和德明饭店是一回事吗？"
+    ],
+    "en": [
+     "What was Deming Hotel later called?",
+     "Is the Jianghan Hotel the same as Deming Hotel?"
+    ]
+   }
+  },
+  {
+   "id": "deming.jianghan.addr",
+   "building_id": "deming",
+   "attribute": "name",
+   "value": "胜利街245号江汉饭店",
+   "statement_zh": "中新网2019年的报道（中国日报网转载）写明江汉饭店位于武汉市江岸区胜利街245号，与江岸区名录中德明饭店的地址一致。",
+   "statement_en": "A 2019 China News Service report (reprinted by China Daily) places the Jianghan Hotel at 245 Shengli Street, Jiang'an District — the same address the Jiang'an list gives for Deming Hotel.",
+   "evidence_ids": [
+    "E-V-DM-ADDR",
+    "E-LIST-deming"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "江汉饭店在哪里？"
+    ],
+    "en": [
+     "Where is the Jianghan Hotel?"
+    ]
+   }
+  },
+  {
+   "id": "deming.opened.media",
+   "building_id": "deming",
+   "attribute": "completion_year",
+   "value": "1910",
+   "statement_zh": "人民网与新华社2019年的报道称，江汉饭店（原德明饭店）于1910年建成开业；中新网的报道则写作“上世纪10年代建成开业”。",
+   "statement_en": "People's Daily Online and Xinhua reported in 2019 that the Jianghan Hotel (formerly Deming Hotel) opened in 1910; a China News Service report says it was built and opened in the 1910s.",
+   "evidence_ids": [
+    "E-V-DM-PD1910",
+    "E-V-DM-XH1910",
+    "E-V-DM-CNS"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "德明饭店哪年建成？",
+     "德明饭店是什么时候开业的？"
+    ],
+    "en": [
+     "When was Deming Hotel built?",
+     "When did Deming Hotel open?"
+    ]
+   }
+  },
+  {
+   "id": "deming.use.media",
+   "building_id": "deming",
+   "attribute": "original_use",
+   "value": "hotel",
+   "statement_zh": "新华社2019年的报道称，这座五层的饭店于1910年开业。",
+   "statement_en": "Xinhua reported in 2019 that the five-story hotel opened for business in 1910.",
+   "evidence_ids": [
+    "E-V-DM-XH1910"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "德明饭店原来是做什么的？"
+    ],
+    "en": [
+     "What was Deming Hotel originally used for?"
+    ]
+   }
+  },
+  {
+   "id": "deming.floors.media",
+   "building_id": "deming",
+   "attribute": "floors",
+   "value": "楼高5层",
+   "statement_zh": "中新网2019年的报道称江汉饭店（原德明饭店）楼高5层，1995年重新装修；新华社同期报道也称其为五层建筑。",
+   "statement_en": "A 2019 China News Service report says the Jianghan Hotel (formerly Deming Hotel) has 5 floors and was refurbished in 1995; Xinhua also described it as a five-story building.",
+   "evidence_ids": [
+    "E-V-DM-CNS",
+    "E-V-DM-XH1910"
+   ],
+   "answer_type": "count",
+   "questions": {
+    "zh": [
+     "德明饭店有几层？"
+    ],
+    "en": [
+     "How many floors does Deming Hotel have?"
+    ]
+   }
+  },
+  {
+   "id": "deming.status.pd19",
+   "building_id": "deming",
+   "attribute": "current_use",
+   "value": "闲置",
+   "statement_zh": "人民网2019年7月报道称，江汉饭店（原德明饭店）近十年一直处于闲置状态，当年6月开始实施加固等工程；此后的现状用途暂无确切资料。",
+   "statement_en": "People's Daily Online reported in July 2019 that the Jianghan Hotel (formerly Deming Hotel) had stood unused for nearly ten years and that reinforcement work began that June; its use since then is not recorded in the sources collected here.",
+   "evidence_ids": [
+    "E-V-DM-IDLE"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "德明饭店现在还营业吗？",
+     "德明饭店现在做什么用？"
+    ],
+    "en": [
+     "Is Deming Hotel still open today?",
+     "What is Deming Hotel used for now?"
+    ]
+   }
+  },
+  {
+   "id": "deming.name.xh",
+   "building_id": "deming",
+   "attribute": "name",
+   "value": "Jianghan Hotel",
+   "statement_zh": "新华社2019年的英文报道称其为“the century-old Jianghan Hotel”。",
+   "statement_en": "Xinhua's 2019 English report calls it “the century-old Jianghan Hotel”.",
+   "evidence_ids": [
+    "E-V-DM-XHNAME"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "江汉饭店的英文名是什么？"
+    ],
+    "en": [
+     "What is the English name of the Jianghan Hotel?"
+    ]
+   }
+  },
+  {
+   "id": "jingming.architect.cc19",
+   "building_id": "jingming",
+   "attribute": "architect",
+   "value": "景明洋行",
+   "statement_zh": "中国网2019年转载楚天都市报的报道称，景明大楼由英资景明洋行设计建造；景明洋行由英国建筑设计师海明斯和伯克利联合创办。",
+   "statement_en": "A 2019 Chutian Metropolis Daily report (reprinted by China.com.cn) says the Jingming Building was designed and built by the British-owned firm 景明洋行, founded by the British architects Hemmings and Berkley (海明斯、伯克利).",
+   "evidence_ids": [
+    "E-V-JM-DESIGN",
+    "E-V-JM-FIRM"
+   ],
+   "answer_type": "person",
+   "questions": {
+    "zh": [
+     "景明大楼是谁设计的？",
+     "景明洋行是谁创办的？"
+    ],
+    "en": [
+     "Who designed the Jingming Building?",
+     "Which firm designed the Jingming Building?"
+    ]
+   }
+  },
+  {
+   "id": "jingming.completion.cc19",
+   "building_id": "jingming",
+   "attribute": "completion_year",
+   "value": "1921年",
+   "statement_zh": "中国网2019年转载的报道称，景明大楼1921年完工。",
+   "statement_en": "The 2019 report reprinted by China.com.cn says the Jingming Building was completed in 1921.",
+   "evidence_ids": [
+    "E-V-JM-DESIGN"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "景明大楼哪年建成？"
+    ],
+    "en": [
+     "When was the Jingming Building completed?"
+    ]
+   }
+  },
+  {
+   "id": "jingming.style.cc19",
+   "building_id": "jingming",
+   "attribute": "style",
+   "value": "摩登建筑",
+   "statement_zh": "该报道称，景明大楼是当时武汉“独领风骚的摩登建筑”，直接影响了武汉地区的建筑活动及趋势走向。",
+   "statement_en": "The report calls the Jingming Building the leading “modern-style building” of Wuhan in its day, one that directly influenced building trends in the region.",
+   "evidence_ids": [
+    "E-V-JM-MODERN"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "景明大楼是什么风格？"
+    ],
+    "en": [
+     "What style is the Jingming Building?"
+    ]
+   }
+  },
+  {
+   "id": "jingming.now.cc19",
+   "building_id": "jingming",
+   "attribute": "current_use",
+   "value": "武汉战略发展研究院办公地点",
+   "statement_zh": "2019年的报道称，汉口景明大楼旧址如今是武汉战略发展研究院办公地点。",
+   "statement_en": "The 2019 report says the former Jingming Building now houses the offices of the Wuhan Institute of Strategic Development (武汉战略发展研究院).",
+   "evidence_ids": [
+    "E-V-JM-NOW"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "景明大楼现在是做什么的？"
+    ],
+    "en": [
+     "What is the Jingming Building used for now?"
+    ]
+   }
+  },
+  {
+   "id": "xintai.completion.cc19",
+   "building_id": "xintai",
+   "attribute": "completion_year",
+   "value": "1924年",
+   "statement_zh": "中国网2019年转载的报道称，1920年新泰洋行关闭后由英国茶商接手，在原址重建大楼，1924年建成；长江网2013年的介绍写作“建于1920~1924年”。",
+   "statement_en": "The 2019 report reprinted by China.com.cn says that after the Xintai firm closed in 1920, British tea merchants took over and rebuilt on the site, completing the building in 1924; a 2013 Changjiang Net feature gives 1920–1924.",
+   "evidence_ids": [
+    "E-V-XT-REBUILD",
+    "E-V-XT-1920"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "新泰大楼哪年建成？"
+    ],
+    "en": [
+     "When was the Xintai Building completed?"
+    ]
+   }
+  },
+  {
+   "id": "xintai.start.cjn13",
+   "building_id": "xintai",
+   "attribute": "start_year",
+   "value": "1920",
+   "statement_zh": "长江网2013年的介绍称，新泰大楼建于1920~1924年。",
+   "statement_en": "A 2013 Changjiang Net feature says the Xintai Building was built in 1920–1924.",
+   "evidence_ids": [
+    "E-V-XT-1920"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "新泰大楼哪年开始建？"
+    ],
+    "en": [
+     "When did construction of the Xintai Building start?"
+    ]
+   }
+  },
+  {
+   "id": "xintai.builder.cc19",
+   "building_id": "xintai",
+   "attribute": "builder",
+   "value": "英国茶商",
+   "statement_zh": "报道称，1920年新泰洋行关闭，由英国茶商接手，在原址重建了现在的新泰大楼。",
+   "statement_en": "Reports say the Xintai firm closed in 1920 and British tea merchants took over, rebuilding the present Xintai Building on the site.",
+   "evidence_ids": [
+    "E-V-XT-REBUILD",
+    "E-V-XT-UK"
+   ],
+   "answer_type": "person",
+   "questions": {
+    "zh": [
+     "新泰大楼是谁建的？"
+    ],
+    "en": [
+     "Who built the Xintai Building?"
+    ]
+   }
+  },
+  {
+   "id": "xintai.notrussian.cjn13",
+   "building_id": "xintai",
+   "attribute": "name",
+   "value": "俄商新泰大楼",
+   "statement_zh": "长江网2013年的介绍称，人们习惯称此楼为“俄商新泰大楼”，其实它并非俄商所建；中国网转载的报道也称重建后的大楼沿用了俄商新泰大楼的名称。",
+   "statement_en": "A 2013 Changjiang Net feature notes that people habitually call it the “Russian merchants' Xintai Building”, although it was not built by Russian merchants; the 2019 report adds that the rebuilt block kept that name.",
+   "evidence_ids": [
+    "E-V-XT-NOTRU",
+    "E-V-XT-REBUILD"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "为什么叫俄商新泰大楼？",
+     "新泰大楼是俄国人建的吗？"
+    ],
+    "en": [
+     "Why is it called the Russian Xintai Building?",
+     "Did Russians build the Xintai Building?"
+    ]
+   }
+  },
+  {
+   "id": "xintai.use.cc19",
+   "building_id": "xintai",
+   "attribute": "original_use",
+   "value": "茶叶贸易",
+   "statement_zh": "报道称，重建后的新泰大楼仍然用于茶叶贸易；长江网2013年的介绍称，1866年由俄国人创办的新泰洋行旧址确为此处。",
+   "statement_en": "Reports say the rebuilt Xintai Building was still used for the tea trade, and a 2013 Changjiang Net feature says this was indeed the site of the Xintai firm founded by Russians in 1866.",
+   "evidence_ids": [
+    "E-V-XT-REBUILD",
+    "E-V-XT-1866"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "新泰大楼原来是做什么的？",
+     "新泰洋行做什么生意？"
+    ],
+    "en": [
+     "What was the Xintai Building originally used for?",
+     "What business was the Xintai firm in?"
+    ]
+   }
+  },
+  {
+   "id": "xintai.architect.cjn13",
+   "building_id": "xintai",
+   "attribute": "architect",
+   "value": "景明洋行",
+   "statement_zh": "长江网2013年的介绍称，此楼由以古典主义风格见长的英商景明洋行设计。",
+   "statement_en": "A 2013 Changjiang Net feature says the building was designed by the British firm 景明洋行, known for its classical style.",
+   "evidence_ids": [
+    "E-V-XT-DESIGN"
+   ],
+   "answer_type": "person",
+   "questions": {
+    "zh": [
+     "新泰大楼是谁设计的？"
+    ],
+    "en": [
+     "Who designed the Xintai Building?"
+    ]
+   }
+  },
+  {
+   "id": "xintai.style.cjn13",
+   "building_id": "xintai",
+   "attribute": "style",
+   "value": "古典主义",
+   "statement_zh": "该介绍称，景明洋行设计此楼时仍采用三段构图、中部柱式、上建塔楼等古典主义手法，但省却了繁杂的雕刻和装饰，整幢楼显得简洁清爽又不失庄重，流露着现代建筑精神。",
+   "statement_en": "The feature says the design keeps classical devices — a three-part composition, central columns and a tower on top — but leaves out elaborate carving, so the building looks clean yet dignified, with a modern spirit.",
+   "evidence_ids": [
+    "E-V-XT-DESIGN",
+    "E-V-XT-SIMPLE"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "新泰大楼是什么风格？"
+    ],
+    "en": [
+     "What style is the Xintai Building?"
+    ]
+   }
+  },
+  {
+   "id": "xintai.floors.cjn13",
+   "building_id": "xintai",
+   "attribute": "floors",
+   "value": "5层",
+   "statement_zh": "长江网2013年的介绍称，此楼为5层钢筋混凝土结构。",
+   "statement_en": "The 2013 Changjiang Net feature says it is a 5-storey reinforced-concrete building.",
+   "evidence_ids": [
+    "E-V-XT-5F"
+   ],
+   "answer_type": "count",
+   "questions": {
+    "zh": [
+     "新泰大楼有几层？"
+    ],
+    "en": [
+     "How many floors does the Xintai Building have?"
+    ]
+   }
+  },
+  {
+   "id": "xintai.height.cjn13",
+   "building_id": "xintai",
+   "attribute": "height",
+   "value": "楼高31米",
+   "statement_zh": "长江网2013年的介绍称，新泰大楼楼高31米，当年总造价26万元。",
+   "statement_en": "The 2013 Changjiang Net feature says the Xintai Building is 31 metres high and cost 260,000 yuan (26万元) to build at the time.",
+   "evidence_ids": [
+    "E-V-XT-5F"
+   ],
+   "answer_type": "count",
+   "questions": {
+    "zh": [
+     "新泰大楼有多高？"
+    ],
+    "en": [
+     "How tall is the Xintai Building?"
+    ]
+   }
+  },
+  {
+   "id": "citibank.style.cc19",
+   "building_id": "citibank",
+   "attribute": "style",
+   "value": "古希腊风格",
+   "statement_zh": "中国网2019年转载的报道称，花旗银行大楼旧址是一栋古希腊风格的5层花岗岩老建筑，正面有6根粗壮柱廊，柱头采用爱奥尼涡卷纹雕饰。",
+   "statement_en": "The 2019 report reprinted by China.com.cn describes the former Citibank building as a five-storey granite building in ancient Greek style, with six sturdy columns across the front topped by Ionic volutes.",
+   "evidence_ids": [
+    "E-V-CB-STYLE",
+    "E-V-CB-IONIC"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "花旗银行大楼是什么风格？",
+     "花旗银行大楼门口的柱子是什么样的？"
+    ],
+    "en": [
+     "What style is the Citibank building?",
+     "What are the columns on the Citibank building like?"
+    ]
+   }
+  },
+  {
+   "id": "citibank.floors.cc19",
+   "building_id": "citibank",
+   "attribute": "floors",
+   "value": "5层",
+   "statement_zh": "该报道称花旗银行大楼旧址为5层花岗岩建筑。",
+   "statement_en": "The same report says it is a five-storey granite building.",
+   "evidence_ids": [
+    "E-V-CB-STYLE"
+   ],
+   "answer_type": "count",
+   "questions": {
+    "zh": [
+     "花旗银行大楼有几层？"
+    ],
+    "en": [
+     "How many floors does the Citibank building have?"
+    ]
+   }
+  },
+  {
+   "id": "citibank.architect.cc19",
+   "building_id": "citibank",
+   "attribute": "architect",
+   "value": "景明洋行",
+   "statement_zh": "该报道称，在汉口的几十年内，景明洋行设计了一系列武汉著名近代建筑，其中包括花旗银行。",
+   "statement_en": "The report says that over several decades in Hankou the firm 景明洋行 designed a series of well-known modern buildings in Wuhan, including the Citibank building.",
+   "evidence_ids": [
+    "E-V-CB-FIRM"
+   ],
+   "answer_type": "person",
+   "questions": {
+    "zh": [
+     "花旗银行大楼是谁设计的？"
+    ],
+    "en": [
+     "Who designed the Citibank building in Hankou?"
+    ]
+   }
+  },
+  {
+   "id": "citibank.years.cc19",
+   "building_id": "citibank",
+   "attribute": "completion_year",
+   "value": "1921年",
+   "statement_zh": "据该报道中该楼物业负责人的介绍，这栋大楼建于1919年至1921年，由魏清记营造厂承建。",
+   "statement_en": "According to the building's property manager quoted in the report, it was built from 1919 to 1921 by the Wei Qingji construction firm (魏清记营造厂).",
+   "evidence_ids": [
+    "E-V-CB-1919"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "花旗银行大楼哪年建成？",
+     "花旗银行大楼是哪家营造厂承建的？"
+    ],
+    "en": [
+     "When was the Citibank building built?",
+     "Which contractor built the Citibank building?"
+    ]
+   },
+   "note": "出自报道转述的物业负责人介绍"
+  },
+  {
+   "id": "citibank.start.cc19",
+   "building_id": "citibank",
+   "attribute": "start_year",
+   "value": "1919年",
+   "statement_zh": "据该报道中该楼物业负责人的介绍，这栋大楼于1919年开始建造。",
+   "statement_en": "According to the property manager quoted in the report, construction began in 1919.",
+   "evidence_ids": [
+    "E-V-CB-1919"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "花旗银行大楼哪年开工？"
+    ],
+    "en": [
+     "When did construction of the Citibank building begin?"
+    ]
+   }
+  },
+  {
+   "id": "citibank.now.cc19",
+   "building_id": "citibank",
+   "attribute": "current_use",
+   "value": "中国工商银行武汉分行的私人银行所在地",
+   "statement_zh": "中国网2019年转载的报道称，花旗银行大楼旧址如今是中国工商银行武汉分行的私人银行所在地；江岸区金融业“十二五”规划也记载中国工商银行湖北省分行高端理财中心入驻原花旗银行旧址。",
+   "statement_en": "The 2019 report says the former Citibank building is now home to the private-banking arm of ICBC's Wuhan branch; a Jiang'an District financial-sector development plan also records that ICBC Hubei's high-end wealth-management centre moved into the former Citibank building.",
+   "evidence_ids": [
+    "E-V-CB-NOW",
+    "E-V-CB-ICBC12"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "花旗银行大楼现在是做什么的？"
+    ],
+    "en": [
+     "What is the Citibank building used for now?"
+    ]
+   }
+  },
+  {
+   "id": "yokohama.architect.cc19",
+   "building_id": "yokohama",
+   "attribute": "architect",
+   "value": "景明洋行",
+   "statement_zh": "长江网2013年的介绍称，横滨正金银行大楼由景明洋行的英国设计师海明斯设计；中国网2019年转载的报道也把日本横滨正金银行列为景明洋行设计的武汉近代建筑之一。",
+   "statement_en": "Changjiang Net's 2013 feature says the building was designed by Hemmings (海明斯), a British designer at the firm 景明洋行; a 2019 report reprinted by China.com.cn also lists the Yokohama Specie Bank among that firm's designs in Wuhan.",
+   "evidence_ids": [
+    "E-V-YK-HEMMINGS",
+    "E-V-CB-FIRM"
+   ],
+   "answer_type": "person",
+   "questions": {
+    "zh": [
+     "横滨正金银行大楼是谁设计的？"
+    ],
+    "en": [
+     "Who designed the Yokohama Specie Bank building?"
+    ]
+   }
+  },
+  {
+   "id": "hsbc.style.zj",
+   "building_id": "hsbc",
+   "attribute": "style",
+   "value": "古典复兴风格",
+   "statement_zh": "《汉口租界志》称，江汉关大楼和汇丰银行是武汉古典复兴风格的典范建筑；汇丰银行立面空柱廊运用爱奥尼克柱式，显示出庄重高大的姿态。",
+   "statement_en": "The Hankou Concessions Gazetteer calls the Customs House and the HSBC building Wuhan's model examples of the classical-revival style, and says HSBC's open colonnade uses the Ionic order, giving it a dignified, lofty look.",
+   "evidence_ids": [
+    "E-V-HS-REVIVAL",
+    "E-V-HS-IONIC"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "汇丰银行大楼是什么风格？"
+    ],
+    "en": [
+     "What architectural style is the HSBC building?"
+    ]
+   }
+  },
+  {
+   "id": "hsbc.granite.zj",
+   "building_id": "hsbc",
+   "attribute": "structure",
+   "value": "麻石砌筑到顶",
+   "statement_zh": "《汉口租界志》记载，汇丰银行主楼外墙麻石砌筑到顶，正面10根大柱均为麻石拼接。",
+   "statement_en": "The Hankou Concessions Gazetteer records that the main block's outer walls are granite all the way up and that the 10 great columns on the front are made of granite pieces.",
+   "evidence_ids": [
+    "E-V-HS-GRANITE"
+   ],
+   "answer_type": "count",
+   "questions": {
+    "zh": [
+     "汇丰银行大楼是用什么建的？",
+     "汇丰银行门口有几根柱子？"
+    ],
+    "en": [
+     "What is the HSBC building made of?",
+     "How many columns does the HSBC building have?"
+    ]
+   }
+  },
+  {
+   "id": "hsbc.completion.cjn13",
+   "building_id": "hsbc",
+   "attribute": "completion_year",
+   "value": "1920",
+   "statement_zh": "长江网2013年“老房子”专题标注汉口汇丰银行大楼“建于1917~1920年”。",
+   "statement_en": "Changjiang Net's 2013 “Old Houses” feature dates the HSBC building in Hankou to 1917–1920.",
+   "evidence_ids": [
+    "E-V-HS-1920"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "汇丰银行大楼哪年建成？"
+    ],
+    "en": [
+     "When was the HSBC building in Hankou built?"
+    ]
+   }
+  },
+  {
+   "id": "hsbc.floors.cjn13",
+   "building_id": "hsbc",
+   "attribute": "floors",
+   "value": "4层",
+   "statement_zh": "长江网2013年的介绍称，汇丰银行是一幢建有屋顶花园的4层大楼，也是汉口最早使用钢筋水泥的建筑。",
+   "statement_en": "The 2013 Changjiang Net feature describes HSBC as a 4-storey building with a roof garden and the first building in Hankou to use reinforced concrete.",
+   "evidence_ids": [
+    "E-V-HS-4F"
+   ],
+   "answer_type": "count",
+   "questions": {
+    "zh": [
+     "汇丰银行大楼有几层？"
+    ],
+    "en": [
+     "How many floors does the HSBC building have?"
+    ]
+   }
+  },
+  {
+   "id": "hsbc.architect.cjn13",
+   "building_id": "hsbc",
+   "attribute": "architect",
+   "value": "派纳",
+   "statement_zh": "长江网2013年的介绍称，汉口汇丰银行大楼的设计师为上海汇丰总行的英籍工程师派纳。",
+   "statement_en": "The 2013 Changjiang Net feature says the designer was a British engineer from HSBC's Shanghai head office, whose name it gives in Chinese as 派纳.",
+   "evidence_ids": [
+    "E-V-HS-PAINA"
+   ],
+   "answer_type": "person",
+   "questions": {
+    "zh": [
+     "汇丰银行大楼是谁设计的？"
+    ],
+    "en": [
+     "Who designed the HSBC building in Hankou?"
+    ]
+   }
+  },
+  {
+   "id": "hsbc.builder.nb",
+   "building_id": "hsbc",
+   "attribute": "builder",
+   "value": "汇丰银行等都是他造的",
+   "statement_zh": "《宁波帮在汉口》引述王世杰的演讲，说汉协盛营造厂创办人沈祝三在汉口经营建筑事业数十年，“汉口的大部分主要建筑如汇丰银行等都是他造的”。",
+   "statement_en": "“The Ningbo merchants in Hankou” (Hubei gazetteer series) quotes a speech by Wang Shijie saying that Shen Zhusan, founder of the Han Xiesheng construction firm, built “most of Hankou's major buildings, such as the HSBC bank”.",
+   "evidence_ids": [
+    "E-V-HS-SHEN"
+   ],
+   "answer_type": "person",
+   "questions": {
+    "zh": [
+     "汇丰银行大楼是哪家营造厂建的？"
+    ],
+    "en": [
+     "Which builder constructed the HSBC building?"
+    ]
+   },
+   "note": "定位说明：引文中的“他”指沈祝三（见原文同段）"
+  },
+  {
+   "id": "hsbc.treasury.zj",
+   "building_id": "hsbc",
+   "attribute": "original_use",
+   "value": "海关金库",
+   "statement_zh": "《武汉市志简明读本》记载，汉口海关关税向由英国汇丰银行控制，汇丰银行为海关金库。",
+   "statement_en": "The Concise Wuhan Gazetteer records that Hankou's customs revenue was controlled by the British-run HSBC, which served as the customs treasury.",
+   "evidence_ids": [
+    "E-V-HS-TREASURY"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "汇丰银行在汉口做什么业务？"
+    ],
+    "en": [
+     "What role did HSBC play in Hankou?"
+    ]
+   }
+  },
+  {
+   "id": "hsbc.closed.zj",
+   "building_id": "hsbc",
+   "attribute": "later_use",
+   "value": "1950年3月31日起停止营业",
+   "statement_zh": "《武汉市志简明读本》记载，汇丰银行根据该行香港管辖行指示，报经批准，于1950年3月31日起停止营业。",
+   "statement_en": "The Concise Wuhan Gazetteer records that, on instructions from its Hong Kong head office and with approval, HSBC stopped business in Hankou from 31 March 1950.",
+   "evidence_ids": [
+    "E-V-HS-1950"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "汇丰银行什么时候离开汉口？",
+     "汇丰银行后来怎么样了？"
+    ],
+    "en": [
+     "When did HSBC close in Hankou?",
+     "What happened to HSBC in Hankou later?"
+    ]
+   }
+  },
+  {
+   "id": "yokohama.built.cjn13",
+   "building_id": "yokohama",
+   "attribute": "completion_year",
+   "value": "1921年",
+   "statement_zh": "长江网2013年的介绍称，横滨正金银行1894年在汉口英租界现址开设分行，1921年拆除旧屋，建造4层大楼；该专题标注为“建于？~1921年”，未写明开工年份。",
+   "statement_en": "Changjiang Net's 2013 feature says the bank opened its Hankou branch on this site in the British concession in 1894 and in 1921 pulled down the old premises to put up a 4-storey building; it dates the building “?–1921” without giving a start year.",
+   "evidence_ids": [
+    "E-V-YK-HEMMINGS",
+    "E-V-YK-1921Q"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "横滨正金银行大楼哪年建的？"
+    ],
+    "en": [
+     "When was the Yokohama Specie Bank building built?"
+    ]
+   }
+  },
+  {
+   "id": "yokohama.use.cjn13",
+   "building_id": "yokohama",
+   "attribute": "original_use",
+   "value": "开设分行",
+   "statement_zh": "长江网2013年的介绍称，日本横滨正金银行1894年在汉口英租界现址开设分行。",
+   "statement_en": "Changjiang Net's 2013 feature says the Yokohama Specie Bank opened its Hankou branch on this site in the British concession in 1894.",
+   "evidence_ids": [
+    "E-V-YK-HEMMINGS"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "横滨正金银行原来是做什么的？",
+     "横滨正金银行哪年来汉口？"
+    ],
+    "en": [
+     "What was the Yokohama Specie Bank building originally?",
+     "When did the Yokohama Specie Bank open in Hankou?"
+    ]
+   }
+  },
+  {
+   "id": "yokohama.floors.cjn13",
+   "building_id": "yokohama",
+   "attribute": "floors",
+   "value": "4层",
+   "statement_zh": "长江网2013年的介绍称，该楼为4层大楼。",
+   "statement_en": "Changjiang Net's 2013 feature describes it as a 4-storey building.",
+   "evidence_ids": [
+    "E-V-YK-HEMMINGS"
+   ],
+   "answer_type": "count",
+   "questions": {
+    "zh": [
+     "横滨正金银行大楼有几层？"
+    ],
+    "en": [
+     "How many floors does the Yokohama Specie Bank building have?"
+    ]
+   }
+  },
+  {
+   "id": "yokohama.style.zj",
+   "building_id": "yokohama",
+   "attribute": "style",
+   "value": "古典复兴风格",
+   "statement_zh": "《汉口租界志》把横滨正金银行列为古典复兴风格的银行建筑；长江网的介绍称其主入口设在转角处，沿两条马路的2个立面柱廊采用爱奥尼柱式双柱排列。",
+   "statement_en": "The Hankou Concessions Gazetteer lists the Yokohama Specie Bank among the classical-revival bank buildings; Changjiang Net notes its corner main entrance and the paired Ionic columns along the 2 street facades.",
+   "evidence_ids": [
+    "E-V-YK-REVIVAL",
+    "E-V-YK-IONIC"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "横滨正金银行大楼是什么风格？"
+    ],
+    "en": [
+     "What style is the Yokohama Specie Bank building?"
+    ]
+   }
+  },
+  {
+   "id": "yokohama.current.cjn13",
+   "building_id": "yokohama",
+   "attribute": "current_use",
+   "value": "省国际信托投资公司",
+   "statement_zh": "长江网2013年的介绍称，该楼当时由省国际信托投资公司使用；此后的用途暂无确切资料。",
+   "statement_en": "Changjiang Net's 2013 feature says the building was then used by the provincial international trust and investment company; its use since then is not recorded in the sources collected here.",
+   "evidence_ids": [
+    "E-V-YK-2013USE"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "横滨正金银行大楼现在是做什么的？"
+    ],
+    "en": [
+     "What is the Yokohama Specie Bank building used for now?"
+    ]
+   }
+  },
+  {
+   "id": "catholic.completion.zj",
+   "building_id": "catholic",
+   "attribute": "completion_year",
+   "value": "1876年建成上海路天主堂",
+   "statement_zh": "《武汉市志·人物志》明位笃（Eustachius Zanoli）条记载，他1876年建成上海路天主堂。",
+   "statement_en": "The biographies volume of the Wuhan Gazetteer, in its entry on Bishop Eustachius Zanoli (明位笃), records that he completed the Shanghai Road church in 1876.",
+   "evidence_ids": [
+    "E-V-CA-1876"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "上海路天主堂哪年建成？"
+    ],
+    "en": [
+     "When was the Shanghai Road Catholic church built?"
+    ]
+   },
+   "note": "定位说明：所在条目为“明位笃（Eustachius Zanoli）”"
+  },
+  {
+   "id": "catholic.builder.zj",
+   "building_id": "catholic",
+   "attribute": "builder",
+   "value": "上海路天主堂",
+   "statement_zh": "《武汉市志简明读本》与《武汉市志·人物志》记载，天主教主教明位笃（Eustachius Zanoli）在汉口修建了大教堂（即上海路天主堂）及经理处。",
+   "statement_en": "The Concise Wuhan Gazetteer and the gazetteer's biographies record that the Catholic bishop Eustachius Zanoli (明位笃) had the cathedral (the Shanghai Road church) and a mission office built in Hankou.",
+   "evidence_ids": [
+    "E-V-CA-BUILT",
+    "E-V-CA-1876"
+   ],
+   "answer_type": "person",
+   "questions": {
+    "zh": [
+     "上海路天主堂是谁建的？"
+    ],
+    "en": [
+     "Who built the Shanghai Road Catholic church?"
+    ]
+   },
+   "note": "定位说明：简明读本引文中的“他”指明位笃（见原文同段）"
+  },
+  {
+   "id": "catholic.use.zj",
+   "building_id": "catholic",
+   "attribute": "original_use",
+   "value": "大教堂",
+   "statement_zh": "《武汉市志简明读本》称上海路天主堂是明位笃主教在汉口修建的大教堂。",
+   "statement_en": "The Concise Wuhan Gazetteer describes the Shanghai Road church as the cathedral that Bishop Zanoli had built in Hankou.",
+   "evidence_ids": [
+    "E-V-CA-BUILT"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "上海路天主堂原来是什么？"
+    ],
+    "en": [
+     "What was the Shanghai Road church originally?"
+    ]
+   }
+  },
+  {
+   "id": "catholic.reopen.zj",
+   "building_id": "catholic",
+   "attribute": "current_use",
+   "value": "恢复宗教活动",
+   "statement_zh": "《武汉市志简明读本》记载，汉口上海路、武昌花园山、汉阳显正街3座教堂逐步收回、修复和开放，恢复宗教活动。",
+   "statement_en": "The Concise Wuhan Gazetteer records that the 3 churches on Shanghai Road (Hankou), Huayuanshan (Wuchang) and Xianzheng Street (Hanyang) were gradually returned, restored and reopened, and religious services resumed.",
+   "evidence_ids": [
+    "E-V-CA-REOPEN"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "上海路天主堂现在还做弥撒吗？"
+    ],
+    "en": [
+     "Is the Shanghai Road church still used for worship?"
+    ]
+   }
+  },
+  {
+   "id": "catholic.keysite.wh",
+   "building_id": "catholic",
+   "attribute": "current_use",
+   "value": "天主教汉口上海路教堂",
+   "statement_zh": "武汉市政府网《武汉市概况》（来源：武汉年鉴）将天主教汉口上海路教堂列为全省重点宗教场所之一。",
+   "statement_en": "The Wuhan government's “Wuhan at a glance” page (from the Wuhan Yearbook) lists the Catholic church on Shanghai Road in Hankou among the province's key religious sites.",
+   "evidence_ids": [
+    "E-V-CA-KEYSITE"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "上海路天主堂现在是什么地方？"
+    ],
+    "en": [
+     "What is the Shanghai Road church today?"
+    ]
+   }
+  }
+ ]
+}

@@ -225,3 +225,86 @@ def test_U28_premise_year_found_in_another_source_is_reported_as_disagreement(kb
 def test_U29_whose_family_built(kb):
     r, c = _ask(kb, "巴公房子是谁家修的？")
     assert c.status == "direct" and all(f.attribute == "builder" for f in r.facts)
+
+
+# refusal must name the slot actually asked (or stay generic) — reported by the coordinator's independent check
+def _text(c):
+    return " ".join(cl.text for cl in c.claims)
+
+
+def test_U30_present_day_use_is_current_use_not_original(kb):
+    r, c = _ask(kb, "电话局旧址今天是做什么用的？")
+    assert [a[0] for a in r.attributes][:1] == ["current_use"]
+    if c.status == "unknown":
+        assert "现状用途" in _text(c) and "原始用途" not in _text(c)
+
+
+def test_U31_height_in_metres_is_not_number_of_floors(kb):
+    r, c = _ask(kb, "How many metres high is the Zanyu Pharmacy?", lang="en")
+    assert "floors" not in [a[0] for a in r.attributes]
+    if c.status == "unknown":
+        assert "the height" in _text(c) and "number of floors" not in _text(c)
+
+
+def test_U32_building_name_words_do_not_trigger_slots(kb):
+    r, c = _ask(kb, "Did any famous writer stay at the Deming Hotel in 1930?", lang="en")
+    assert "current_use" not in [a[0] for a in r.attributes]
+    assert c.status == "unknown" and "current use" not in _text(c)
+
+
+def test_U33_several_missing_slots_get_a_generic_refusal(kb):
+    from app.compose import compose
+    from app.retrieval import retrieve
+    r = retrieve(kb, "赞育药房的高度和风格？", "zh", None, None, None)
+    if r.facts:
+        return
+    c = compose(kb, r)
+    assert "这一细节" in _text(c) or len(set(r.missing_attributes)) == 1
+
+
+def test_U34_old_romanisation_hankow(kb):
+    r, _ = _ask(kb, "Where is the old Hankow telephone bureau?", lang="en")
+    assert r.building_id == "telephone"
+
+
+# visitor-basics round (2026-12-19): general rules, reworded examples
+def test_U35_sourced_english_and_former_names_resolve(kb):
+    for q, lang, bid in [("Where is the Panoff Mansion?", "en", "bagong"), ("Is Banov House open to visitors?", "en", "bagong"),
+                         ("江汉饭店在哪条街？", "zh", "deming"), ("Where is the old Jianghan Hotel?", "en", "deming"),
+                         ("Is St Joseph's Cathedral far from here?", "en", "catholic")]:
+        r, _ = _ask(kb, q, lang=lang)
+        assert r.building_id == bid, q
+
+
+def test_U36_report_year_differs_from_list_period_column(kb):
+    r, c = _ask(kb, "汉口景明大楼建成于哪一年？")
+    t = _text(c)
+    assert c.status == "direct" and "1921" in t and "时代/年代" in t and "1917" in t
+
+
+def test_U37_later_use_slot(kb):
+    r, c = _ask(kb, "What did Bagong House become after the 1949 revolution?", lang="en")
+    assert [a[0] for a in r.attributes][:1] == ["later_use"] and "staff housing" in _text(c)
+
+
+def test_U38_bare_what_is_building_gets_overview(kb):
+    r, c = _ask(kb, "What is the Xintai Building?", lang="en")
+    assert r.overview and c.status == "direct"
+
+
+def test_U39_name_words_are_not_slot_cues(kb):
+    # "Hotel" in the building's own name must not be read as a question about current use
+    r, _ = _ask(kb, "Is the Jianghan Hotel and the Deming Hotel one building?", lang="en")
+    assert "current_use" not in [a[0] for a in r.attributes]
+
+
+def test_U40_business_and_selling_mean_original_use(kb):
+    r, c = _ask(kb, "What kind of business did the Xintai firm do?", lang="en")
+    assert "original_use" in [a[0] for a in r.attributes] and "tea" in _text(c)
+
+
+def test_U41_private_life_of_a_known_person_is_refused(kb):
+    # a designer fact exists, but questions about that person's private life must not be answered with it
+    for q, lang in [("景明大楼的设计者结过婚吗？平时爱喝什么？", "zh"), ("Was the architect of the Citibank building married, and what was his favourite drink?", "en")]:
+        r, c = _ask(kb, q, lang=lang)
+        assert c.status == "unknown" and not r.facts, q

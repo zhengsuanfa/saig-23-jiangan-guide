@@ -20,7 +20,7 @@
 | 目录 | 内容 |
 |---|---|
 | `benchmark/` | 基准 20 问（10 中 10 英，含 2 道证据不足题），经评委流程执行：先冻结回答，再由独立评分程序比对 answer-key.csv。有 JSON、CSV、可打印 HTML 三种格式。 |
-| `blind/`、`blind2/` | 两套独立盲测：冻结的回答（`*-frozen.json`）与评分报告（`*-report.md/csv`）。首跑结果和修复后复跑分开保存，见 `BLIND-RESULTS.md`。 |
+| `blind/`、`blind2/`、`blind3/` | 三套独立盲测：冻结的回答（`*-frozen.json`）与评分报告（`*-report.md/csv`）。首跑结果和修复后复跑分开保存，见 `BLIND-RESULTS.md`。第三套在返修代码提交冻结之后才首次运行。 |
 | `test-runs/` | 最近一次 `scripts/test-all.sh` 的分层结果摘要，以及 `scripts/test-real.sh` 的来源在线复核结果。 |
 
 所有报告的自动判定**只核对客观项**，不是老师打分，也不预示现场成绩。需要判断的题标为“待人工”。

@@ -1,6 +1,6 @@
 # 出处清单 · 江岸听街（SAIG #23）
 
-知识库版本 `kb-1437f37d5c8f` · 来源 12 个 · 证据摘录 51 条 · 事实 106 条 · 在线逐字核验时间 2026-12-19T00:46:59+00:00（`scripts/verify_sources.py`）。
+知识库版本 `kb-2ea27c72fe54` · 来源 33 个 · 证据摘录 105 条 · 事实 160 条 · 在线逐字核验时间 2026-12-19T02:20:40+00:00（`scripts/verify_sources.py`）。
 
 只收录政府门户、文保名录与政府转载的公开资料；仅保存定位所需的短摘（表格单行或单句），不转存全文或照片。
 英文名称为检索别名，不是官方译名。名录“时代”栏不等于建成年份，地址、级别、公布时间、时代分别存储。
@@ -21,6 +21,27 @@
 | S-HB-REPLY2015 | 湖北省文化厅留言公示：关于江岸区上海路天主堂古籍的来信回复 | 湖北省文化厅 / 湖北省文化和旅游厅网站“留言公示”栏目 | 2015-12-31 | [链接](http://wlt.hubei.gov.cn/hdjl/lxgs/201911/t20191121_1359146.shtml) | HTTP 200 ✓ |
 | S-WLJ-2024 | 古韵今风交融，车手们深入体验武汉“茶港”风情 | 长江日报 / 武汉市文化和旅游局网站 | 2024-08-19 | [链接](https://wlj.wuhan.gov.cn/zwgk_27/zwdt/xydt/202408/t20240819_2443375.shtml) | HTTP 200 ✓ |
 | S-WLJ-2021 | 武汉市新增6处省级文物保护单位 | 武汉市文化和旅游局 / 武汉市文化和旅游局网站 | 2021-12-27 | [链接](https://wlj.wuhan.gov.cn/whly/wbsy/202112/t20211227_1882211.shtml) | HTTP 200 ✓ |
+| S-WH-BAGONG2024 | 百年巴公房子变身酒店对外开放 门窗上的五金构件专门定制 | 武汉市人民政府门户网站（转载长江日报） / 武汉市人民政府门户网站 | 2024-12-06 | [链接](https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml) | HTTP 200 ✓ |
+| S-HBD-BAGONG2024 | 百年巴公房子华丽归来 | 湖北日报 / 湖北日报新闻客户端 | 2024-12-06 | [链接](https://news.hubeidaily.net/pc/c_3412585.html) | HTTP 200 ✓ |
+| S-HBD-BAGONG2026 | 来武汉旅拍必打卡的老建筑“巴公房子”，为何如此受游客青睐？ | 湖北日报 / 湖北日报新闻客户端 | 2026-09-16 | [链接](https://news.hubeidaily.net/pc/c_5980531.html) | HTTP 200 ✓ |
+| S-WHEN-PANOFF2023 | Renovated heritage building in Wuhan wins Berlin Design Awards | 武汉市人民政府英文网站 / english.wuhan.gov.cn | 2023-02-16 | [链接](https://english.wuhan.gov.cn/H_1/NWP/202302/t20230216_2154594.shtml) | HTTP 200 ✓ |
+| S-WHEN-BAGONG2022 | Heritage building in Wuhan to embrace big change | 武汉市人民政府英文网站 / english.wuhan.gov.cn | 2022-04-13 | [链接](https://english.wuhan.gov.cn/H_1/NWP/202204/t20220413_1954893.shtml) | HTTP 200 ✓ |
+| S-CD-BAGONG2026 | Restoring urban memory | 中国日报 / chinadaily.com.cn | 2026-07-02 | [链接](http://usa.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html) | HTTP 200 ✓ |
+| S-CJRB-ESSAY2026 | 三岔口的巴公房子 | 长江日报（第8版“江花”·“我与老房子”专栏，署名随笔） / 长江日报数字报 | 2026-02-04 | [链接](https://cjrb.cjn.cn/html/2026-02/04/content_151736_3110697.htm) | HTTP 200 ✓ |
+| S-HBD-HOTELS2026 | 均价超千元/晚的高奢酒店，为何“跑步”进场武汉？ | 湖北日报 / 湖北日报新闻客户端 | 2026-05-15 | [链接](https://news.hubeidaily.net/pc/c_5512369.html) | HTTP 200 ✓ |
+| S-CNS-JIANGHAN2019 | 武汉百年老建筑江汉饭店突发大火 | 中国日报网（转载中新网） / 中国日报网内容交换频道 | 2019-07-15 | [链接](http://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/e27tqk/stories/WS5d2bb30ea310a6dd41e85cdb.html) | HTTP 200 ✓ |
+| S-PD-JIANGHAN2019 | 武汉管线拆除发生意外火情 百年老建筑江汉饭店失火 | 人民网 / 人民网图片频道 | 2019-07-15 | [链接](http://pic.people.com.cn/n1/2019/0715/c1016-31233957.html) | HTTP 200 ✓ |
+| S-XH-JIANGHAN2019A | 10 suspects detained for fire at Wuhan's iconic hotel | 新华社 / xinhuanet.com | 2019-07-16 | [链接](http://www.xinhuanet.com/english/2019-07/16/c_138231723.htm) | HTTP 200 ✓ |
+| S-XH-JIANGHAN2019B | Fire under control at century-old Wuhan hotel, no casualties | 新华社 / xinhuanet.com | 2019-07-14 | [链接](http://www.xinhuanet.com/english/2019-07/14/c_138226066.htm) | HTTP 200 ✓ |
+| S-CHINACOM-2019 | 湖北：走近新晋国保文物 触摸江城历史脉搏 | 中国网·旅游中国（转载楚天都市报） / travel.china.com.cn | 2019-11-07 | [链接](http://travel.china.com.cn/txt/2019-11/07/content_75382842.html) | HTTP 200 ✓ |
+| S-CJN-2013 | 010 俄商新泰大楼（长江网“老房子”专题） | 长江网（长江日报报业集团） / Internet Archive 存档副本（原址 http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270660.htm 已失效） | 2013-05-20 | [链接](http://web.archive.org/web/20170503214412/http://zt.cjn.cn:80/zt2013/wdy/fz/201305/t2270660.htm) | HTTP 200 ✓ |
+| S-ZJ-HKZJ | 汉口租界志 · 第二章 经济活动 · 第九节 建筑业与主要建筑 · 概述 | 武汉地方志数字方志馆（武汉市地方志编纂委员会办公室） / 武汉地方志数字方志馆（Internet Archive 2025-02-24 快照） | 页面未标注 | [链接](https://web.archive.org/web/20250224052944/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/1091/category_id/417104.html) | HTTP 200 ✓ |
+| S-ZJ-RWZ | 武汉市志（1840—1985）· 人物志 · 宗教 | 武汉地方志数字方志馆（武汉市地方志编纂委员会办公室） / 武汉地方志数字方志馆（Internet Archive 2022-01-23 快照） | 页面未标注 | [链接](https://web.archive.org/web/20220123153430/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/243/category_id/89979.html) | HTTP 200 ✓ |
+| S-ZJ-JMDB-REL | 武汉市志简明读本 · 社会 · 宗教 ·【天主教】 | 武汉地方志数字方志馆（武汉市地方志编纂委员会办公室） / 武汉地方志数字方志馆（Internet Archive 2025-05-14 快照） | 页面未标注 | [链接](https://web.archive.org/web/20250514075457/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/361065.html) | HTTP 200 ✓ |
+| S-ZJ-JMDB-BANK | 武汉市志简明读本 · 经济 · 金融业 · 外资银行 | 武汉地方志数字方志馆（武汉市地方志编纂委员会办公室） / 武汉地方志数字方志馆（Internet Archive 2025-02-07 快照） | 页面未标注 | [链接](https://web.archive.org/web/20250207120535/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/360623.html) | HTTP 200 ✓ |
+| S-CJN-2013-HSBC | 002 汇丰银行（长江网“老房子”专题） | 长江网（长江日报报业集团） / 长江网（Internet Archive 2013-09-01 快照） | 2013-05-20 | [链接](https://web.archive.org/web/20130901130635/http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270668.htm) | HTTP 200 ✓ |
+| S-CJN-2013-YK | 004 日本横滨正金银行大楼（长江网“老房子”专题） | 长江网（长江日报报业集团） / 长江网（Internet Archive 2013-09-01 快照） | 2013-05-20 | [链接](https://web.archive.org/web/20130901123303/http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270666.htm) | HTTP 200 ✓ |
+| S-WH-OVERVIEW | 武汉市概况 | 武汉市人民政府门户网站（来源：武汉年鉴） / 武汉市人民政府门户网站 | 2025-11-17 | [链接](https://www.wuhan.gov.cn/zjwh/whgk/202004/t20200414_999422.shtml) | HTTP 200 ✓ |
 
 ## 证据摘录（逐字，可定位）
 
@@ -33,7 +54,7 @@
 | 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
 |---|---|---|---|---|
 | E-LIST-bagong | 名录表格 序号42「巴公房子」行 | 42 ｜ 巴公房子 ｜ 1910 ｜ 省级 ｜ 2021年 ｜ 鄱阳街、洞庭街、兰陵路三街交汇围合之处 | bagong.address.list, bagong.level.list, bagong.listed.list, bagong.era.list | ✓ |
-| E-LIST-deming | 名录表格 序号18「德明饭店」行 | 18 ｜ 德明饭店 ｜ 1914年 ｜ 省级 ｜ 2003年 ｜ 胜利街245号 | deming.address.list, deming.level.list, deming.listed.list, deming.era.list | ✓ |
+| E-LIST-deming | 名录表格 序号18「德明饭店」行 | 18 ｜ 德明饭店 ｜ 1914年 ｜ 省级 ｜ 2003年 ｜ 胜利街245号 | deming.address.list, deming.level.list, deming.listed.list, deming.era.list, deming.jianghan.addr | ✓ |
 | E-LIST-jingming | 名录表格 序号5“近代建筑群”分组内「汉口景明大楼」行 | 汉口景明大楼（近代建筑群） ｜ 1917年 ｜ 国家级 ｜ 2019年 ｜ 鄱阳街43号 | jingming.address.list, jingming.level.list, jingming.listed.list, jingming.era.list, jingming.cluster.list | ✓ |
 | E-LIST-xintai | 名录表格 序号5“近代建筑群”分组内「汉口新泰大楼」行 | 汉口新泰大楼（近代建筑群） ｜ 1874年 ｜ 国家级 ｜ 2019年 ｜ 沿江大道150号 | xintai.address.list, xintai.level.list, xintai.listed.list, xintai.era.list, xintai.cluster.list | ✓ |
 | E-LIST-zanyu | 名录表格 序号24「汉口赞育药房」行 | 24 ｜ 汉口赞育药房 ｜ 1913年 ｜ 省级 ｜ 2008年 ｜ 洞庭街105号 | zanyu.address.list, zanyu.level.list, zanyu.listed.list, zanyu.era.list | ✓ |
@@ -64,6 +85,7 @@
 | E-BG-RENO | 正文导语第1段 | 经过一年多的施工，在江岸区鄱阳街、洞庭街及兰陵路交会处，武汉人熟知的巴公房子，终于展现出百年前的主体和外观。 | bagong.renovation.wh | ✓ |
 | E-BG-PLAN | 正文导语第2段（项目设计总负责人肖伟介绍） | 并最终将其改建为具有历史文化体验的高端酒店、万里茶道博物馆。 | bagong.plan.wh | ✓ |
 | E-BG-HOTEL | 正文“酒店内将建万里茶道博物馆”一节 | 我们计划将巴公房子打造成为融合茶道文化，具有历史体验感的高端酒店——巴公邸酒店。 | bagong.plan.wh | ✓ |
+| E-V-BG-STYLE-RU | 正文末“巴公房子历史背景”小节第2段第2句 | 整个大楼外观立面严谨对称，颇具俄罗斯建筑风格。 | bagong.style2.wh | ✓ |
 
 ### S-HB-LIST · 湖北省省级文物保护单位公布名录（1098处）
 
@@ -108,6 +130,7 @@
 | 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
 |---|---|---|---|---|
 | E-NB-HXS | 正文第五部分“汉协盛营造厂”段落 | 从1908至1949年，汉协盛营造厂在武汉共营造了56个重大的建筑工程项目，这些建筑包括平和打包厂、景明大楼、武昌第一纱厂、协和医院、国货商场、横滨正金银行、普爱医院、金城银行、卜内门洋行、日清邮船公司、四明银行等等 | jingming.builder.nb, yokohama.builder.nb | ✓ |
+| E-V-HS-SHEN | 正文第“五”部分第5段（以“1908年由沈祝三在汉口六合路成立的汉协盛营造厂”开头），引号内王世杰演讲第2句；“他”指沈祝三 | 他的出身原很微贱，在汉口经营建筑事业有数十年之久，汉口的大部分主要建筑如汇丰银行等都是他造的。 | hsbc.builder.nb | ✓ |
 
 ### S-JA-PROPOSAL · 对市十四届人大六次会议第20210367号建议会办工作的意见
 
@@ -131,6 +154,7 @@
 | E-JA-FIN-1 | 附件1“‘十二五’时期江岸区金融业重点项目库”表 “花旗银行改建”行 | 花旗银行改建 ｜ 省工行 ｜ 沿江大道142号 ｜ 1.25 ｜ 改造 ｜ 2010.11 ｜ 2011.6 ｜ 对优秀历史建筑进行维护、更新，引进省工行高端理财中心 | citibank.renovation.ja | ✓ |
 | E-JA-FIN-2 | 附件1“‘十二五’时期江岸区金融业重点项目库”表 “横滨正金银行大楼改造”行 | 横滨正金银行大楼改造 ｜ 光大银行 ｜ 南京路2号 ｜ 1.35 ｜ 改造 ｜ 2010.9 ｜ 2011.6 | yokohama.renovation.ja | ✓ |
 | E-JA-FIN-3 | “发展基础及环境分析”中“沿江大道沿线的金融高端商务区”一段 | 目前光大银行武汉分行迁址原汇丰银行大楼 | hsbc.current.ja12 | ✓ |
+| E-V-CB-ICBC12 | 一、发展基础及环境分析 >（一）“十一五”时期产业发展回顾 > 2、金融业布局日趋成熟，“二是沿江大道沿线的金融高端商务区”一句中的分句 | 中国工商银行湖北省分行高端理财中心入驻原花旗银行旧址； | citibank.now.cc19 | ✓ |
 
 ### S-WH-PHOTO2025 · 帧帧照片诉说：江岸人间烟火、诗意栖居
 
@@ -183,6 +207,228 @@
 |---|---|---|---|---|
 | E-WLJ21-1 | 正文第2段 | 我市新增6处省级文物保护单位皆为近现代重要史迹及代表性建筑，分别是俄商新泰茶厂水塔、顺丰茶栈旧址、源泰洋行旧址、巴公房子 | bagong.newsite.wlj | ✓ |
 
+### S-WH-BAGONG2024 · 百年巴公房子变身酒店对外开放 门窗上的五金构件专门定制
+
+原文：https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-BG-FLOORS24 | 正文第3段（工作人员介绍段）首句 | 带领记者探店的工作人员介绍，巴公房子属近代古典复兴式建筑，用红砖砌成，砖木结构，地下一层地上三层，廊檐、露台、曲栏、拱券和立柱各显精致，是当时汉口最大的高等公寓楼。 | bagong.levels.wh24 | ✓ |
+
+### S-HBD-BAGONG2024 · 百年巴公房子华丽归来
+
+原文：https://news.hubeidaily.net/pc/c_3412585.html
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-BG-HOTEL24 | 正文第1段第1句 | 2024年12月5日，经过修缮保护的114岁的汉口历史风貌区老建筑——巴公房子焕然一新，变身武汉风貌巴公邸酒店正式开业。 | bagong.hotel.hbd24 | ✓ |
+
+### S-HBD-BAGONG2026 · 来武汉旅拍必打卡的老建筑“巴公房子”，为何如此受游客青睐？
+
+原文：https://news.hubeidaily.net/pc/c_5980531.html
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-BG-VISIT26 | 正文第6段第3句 | 酒店一楼设置了咖啡厅等公共空间，庭院对外开放，配套的万里茶道展览馆以科技手段讲述巴诺夫兄弟与茶叶贸易的故事，游客可预约参观。 | bagong.visit.hbd26 | ✓ |
+
+### S-WHEN-PANOFF2023 · Renovated heritage building in Wuhan wins Berlin Design Awards
+
+原文：https://english.wuhan.gov.cn/H_1/NWP/202302/t20230216_2154594.shtml
+
+> 日期说明：页面未显示日期，取 URL 路径日期
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-BG-PANOFF | 正文第1段（截取句首） | The Panoff Mansion, a century-old heritage building in Wuhan, won the 2023 | bagong.names.en | ✓ |
+| E-V-BG-BANOV-EN | 正文第2段第2句 | Russian tea merchant brothers J.K. Banov and Chino Banov built it together in 1910. | bagong.builder.en23 | ✓ |
+
+### S-WHEN-BAGONG2022 · Heritage building in Wuhan to embrace big change
+
+原文：https://english.wuhan.gov.cn/H_1/NWP/202204/t20220413_1954893.shtml
+
+> 日期说明：页面未显示日期，取 URL 路径日期
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-BG-BAGONGS | 正文第1句 | Photo taken on April 10, shows the Bagong’s House in Wuhan, capital city of Hubei Province. | bagong.names.en | ✓ |
+
+### S-CD-BAGONG2026 · Restoring urban memory
+
+原文：http://usa.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-BG-BANOVS | 正文第4段首句（插图说明之后） | Known today as Bagong House (Banov's House), the complex has become one of the most recognizable stops on Wuhan's growing city-walk circuit. | bagong.names.en | ✓ |
+| E-V-BG-1949 | 正文“Over time, however”之后一段首句 | After the founding of the People's Republic of China in 1949, the property was taken into public ownership and repurposed as staff housing for bank employees. | bagong.later.cd26 | ✓ |
+| E-V-BG-ROOMS26 | 正文“Two views of Lihuangpi Road streetscape”图注之后首句 | Today, the building contains 45 guest rooms, most of them suites, reflecting the scale and layout of the original apartments. | bagong.rooms.cd26 | ✓ |
+
+### S-CJRB-ESSAY2026 · 三岔口的巴公房子
+
+原文：https://cjrb.cjn.cn/html/2026-02/04/content_151736_3110697.htm
+
+> 日期说明：署名随笔，非新闻报道；仅用于转述其中提到的学术质疑
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-BG-DOUBT | 正文第2节倒数第3段 | 2025年8月，王汗吾先生公开发表《大巴公和小巴公是兄弟吗》，对二人身份是否真实存在提出质疑。 | bagong.builder.doubt | ✓ |
+
+### S-HBD-HOTELS2026 · 均价超千元/晚的高奢酒店，为何“跑步”进场武汉？
+
+原文：https://news.hubeidaily.net/pc/c_5512369.html
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-DM-FORMER | 正文“那些年 与武汉‘擦肩而过’的高奢酒店”小节第2段 | 接待过外国政要的江汉饭店（原德明饭店）、因“武昌鱼”而闻名的璇宫饭店，与建国后建成的汉口饭店、胜利饭店，并称为“江城四少”。 | deming.name.hbd26 | ✓ |
+
+### S-CNS-JIANGHAN2019 · 武汉百年老建筑江汉饭店突发大火
+
+原文：http://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/e27tqk/stories/WS5d2bb30ea310a6dd41e85cdb.html
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-DM-ADDR | 正文第3张图片说明 | 7月14日，武汉市江岸区胜利街245号江汉饭店发生火灾。 | deming.jianghan.addr | ✓ |
+| E-V-DM-CNS | 正文第1张图片说明第2句 | 江汉饭店于上世纪10年代建成开业，1995年重新装修，楼高5层。 | deming.opened.media, deming.floors.media | ✓ |
+
+### S-PD-JIANGHAN2019 · 武汉管线拆除发生意外火情 百年老建筑江汉饭店失火
+
+原文：http://pic.people.com.cn/n1/2019/0715/c1016-31233957.html
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-DM-PD1910 | 正文第2段第1句 | 江汉饭店于20世纪1910年建成开业，1995年重新装修，是湖北省首家拥有金钥匙的中外合资酒店。 | deming.opened.media | ✓ |
+| E-V-DM-IDLE | 正文第2段第2句 | 但江汉饭店在近十年的时间里，一直处在闲置的状态，而在今年6月份开始实施了加固等工程。 | deming.status.pd19 | ✓ |
+
+### S-XH-JIANGHAN2019A · 10 suspects detained for fire at Wuhan's iconic hotel
+
+原文：http://www.xinhuanet.com/english/2019-07/16/c_138231723.htm
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-DM-XH1910 | 正文第5段 | The five-story hotel opened business in 1910. | deming.opened.media, deming.use.media, deming.floors.media | ✓ |
+
+### S-XH-JIANGHAN2019B · Fire under control at century-old Wuhan hotel, no casualties
+
+原文：http://www.xinhuanet.com/english/2019-07/14/c_138226066.htm
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-DM-XHNAME | 正文第2段 | The fire started at around 3 p.m. on the top floor of the century-old Jianghan Hotel, according to the local fire department. | deming.name.xh | ✓ |
+
+### S-CHINACOM-2019 · 湖北：走近新晋国保文物 触摸江城历史脉搏
+
+原文：http://travel.china.com.cn/txt/2019-11/07/content_75382842.html
+
+> 日期说明：楚天都市报原文站点抓取失败，使用中国网转载页
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-JM-NOW | 正文第42段（自“10月中旬，国务院印发”段起计，小标题计为一段） | 汉口景明大楼旧址位于青岛路与鄱阳街交会处，如今是武汉战略发展研究院办公地点。 | jingming.now.cc19 | ✓ |
+| E-V-JM-DESIGN | 正文第43段（自“10月中旬，国务院印发”段起计，小标题计为一段）第1句 | 据介绍，景明大楼由英资景明洋行设计建造，1921年完工。 | jingming.architect.cc19, jingming.completion.cc19 | ✓ |
+| E-V-JM-FIRM | 正文第43段（自“10月中旬，国务院印发”段起计，小标题计为一段）第2句 | 景明洋行由英国建筑设计师海明斯和伯克利联合创办，是武汉近代最重要的建筑设计机构。 | jingming.architect.cc19 | ✓ |
+| E-V-JM-MODERN | 正文第45段（自“10月中旬，国务院印发”段起计，小标题计为一段） | 景明大楼地处当时汉口核心地段，为武汉当时独领风骚的摩登建筑，直接影响了武汉地区的建筑活动及趋势走向，具有较高的科学和艺术价值。 | jingming.style.cc19 | ✓ |
+| E-V-XT-REBUILD | 正文第27段（自“10月中旬，国务院印发”段起计，小标题计为一段）第2句 | 1920年，新泰洋行关闭，由英国茶商接手，在新泰大楼原址重建大楼，1924年建成，沿用俄商新泰大楼的名称，仍然用于茶叶贸易。 | xintai.completion.cc19, xintai.builder.cc19, xintai.notrussian.cjn13, xintai.use.cc19 | ✓ |
+| E-V-CB-STYLE | 正文第37段（自“10月中旬，国务院印发”段起计，小标题计为一段）第1句 | 车水马龙的汉口沿江大道青岛路口，静静矗立着一栋古希腊风格的5层花岗岩老建筑。 | citibank.style.cc19, citibank.floors.cc19 | ✓ |
+| E-V-CB-IONIC | 正文第37段（自“10月中旬，国务院印发”段起计，小标题计为一段）第2句 | 其正面的6根粗壮柱廊，柱头采用爱奥尼涡卷纹雕饰，在沿江大道诸多百年建筑中独具特色。 | citibank.style.cc19 | ✓ |
+| E-V-CB-NOW | 正文第37段（自“10月中旬，国务院印发”段起计，小标题计为一段）第3句 | 这栋建筑便是花旗银行大楼旧址，如今是中国工商银行武汉分行的私人银行所在地。 | citibank.now.cc19 | ✓ |
+| E-V-CB-1919 | 正文第38段（自“10月中旬，国务院印发”段起计，小标题计为一段） | 10月30日，该楼物业负责人钟先生介绍，这栋大楼建于1919年至1921年，由英资景明洋行的美国建筑师亨利·墨菲设计，魏清记营造厂承建。 | citibank.years.cc19, citibank.start.cc19 | ✓ |
+| E-V-CB-FIRM | 正文第44段（自“10月中旬，国务院印发”段起计，小标题计为一段） | 在汉口的几十年内，景明洋行设计了一系列武汉的著名近代建筑：花旗银行、日本横滨正金银行、汉口电灯公司……构成了武汉此时期建筑发展的一个缩影。 | citibank.architect.cc19, yokohama.architect.cc19 | ✓ |
+
+### S-CJN-2013 · 010 俄商新泰大楼（长江网“老房子”专题）
+
+原文：http://web.archive.org/web/20170503214412/http://zt.cjn.cn:80/zt2013/wdy/fz/201305/t2270660.htm
+
+> 日期说明：原页面已失效，使用 Internet Archive 2017-05-03 快照核验
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-XT-1920 | 正文第4段（自图片说明段起计；Internet Archive 2017-05-03 快照） | 建于1920~1924年 | xintai.completion.cc19, xintai.start.cjn13 | ✓ |
+| E-V-XT-5F | 正文第6段（自图片说明段起计；Internet Archive 2017-05-03 快照） | 此楼为5层钢筋混凝土结构，楼高31米，当年总造价26万元。 | xintai.floors.cjn13, xintai.height.cjn13 | ✓ |
+| E-V-XT-NOTRU | 正文第7段（自图片说明段起计；Internet Archive 2017-05-03 快照）第1句 | 人们习惯称此楼为俄商新泰大楼，其实，它并非俄商所建。 | xintai.notrussian.cjn13 | ✓ |
+| E-V-XT-1866 | 正文第7段（自图片说明段起计；Internet Archive 2017-05-03 快照）第2句 | 1866年，由俄国人创办的新泰洋行旧址确为此处。 | xintai.use.cc19 | ✓ |
+| E-V-XT-UK | 正文第7段（自图片说明段起计；Internet Archive 2017-05-03 快照）第3句 | 新泰于1920年关闭，英国茶商接手后，重建了现在的新泰大楼。 | xintai.builder.cc19 | ✓ |
+| E-V-XT-DESIGN | 正文第8段（自图片说明段起计；Internet Archive 2017-05-03 快照）第1句 | 以古典主义风格见长的英商景明洋行在设计此楼时，比以往的作品有很大改善，虽然仍采取三段构图，中部柱式、上建塔楼等古典主义手法，但比之过去，却省却了繁杂的雕刻和装饰。 | xintai.architect.cjn13, xintai.style.cjn13 | ✓ |
+| E-V-XT-SIMPLE | 正文第8段（自图片说明段起计；Internet Archive 2017-05-03 快照）第2句 | 删繁就简后，整幢楼显得简洁清爽又不失庄重，流露着现代建筑精神。 | xintai.style.cjn13 | ✓ |
+
+### S-ZJ-HKZJ · 汉口租界志 · 第二章 经济活动 · 第九节 建筑业与主要建筑 · 概述
+
+原文：https://web.archive.org/web/20250224052944/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/1091/category_id/417104.html
+
+> 日期说明：原站点 2026-12-19 无法访问（502/重定向至404），使用 Internet Archive 快照核验；原始地址：http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/1091/category_id/417104.html
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-HS-REVIVAL | 同节正文第12段第1句 | 江汉关大楼和汇丰银行是武汉古典复兴风格的典范建筑。 | hsbc.style.zj | ✓ |
+| E-V-HS-GRANITE | 同节正文第12段第4句，句中节选（自句首至第一个分号） | 汇丰银行主楼外墙麻石砌筑到顶，正面10根大柱均为麻石拼接，显得坚固威严； | hsbc.granite.zj | ✓ |
+| E-V-HS-IONIC | 同节正文第12段第4句，句中节选（最后一个分号之后至句末） | 立面空柱廊运用爱奥尼克柱式，丰富建筑物的体型，显示出庄重高大的姿态。 | hsbc.style.zj | ✓ |
+| E-V-YK-REVIVAL | 同节正文第11段（全段一句） | 古典复兴风格的建筑有花旗银行、汇丰银行、台湾银行、横滨正金银行、上海商业储蓄银行、交通银行、盐业银行、浙江实业银行等银行建筑，以及汉口电灯公司、捷臣洋行、日清洋行、日信洋行等工商业建筑，还有圣若瑟天主教堂等宗教建筑。 | yokohama.style.zj | ✓ |
+
+### S-ZJ-RWZ · 武汉市志（1840—1985）· 人物志 · 宗教
+
+原文：https://web.archive.org/web/20220123153430/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/243/category_id/89979.html
+
+> 日期说明：原站点 2026-12-19 无法访问（502/重定向至404），使用 Internet Archive 快照核验；原始地址：http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/243/category_id/89979.html
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-CA-1876 | “宗教”类人物“明位笃（Eustachius Zanoli）”条第5句 | 即在武昌丁家山（现花园山）购置大批地皮，修建规模宏大的主教公署，扩建大修院，1876年建成上海路天主堂，1880年创办天主堂医院（现市二医院前身）。 | catholic.completion.zj, catholic.builder.zj | ✓ |
+
+### S-ZJ-JMDB-REL · 武汉市志简明读本 · 社会 · 宗教 ·【天主教】
+
+原文：https://web.archive.org/web/20250514075457/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/361065.html
+
+> 日期说明：原站点 2026-12-19 无法访问（502/重定向至404），使用 Internet Archive 快照核验；原始地址：http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/361065.html
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-CA-BUILT | “社会—宗教—【天主教】”正文第3段第2句；“他”指明位笃 | 他还通过法国驻华公使向中国政府索赔3万银元，要回30年前的在汉产业，并在武昌新修主教公署和大修院，在汉口修建大教堂（即上海路天主堂）及经理处。 | catholic.builder.zj, catholic.use.zj | ✓ |
+| E-V-CA-REOPEN | 同节正文第6段第3句，句中节选（两个分号之间） | 逐步收回、修复和开放汉口上海路、武昌花园山、汉阳显正街3座教堂，恢复宗教活动； | catholic.reopen.zj | ✓ |
+
+### S-ZJ-JMDB-BANK · 武汉市志简明读本 · 经济 · 金融业 · 外资银行
+
+原文：https://web.archive.org/web/20250207120535/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/360623.html
+
+> 日期说明：原站点 2026-12-19 无法访问（502/重定向至404），使用 Internet Archive 快照核验；原始地址：http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/360623.html
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-HS-TREASURY | “经济—金融业—外资银行”正文第3段（全段） | 汉口海关关税向由英国汇丰银行控制，汇丰银行为海关金库。 | hsbc.treasury.zj | ✓ |
+| E-V-HS-1950 | 同节正文第13段第2句 | 不久，东方汇理银行又报经批准，于1949年8月1日停业；汇丰银行则根据该行香港管辖行指示，报经批准，于1950年3月31日起停止营业。 | hsbc.closed.zj | ✓ |
+
+### S-CJN-2013-HSBC · 002 汇丰银行（长江网“老房子”专题）
+
+原文：https://web.archive.org/web/20130901130635/http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270668.htm
+
+> 日期说明：原站点 2026-12-19 无法访问（502/重定向至404），使用 Internet Archive 快照核验；原始地址：http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270668.htm
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-HS-1920 | 正文开头信息栏第3行（“汇丰银行大楼 / 江岸区沿江大道143号 / 建于1917~1920年 / 省文物保护单位”） | 建于1917~1920年 | hsbc.completion.cjn13 | ✓ |
+| E-V-HS-4F | 正文第2段（全段一句；原文“也是是”照录） | 汇丰银行耸立在汉口长江之畔，一幢豪华的建有屋顶花园的4层大楼，是三镇最典型的古典主义风格的建筑，也是是汉口最早使用钢筋水泥的建筑。 | hsbc.floors.cjn13 | ✓ |
+| E-V-HS-PAINA | 正文第3段第1句 | 设计师为上海汇丰总行的英籍工程师派纳。 | hsbc.architect.cjn13 | ✓ |
+
+### S-CJN-2013-YK · 004 日本横滨正金银行大楼（长江网“老房子”专题）
+
+原文：https://web.archive.org/web/20130901123303/http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270666.htm
+
+> 日期说明：原站点 2026-12-19 无法访问（502/重定向至404），使用 Internet Archive 快照核验；原始地址：http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270666.htm
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-YK-1921Q | 正文开头信息栏第3行 | 建于？~1921年 | yokohama.built.cjn13 | ✓ |
+| E-V-YK-HEMMINGS | 正文第2段第2句 | 1894年，它在汉口英租界现址开设分行，1921年拆除旧屋，建造4层大楼，由景明洋行的英国设计师海明斯设计，建筑面积5632平方米。 | yokohama.architect.cc19, yokohama.built.cjn13, yokohama.use.cjn13, yokohama.floors.cjn13 | ✓ |
+| E-V-YK-IONIC | 正文第2段第3句 | 主入口设在转角处，沿两条马路的2个立面柱廊采用爱奥尼柱式双柱排列。 | yokohama.style.zj | ✓ |
+| E-V-YK-2013USE | 正文末段 | 现为省国际信托投资公司使用。 | yokohama.current.cjn13 | ✓ |
+
+### S-WH-OVERVIEW · 武汉市概况
+
+原文：https://www.wuhan.gov.cn/zjwh/whgk/202004/t20200414_999422.shtml
+
+> 日期说明：页面显示更新时间
+
+| 证据 ID | 定位 | 摘录 | 支撑事实 | 核验 |
+|---|---|---|---|---|
+| E-V-CA-KEYSITE | “宗教”段（以“武汉宗教历史悠久”开头）倒数第2句（“全市有全国重点寺观…”句）分号之后至句末 | 全省重点宗教场所有佛教莲溪寺、古德寺，伊斯兰教汉口民权路清真寺、二七街清真寺、武昌起义门清真寺，天主教汉口上海路教堂、武昌花园山教堂、汉阳显正街教堂，基督教汉口荣光堂、救世堂和武昌堂、青山堂。 | catholic.keysite.wh | ✓ |
+
 ## 每栋建筑的事实与证据
 
 ### 巴公房子（Bagong House，检索别名）
@@ -216,8 +462,17 @@
 | bagong.tearoad.ja | 2015年的报道称，湖北省初选的万里茶道申遗点中，武汉市的10处包括巴公房子。 | E-TEA-1 |
 | bagong.earliest.wlj | 武汉市文化和旅游局网站2024年转载的报道称，巴公房子是武汉最早的高端公寓楼，也是中俄万里茶道的重要遗存。 | E-WLJ24-1 |
 | bagong.newsite.wlj | 武汉市文化和旅游局2021年12月发布，武汉市新增的6处省级文物保护单位包括巴公房子。 | E-WLJ21-1 |
+| bagong.style2.wh | 《巴公房子复活记》称，巴公房子整个大楼外观立面严谨对称，颇具俄罗斯建筑风格。 | E-V-BG-STYLE-RU |
+| bagong.levels.wh24 | 2024年长江日报的报道（武汉市政府网转载）称，巴公房子为砖木结构，地下一层、地上三层。 | E-V-BG-FLOORS24 |
+| bagong.hotel.hbd24 | 湖北日报报道，2024年12月5日，经过修缮保护的巴公房子变身武汉风貌巴公邸酒店正式开业。 | E-V-BG-HOTEL24 |
+| bagong.visit.hbd26 | 湖北日报2026年9月报道，巴公房子酒店一楼设有咖啡厅等公共空间，庭院对外开放，配套的万里茶道展览馆可预约参观。 | E-V-BG-VISIT26 |
+| bagong.rooms.cd26 | 中国日报2026年7月报道，巴公房子如今有45间客房，其中大部分是套房。 | E-V-BG-ROOMS26 |
+| bagong.later.cd26 | 中国日报2026年7月报道，1949年中华人民共和国成立后，巴公房子收归公有，改作银行职工宿舍。 | E-V-BG-1949 |
+| bagong.names.en | 武汉市政府英文网站的报道把巴公房子称作“the Panoff Mansion”，也写作“Bagong’s House”；中国日报写作“Bagong House (Banov's House)”。 | E-V-BG-PANOFF, E-V-BG-BAGONGS, E-V-BG-BANOVS |
+| bagong.builder.en23 | 武汉市政府英文网站2023年的报道称，俄国茶商兄弟J.K. Banov和Chino Banov于1910年共同建成此楼。 | E-V-BG-BANOV-EN |
+| bagong.builder.doubt | 长江日报2026年2月刊登的一篇署名随笔提到：2025年8月，王汗吾先生公开发表《大巴公和小巴公是兄弟吗》，对二人身份是否真实存在提出质疑。 | E-V-BG-DOUBT |
 
-### 德明饭店（Déming Hotel，检索别名）
+### 德明饭店（Deming Hotel，检索别名）
 
 | 事实 ID | 中文表述 | 证据 |
 |---|---|---|
@@ -228,6 +483,13 @@
 | deming.provlist.hb | 湖北省省级文物保护单位公布名录将德明饭店列在“湖北省人民政府2003年10月21日单独公布”一节中。 | E-HB-deming, E-HB-SEC2003 |
 | deming.era.hb | 湖北省省级文物保护单位公布名录“年代”栏对德明饭店记为“1919”；该名录未说明这是否为建成年份。 | E-HB-deming |
 | deming.repair.ja | 江岸区2021年9月公开的建议办理意见称，当时正会同市文旅局、市房管局研讨德明饭店修缮（修复）勘查设计方案。 | E-JA-PROP-2 |
+| deming.name.hbd26 | 湖北日报2026年的报道写作“江汉饭店（原德明饭店）”，即德明饭店后来称江汉饭店。 | E-V-DM-FORMER |
+| deming.jianghan.addr | 中新网2019年的报道（中国日报网转载）写明江汉饭店位于武汉市江岸区胜利街245号，与江岸区名录中德明饭店的地址一致。 | E-V-DM-ADDR, E-LIST-deming |
+| deming.opened.media | 人民网与新华社2019年的报道称，江汉饭店（原德明饭店）于1910年建成开业；中新网的报道则写作“上世纪10年代建成开业”。 | E-V-DM-PD1910, E-V-DM-XH1910, E-V-DM-CNS |
+| deming.use.media | 新华社2019年的报道称，这座五层的饭店于1910年开业。 | E-V-DM-XH1910 |
+| deming.floors.media | 中新网2019年的报道称江汉饭店（原德明饭店）楼高5层，1995年重新装修；新华社同期报道也称其为五层建筑。 | E-V-DM-CNS, E-V-DM-XH1910 |
+| deming.status.pd19 | 人民网2019年7月报道称，江汉饭店（原德明饭店）近十年一直处于闲置状态，当年6月开始实施加固等工程；此后的现状用途暂无确切资料。 | E-V-DM-IDLE |
+| deming.name.xh | 新华社2019年的英文报道称其为“the century-old Jianghan Hotel”。 | E-V-DM-XHNAME |
 
 ### 汉口景明大楼（Jingming Building，检索别名）
 
@@ -244,6 +506,10 @@
 | jingming.national.gov | 国务院2019年公布的第八批全国重点文物保护单位名单中，汉口景明大楼旧址列为与现有全国重点文物保护单位合并的项目，并入第六批全国重点文物保护单位汉口近代建筑群。 | E-GOV-jingming |
 | jingming.era.gov | 国务院第八批全国重点文物保护单位名单“时代”栏对汉口景明大楼旧址记为“1921年”；名单未说明这是否为建成年份。 | E-GOV-jingming |
 | jingming.builder.nb | 据湖北方志《宁波帮在汉口（续完）》，1908至1949年间汉协盛营造厂在武汉营造的重大建筑工程项目包括景明大楼。 | E-NB-HXS |
+| jingming.architect.cc19 | 中国网2019年转载楚天都市报的报道称，景明大楼由英资景明洋行设计建造；景明洋行由英国建筑设计师海明斯和伯克利联合创办。 | E-V-JM-DESIGN, E-V-JM-FIRM |
+| jingming.completion.cc19 | 中国网2019年转载的报道称，景明大楼1921年完工。 | E-V-JM-DESIGN |
+| jingming.style.cc19 | 该报道称，景明大楼是当时武汉“独领风骚的摩登建筑”，直接影响了武汉地区的建筑活动及趋势走向。 | E-V-JM-MODERN |
+| jingming.now.cc19 | 2019年的报道称，汉口景明大楼旧址如今是武汉战略发展研究院办公地点。 | E-V-JM-NOW |
 
 ### 汉口新泰大楼（Xintai Building，检索别名）
 
@@ -261,6 +527,15 @@
 | xintai.era.gov | 国务院第八批全国重点文物保护单位名单“时代”栏对汉口新泰大楼旧址记为“1924年”；名单未说明这是否为建成年份。 | E-GOV-xintai |
 | xintai.name.hb | 湖北省省级文物保护单位公布名录中，这栋楼的名称写作“汉口俄商新泰大楼”。 | E-HB-xintai |
 | xintai.tearoad.ja | 2015年的报道称，湖北省初选的万里茶道申遗点中，武汉市的10处包括汉口俄商新泰大楼。 | E-TEA-1 |
+| xintai.completion.cc19 | 中国网2019年转载的报道称，1920年新泰洋行关闭后由英国茶商接手，在原址重建大楼，1924年建成；长江网2013年的介绍写作“建于1920~1924年”。 | E-V-XT-REBUILD, E-V-XT-1920 |
+| xintai.start.cjn13 | 长江网2013年的介绍称，新泰大楼建于1920~1924年。 | E-V-XT-1920 |
+| xintai.builder.cc19 | 报道称，1920年新泰洋行关闭，由英国茶商接手，在原址重建了现在的新泰大楼。 | E-V-XT-REBUILD, E-V-XT-UK |
+| xintai.notrussian.cjn13 | 长江网2013年的介绍称，人们习惯称此楼为“俄商新泰大楼”，其实它并非俄商所建；中国网转载的报道也称重建后的大楼沿用了俄商新泰大楼的名称。 | E-V-XT-NOTRU, E-V-XT-REBUILD |
+| xintai.use.cc19 | 报道称，重建后的新泰大楼仍然用于茶叶贸易；长江网2013年的介绍称，1866年由俄国人创办的新泰洋行旧址确为此处。 | E-V-XT-REBUILD, E-V-XT-1866 |
+| xintai.architect.cjn13 | 长江网2013年的介绍称，此楼由以古典主义风格见长的英商景明洋行设计。 | E-V-XT-DESIGN |
+| xintai.style.cjn13 | 该介绍称，景明洋行设计此楼时仍采用三段构图、中部柱式、上建塔楼等古典主义手法，但省却了繁杂的雕刻和装饰，整幢楼显得简洁清爽又不失庄重，流露着现代建筑精神。 | E-V-XT-DESIGN, E-V-XT-SIMPLE |
+| xintai.floors.cjn13 | 长江网2013年的介绍称，此楼为5层钢筋混凝土结构。 | E-V-XT-5F |
+| xintai.height.cjn13 | 长江网2013年的介绍称，新泰大楼楼高31米，当年总造价26万元。 | E-V-XT-5F |
 
 ### 汉口赞育药房（Zanyu Pharmacy，检索别名）
 
@@ -300,6 +575,12 @@
 | citibank.national.gov | 国务院2019年公布的第八批全国重点文物保护单位名单中，汉口花旗银行大楼旧址列为与现有全国重点文物保护单位合并的项目，并入第六批全国重点文物保护单位汉口近代建筑群。 | E-GOV-citibank |
 | citibank.era.gov | 国务院第八批全国重点文物保护单位名单“时代”栏对汉口花旗银行大楼旧址记为“1921年”；名单未说明这是否为建成年份。 | E-GOV-citibank |
 | citibank.renovation.ja | 2012年的《江岸区金融业“十二五”发展规划》重点项目库列有“花旗银行改建”项目：地点为沿江大道142号，内容为对优秀历史建筑进行维护、更新，引进省工行高端理财中心。 | E-JA-FIN-1 |
+| citibank.style.cc19 | 中国网2019年转载的报道称，花旗银行大楼旧址是一栋古希腊风格的5层花岗岩老建筑，正面有6根粗壮柱廊，柱头采用爱奥尼涡卷纹雕饰。 | E-V-CB-STYLE, E-V-CB-IONIC |
+| citibank.floors.cc19 | 该报道称花旗银行大楼旧址为5层花岗岩建筑。 | E-V-CB-STYLE |
+| citibank.architect.cc19 | 该报道称，在汉口的几十年内，景明洋行设计了一系列武汉著名近代建筑，其中包括花旗银行。 | E-V-CB-FIRM |
+| citibank.years.cc19 | 据该报道中该楼物业负责人的介绍，这栋大楼建于1919年至1921年，由魏清记营造厂承建。 | E-V-CB-1919 |
+| citibank.start.cc19 | 据该报道中该楼物业负责人的介绍，这栋大楼于1919年开始建造。 | E-V-CB-1919 |
+| citibank.now.cc19 | 中国网2019年转载的报道称，花旗银行大楼旧址如今是中国工商银行武汉分行的私人银行所在地；江岸区金融业“十二五”规划也记载中国工商银行湖北省分行高端理财中心入驻原花旗银行旧址。 | E-V-CB-NOW, E-V-CB-ICBC12 |
 
 ### 汉口汇丰银行旧址（the former HSBC building in Hankou，检索别名）
 
@@ -316,6 +597,14 @@
 | hsbc.use.wh25 | 武汉市政府门户网站2025年刊发的文章称，汉口汇丰银行大楼是香港上海汇丰银行在汉口建造的分行大楼。 | E-WH25-1 |
 | hsbc.current.wh25 | 该文同时称，这栋大楼至今还耸立在汉口沿江大道上，现为光大银行。 | E-WH25-2 |
 | hsbc.current.ja12 | 2012年的《江岸区金融业“十二五”发展规划》称，当时光大银行武汉分行已迁址原汇丰银行大楼。 | E-JA-FIN-3 |
+| hsbc.style.zj | 《汉口租界志》称，江汉关大楼和汇丰银行是武汉古典复兴风格的典范建筑；汇丰银行立面空柱廊运用爱奥尼克柱式，显示出庄重高大的姿态。 | E-V-HS-REVIVAL, E-V-HS-IONIC |
+| hsbc.granite.zj | 《汉口租界志》记载，汇丰银行主楼外墙麻石砌筑到顶，正面10根大柱均为麻石拼接。 | E-V-HS-GRANITE |
+| hsbc.completion.cjn13 | 长江网2013年“老房子”专题标注汉口汇丰银行大楼“建于1917~1920年”。 | E-V-HS-1920 |
+| hsbc.floors.cjn13 | 长江网2013年的介绍称，汇丰银行是一幢建有屋顶花园的4层大楼，也是汉口最早使用钢筋水泥的建筑。 | E-V-HS-4F |
+| hsbc.architect.cjn13 | 长江网2013年的介绍称，汉口汇丰银行大楼的设计师为上海汇丰总行的英籍工程师派纳。 | E-V-HS-PAINA |
+| hsbc.builder.nb | 《宁波帮在汉口》引述王世杰的演讲，说汉协盛营造厂创办人沈祝三在汉口经营建筑事业数十年，“汉口的大部分主要建筑如汇丰银行等都是他造的”。 | E-V-HS-SHEN |
+| hsbc.treasury.zj | 《武汉市志简明读本》记载，汉口海关关税向由英国汇丰银行控制，汇丰银行为海关金库。 | E-V-HS-TREASURY |
+| hsbc.closed.zj | 《武汉市志简明读本》记载，汇丰银行根据该行香港管辖行指示，报经批准，于1950年3月31日起停止营业。 | E-V-HS-1950 |
 
 ### 横滨正金银行旧址（the former Yokohama Specie Bank building，检索别名）
 
@@ -328,6 +617,12 @@
 | yokohama.cluster.list | 名录在横滨正金银行旧址的名称后注明“（近代建筑群）”，即列为近代建筑群的组成部分。 | E-LIST-yokohama |
 | yokohama.builder.nb | 据湖北方志《宁波帮在汉口（续完）》，1908至1949年间汉协盛营造厂在武汉营造的重大建筑工程项目包括横滨正金银行。 | E-NB-HXS |
 | yokohama.renovation.ja | 2012年的《江岸区金融业“十二五”发展规划》重点项目库列有“横滨正金银行大楼改造”项目，投资主体为光大银行，建设地点写作南京路2号，开工、竣工时间分别列为2010.9和2011.6。 | E-JA-FIN-2 |
+| yokohama.architect.cc19 | 长江网2013年的介绍称，横滨正金银行大楼由景明洋行的英国设计师海明斯设计；中国网2019年转载的报道也把日本横滨正金银行列为景明洋行设计的武汉近代建筑之一。 | E-V-YK-HEMMINGS, E-V-CB-FIRM |
+| yokohama.built.cjn13 | 长江网2013年的介绍称，横滨正金银行1894年在汉口英租界现址开设分行，1921年拆除旧屋，建造4层大楼；该专题标注为“建于？~1921年”，未写明开工年份。 | E-V-YK-HEMMINGS, E-V-YK-1921Q |
+| yokohama.use.cjn13 | 长江网2013年的介绍称，日本横滨正金银行1894年在汉口英租界现址开设分行。 | E-V-YK-HEMMINGS |
+| yokohama.floors.cjn13 | 长江网2013年的介绍称，该楼为4层大楼。 | E-V-YK-HEMMINGS |
+| yokohama.style.zj | 《汉口租界志》把横滨正金银行列为古典复兴风格的银行建筑；长江网的介绍称其主入口设在转角处，沿两条马路的2个立面柱廊采用爱奥尼柱式双柱排列。 | E-V-YK-REVIVAL, E-V-YK-IONIC |
+| yokohama.current.cjn13 | 长江网2013年的介绍称，该楼当时由省国际信托投资公司使用；此后的用途暂无确切资料。 | E-V-YK-2013USE |
 
 ### 汉口上海路天主堂（the Catholic church on Shanghai Road in Hankou，检索别名）
 
@@ -340,4 +635,9 @@
 | catholic.provlist.hb | 湖北省省级文物保护单位公布名录将汉口上海路天主堂列在第五批湖北省文物保护单位（鄂政发〔2008〕16号，2008年3月27日）中。 | E-HB-catholic, E-HB-SEC5 |
 | catholic.era.hb | 湖北省省级文物保护单位公布名录“年代”栏对汉口上海路天主堂记为“1876”；该名录未说明这是否为建成年份。 | E-HB-catholic |
 | catholic.books.hb | 湖北省文化厅2015年12月公开的留言回复称，经初步核实，上海路天主堂的确存有一批珍贵古籍。 | E-HBR-1 |
+| catholic.completion.zj | 《武汉市志·人物志》明位笃（Eustachius Zanoli）条记载，他1876年建成上海路天主堂。 | E-V-CA-1876 |
+| catholic.builder.zj | 《武汉市志简明读本》与《武汉市志·人物志》记载，天主教主教明位笃（Eustachius Zanoli）在汉口修建了大教堂（即上海路天主堂）及经理处。 | E-V-CA-BUILT, E-V-CA-1876 |
+| catholic.use.zj | 《武汉市志简明读本》称上海路天主堂是明位笃主教在汉口修建的大教堂。 | E-V-CA-BUILT |
+| catholic.reopen.zj | 《武汉市志简明读本》记载，汉口上海路、武昌花园山、汉阳显正街3座教堂逐步收回、修复和开放，恢复宗教活动。 | E-V-CA-REOPEN |
+| catholic.keysite.wh | 武汉市政府网《武汉市概况》（来源：武汉年鉴）将天主教汉口上海路教堂列为全省重点宗教场所之一。 | E-V-CA-KEYSITE |
 

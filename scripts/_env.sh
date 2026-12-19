@@ -3,7 +3,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MODE="${1:-dev}"
 case "$MODE" in
   dev)  export APP_ENV=development API_PORT=8123 WEB_PORT=5123 ;;
-  test) export APP_ENV=test API_PORT=9123 WEB_PORT=6123 ;;
+  test) export APP_ENV=test API_PORT="${TEST_API_PORT:-9123}" WEB_PORT="${TEST_WEB_PORT:-6123}" ;;   # override only to avoid a busy port
   *) echo "usage: $0 [dev|test]" >&2; exit 2 ;;
 esac
 export VAR_DIR="$ROOT/var/$MODE"

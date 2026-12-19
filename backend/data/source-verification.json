@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-19T01:35:09+00:00",
- "kb_version": "kb-1437f37d5c8f",
+ "checked_at": "2026-12-19T02:20:40+00:00",
+ "kb_version": "kb-2ea27c72fe54",
  "sources": [
   {
    "id": "S-JA-LIST",
@@ -84,6 +84,153 @@
    "url": "https://wlj.wuhan.gov.cn/whly/wbsy/202112/t20211227_1882211.shtml",
    "http_status": 200,
    "page_sha256": "7d018ae2e67bfcecd4f81f0cb55059f093170403a336578cede7084c412f0f92",
+   "ok": true
+  },
+  {
+   "id": "S-WH-BAGONG2024",
+   "url": "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml",
+   "http_status": 200,
+   "page_sha256": "abb5d50ab08bd4c3d0fe95675aba0f52ecd4cd83652ac23879afab459f03111d",
+   "ok": true
+  },
+  {
+   "id": "S-HBD-BAGONG2024",
+   "url": "https://news.hubeidaily.net/pc/c_3412585.html",
+   "http_status": 200,
+   "page_sha256": "5608775cb61b6a250b272e1fdff5f4d93ae8602887ac2e011c6abcf8181de59e",
+   "ok": true
+  },
+  {
+   "id": "S-HBD-BAGONG2026",
+   "url": "https://news.hubeidaily.net/pc/c_5980531.html",
+   "http_status": 200,
+   "page_sha256": "362b68c6a9f4bb76a2b13ff37c1c168199cefa65a5373d489cf7846d382a1524",
+   "ok": true
+  },
+  {
+   "id": "S-WHEN-PANOFF2023",
+   "url": "https://english.wuhan.gov.cn/H_1/NWP/202302/t20230216_2154594.shtml",
+   "http_status": 200,
+   "page_sha256": "af5f101be02e47342ab80b5bf6fd4587a0c884232b604cfca60b9c9d753c8f07",
+   "ok": true
+  },
+  {
+   "id": "S-WHEN-BAGONG2022",
+   "url": "https://english.wuhan.gov.cn/H_1/NWP/202204/t20220413_1954893.shtml",
+   "http_status": 200,
+   "page_sha256": "2c4ce4ef81c8f86204d5041b472cc8e9a5d0ccf29d5a542d562703a21d81954b",
+   "ok": true
+  },
+  {
+   "id": "S-CD-BAGONG2026",
+   "url": "http://usa.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html",
+   "http_status": 200,
+   "page_sha256": "81409a675489b805c6fa715e110c8a2903449cd9fe8b47d92104fbc87d5c895c",
+   "ok": true
+  },
+  {
+   "id": "S-CJRB-ESSAY2026",
+   "url": "https://cjrb.cjn.cn/html/2026-02/04/content_151736_3110697.htm",
+   "http_status": 200,
+   "page_sha256": "b2e650e8e2f4f6d9cbe872f2c3b887b11360e66aa7a4f6e5ffba891a944d7163",
+   "ok": true
+  },
+  {
+   "id": "S-HBD-HOTELS2026",
+   "url": "https://news.hubeidaily.net/pc/c_5512369.html",
+   "http_status": 200,
+   "page_sha256": "a3756670e5fc26251fe03845c42daca3722bc941698e05480fde6f6289dd8069",
+   "ok": true
+  },
+  {
+   "id": "S-CNS-JIANGHAN2019",
+   "url": "http://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/e27tqk/stories/WS5d2bb30ea310a6dd41e85cdb.html",
+   "http_status": 200,
+   "page_sha256": "51ec078843d0ddccace867f48c166fefbe23d4fb011bebf43fd495afdd921b91",
+   "ok": true
+  },
+  {
+   "id": "S-PD-JIANGHAN2019",
+   "url": "http://pic.people.com.cn/n1/2019/0715/c1016-31233957.html",
+   "http_status": 200,
+   "page_sha256": "2125684eb9358b647a86d42785f7ebe460a59d28e8c8f6af7de17b284810262d",
+   "ok": true
+  },
+  {
+   "id": "S-XH-JIANGHAN2019A",
+   "url": "http://www.xinhuanet.com/english/2019-07/16/c_138231723.htm",
+   "http_status": 200,
+   "page_sha256": "96b6b491d014404e8e1b97250d5c155549dd41593ec5fed12b4594e0bcb076a1",
+   "ok": true
+  },
+  {
+   "id": "S-XH-JIANGHAN2019B",
+   "url": "http://www.xinhuanet.com/english/2019-07/14/c_138226066.htm",
+   "http_status": 200,
+   "page_sha256": "b7022123f4e4b8c5f9ddf9e91a0cfd09c73e5165f79052c3817778f1cf7ec482",
+   "ok": true
+  },
+  {
+   "id": "S-CHINACOM-2019",
+   "url": "http://travel.china.com.cn/txt/2019-11/07/content_75382842.html",
+   "http_status": 200,
+   "page_sha256": "474ca4f343a38bef5546db8dbc1b497293c957c25d6076a0a23ced0367d8e840",
+   "ok": true
+  },
+  {
+   "id": "S-CJN-2013",
+   "url": "http://web.archive.org/web/20170503214412/http://zt.cjn.cn:80/zt2013/wdy/fz/201305/t2270660.htm",
+   "http_status": 200,
+   "page_sha256": "0b97d54b8db20c87069016caa9b253330705c4182fc357de48695f2b8ee90e8b",
+   "ok": true
+  },
+  {
+   "id": "S-ZJ-HKZJ",
+   "url": "https://web.archive.org/web/20250224052944/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/1091/category_id/417104.html",
+   "http_status": 200,
+   "page_sha256": "f259db4df98cc730c95de97c81bf2620d849b5c4f688e987e7df45a922aabbc0",
+   "ok": true
+  },
+  {
+   "id": "S-ZJ-RWZ",
+   "url": "https://web.archive.org/web/20220123153430/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/243/category_id/89979.html",
+   "http_status": 200,
+   "page_sha256": "c6de65a00befe84158a90340bf3e017dc663d288caa85703a5ccda3b85c4d830",
+   "ok": true
+  },
+  {
+   "id": "S-ZJ-JMDB-REL",
+   "url": "https://web.archive.org/web/20250514075457/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/361065.html",
+   "http_status": 200,
+   "page_sha256": "40e0d587bded028461291966767e6fff6d44a707f7fe78dbc3ce976024b5737b",
+   "ok": true
+  },
+  {
+   "id": "S-ZJ-JMDB-BANK",
+   "url": "https://web.archive.org/web/20250207120535/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/360623.html",
+   "http_status": 200,
+   "page_sha256": "58aaa6dce7d1555c6eeb819c627e86627b774a44c6a0bdcaee7d82ccc8a7a7d9",
+   "ok": true
+  },
+  {
+   "id": "S-CJN-2013-HSBC",
+   "url": "https://web.archive.org/web/20130901130635/http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270668.htm",
+   "http_status": 200,
+   "page_sha256": "3c340cc03b19e3aa49ba2c578d18dcc1e49462ff2548df256905a384e881fe97",
+   "ok": true
+  },
+  {
+   "id": "S-CJN-2013-YK",
+   "url": "https://web.archive.org/web/20130901123303/http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270666.htm",
+   "http_status": 200,
+   "page_sha256": "f08ba02507ac804416dc8c8bfc98b4f3edc6229561da5097cd02843b96e6cedf",
+   "ok": true
+  },
+  {
+   "id": "S-WH-OVERVIEW",
+   "url": "https://www.wuhan.gov.cn/zjwh/whgk/202004/t20200414_999422.shtml",
+   "http_status": 200,
+   "page_sha256": "e8fce98946541450ce620e85b47e8a3e5882c689f94201fdb1f99b6adcf6f7bd",
    "ok": true
   }
  ],
@@ -227,6 +374,12 @@
    "excerpt_sha256": "1fa0b44c13d5601c1bbbaa8beac91e49631cd56a99b32e22b4229637f477e013"
   },
   {
+   "id": "E-V-BG-STYLE-RU",
+   "source_id": "S-WH-BAGONG",
+   "ok": true,
+   "excerpt_sha256": "5ca5e970cce0e1c37f0334e1979b3eaf5ab74a369cc6ca9f2480f5ce1b379fb3"
+  },
+  {
    "id": "E-HB-SEC3",
    "source_id": "S-HB-LIST",
    "ok": true,
@@ -329,6 +482,12 @@
    "excerpt_sha256": "c535f5025471f3a0e2fdb1eff5559aa2278c297d257817c7ad30a38b376cc52d"
   },
   {
+   "id": "E-V-HS-SHEN",
+   "source_id": "S-HB-NINGBO",
+   "ok": true,
+   "excerpt_sha256": "4dd1776520c668b99a9dc96b6905d2f0d8b62fcf812a873ae26700fd558ff7fe"
+  },
+  {
    "id": "E-JA-PROP-1",
    "source_id": "S-JA-PROPOSAL",
    "ok": true,
@@ -357,6 +516,12 @@
    "source_id": "S-JA-FIN12",
    "ok": true,
    "excerpt_sha256": "8813b411bea5b9a2ce3a3699761ad8087be17f0e21f0223506f37ca2cfc09e05"
+  },
+  {
+   "id": "E-V-CB-ICBC12",
+   "source_id": "S-JA-FIN12",
+   "ok": true,
+   "excerpt_sha256": "86bde9de9f023cd0e3d600196b28128ae7cbb2e085e84b08ab434f1d2583cee1"
   },
   {
    "id": "E-WH25-1",
@@ -393,6 +558,312 @@
    "source_id": "S-WLJ-2021",
    "ok": true,
    "excerpt_sha256": "c0bd3c7d6a8fc4693eae1ad4510a2d1e240d720d225106658cfa470cd1d40d8f"
+  },
+  {
+   "id": "E-V-BG-FLOORS24",
+   "source_id": "S-WH-BAGONG2024",
+   "ok": true,
+   "excerpt_sha256": "9bef1755f12ff0512fcb77cd681fd8d4735bb8b5bdc163ade6dfe3be8440ffb6"
+  },
+  {
+   "id": "E-V-BG-HOTEL24",
+   "source_id": "S-HBD-BAGONG2024",
+   "ok": true,
+   "excerpt_sha256": "3b5197091fe9e611a69438c0bd2f95bec63751725f715df85aae7d2569a84ef9"
+  },
+  {
+   "id": "E-V-BG-VISIT26",
+   "source_id": "S-HBD-BAGONG2026",
+   "ok": true,
+   "excerpt_sha256": "f1d66e8cd3a61fe37cd3cc32fcfc225c3819b838875a6aac48c07f8e9cd11710"
+  },
+  {
+   "id": "E-V-BG-PANOFF",
+   "source_id": "S-WHEN-PANOFF2023",
+   "ok": true,
+   "excerpt_sha256": "c42af0f76c3e1d5b506162c2fc23c2a70d663432e55264bb91d2d881fa49c01c"
+  },
+  {
+   "id": "E-V-BG-BANOV-EN",
+   "source_id": "S-WHEN-PANOFF2023",
+   "ok": true,
+   "excerpt_sha256": "f3ec62da72217d771b1c802d481fd79427d6f8bc3f7502ac5c9849fd8126ea70"
+  },
+  {
+   "id": "E-V-BG-BAGONGS",
+   "source_id": "S-WHEN-BAGONG2022",
+   "ok": true,
+   "excerpt_sha256": "e31280960d3e6130cdeb5a6b54a16e2c69203692926cf6813e51e011400e78fd"
+  },
+  {
+   "id": "E-V-BG-BANOVS",
+   "source_id": "S-CD-BAGONG2026",
+   "ok": true,
+   "excerpt_sha256": "cfb495a1844e3f9c5853401f185c5ffd7721ac9a8c8c8c84aa39c9a4706ecb0c"
+  },
+  {
+   "id": "E-V-BG-1949",
+   "source_id": "S-CD-BAGONG2026",
+   "ok": true,
+   "excerpt_sha256": "dd6ada308e0829d0b1afb1a253e9c66f56d3424d38468c5eeec4f5c0c1eb7471"
+  },
+  {
+   "id": "E-V-BG-ROOMS26",
+   "source_id": "S-CD-BAGONG2026",
+   "ok": true,
+   "excerpt_sha256": "68e0c73233e9b1393548bb5ff93f5ea5088d75d654600ada99fed2f2fc4756dc"
+  },
+  {
+   "id": "E-V-BG-DOUBT",
+   "source_id": "S-CJRB-ESSAY2026",
+   "ok": true,
+   "excerpt_sha256": "aa2e93533be1669ee8d2a9de0f5496d466ffae83e1d372bd3aa0dca5350bd4bd"
+  },
+  {
+   "id": "E-V-DM-FORMER",
+   "source_id": "S-HBD-HOTELS2026",
+   "ok": true,
+   "excerpt_sha256": "b8e34d60eddca5fba3b900f53d13facdca5670fccb98037dd272cd0b50ed97a2"
+  },
+  {
+   "id": "E-V-DM-ADDR",
+   "source_id": "S-CNS-JIANGHAN2019",
+   "ok": true,
+   "excerpt_sha256": "38c815f4c2c88e0533e8d530297df26ef86c5b7a54d2cc4483e1264910dbd9fd"
+  },
+  {
+   "id": "E-V-DM-CNS",
+   "source_id": "S-CNS-JIANGHAN2019",
+   "ok": true,
+   "excerpt_sha256": "7f68f2fc9d72f46b5c5b5ab470deb449a61a3947bd83df755f348c7a77005f7d"
+  },
+  {
+   "id": "E-V-DM-PD1910",
+   "source_id": "S-PD-JIANGHAN2019",
+   "ok": true,
+   "excerpt_sha256": "64542d31cd396d0a4ddf711ff187f9aeb29dee47a1e64bb27666069a26e15f2e"
+  },
+  {
+   "id": "E-V-DM-IDLE",
+   "source_id": "S-PD-JIANGHAN2019",
+   "ok": true,
+   "excerpt_sha256": "920c90f909f67b7de3a84b4ab6cfd20b0b8e9fe77c2bab3f35630f96ea3ae459"
+  },
+  {
+   "id": "E-V-DM-XH1910",
+   "source_id": "S-XH-JIANGHAN2019A",
+   "ok": true,
+   "excerpt_sha256": "e40272accee3ce085d5d89e7f8d25669a6db9fefd9a81b20853bee7dca21a7f3"
+  },
+  {
+   "id": "E-V-DM-XHNAME",
+   "source_id": "S-XH-JIANGHAN2019B",
+   "ok": true,
+   "excerpt_sha256": "21ce95cbe528412b93dc82d251e44641ca0b0535a09380bb4ba905039f11e431"
+  },
+  {
+   "id": "E-V-JM-NOW",
+   "source_id": "S-CHINACOM-2019",
+   "ok": true,
+   "excerpt_sha256": "e7de0d5eb6dbf4fc83db398037f9482487e08fb749d6fc2d9cd277c1aefbd3a1"
+  },
+  {
+   "id": "E-V-JM-DESIGN",
+   "source_id": "S-CHINACOM-2019",
+   "ok": true,
+   "excerpt_sha256": "7115ba7d3d61f854daec2f976e572c6f29d6a7d89552834a7cf9aff400e4c623"
+  },
+  {
+   "id": "E-V-JM-FIRM",
+   "source_id": "S-CHINACOM-2019",
+   "ok": true,
+   "excerpt_sha256": "548b0f79bf13d1179f7a37898ee98e7c24e78b8740273777bec2a4634e4734a8"
+  },
+  {
+   "id": "E-V-JM-MODERN",
+   "source_id": "S-CHINACOM-2019",
+   "ok": true,
+   "excerpt_sha256": "41a275bd113e670a0af0da82c95750ea63c6021b4958544b84f8eabf81e7ba9f"
+  },
+  {
+   "id": "E-V-XT-REBUILD",
+   "source_id": "S-CHINACOM-2019",
+   "ok": true,
+   "excerpt_sha256": "c7ba8ac62dbb7fe8d1c9e5f386193f8912a6a888d20f98f19bfa21d7f7e30ae5"
+  },
+  {
+   "id": "E-V-CB-STYLE",
+   "source_id": "S-CHINACOM-2019",
+   "ok": true,
+   "excerpt_sha256": "ab4bc59bce4a547423e11e470352f2b5d06a12b02f7e9f61c900306d9ba433a4"
+  },
+  {
+   "id": "E-V-CB-IONIC",
+   "source_id": "S-CHINACOM-2019",
+   "ok": true,
+   "excerpt_sha256": "6d90c845050b5f5370b52f1f8c24dc310e057da33117d76b3d575c5ddb70dc0a"
+  },
+  {
+   "id": "E-V-CB-NOW",
+   "source_id": "S-CHINACOM-2019",
+   "ok": true,
+   "excerpt_sha256": "8e222ef2ef2445fe6f67e2263be4cc96366dee86b1307b59c29e3e1d2694de92"
+  },
+  {
+   "id": "E-V-CB-1919",
+   "source_id": "S-CHINACOM-2019",
+   "ok": true,
+   "excerpt_sha256": "684d62395b26c57ec803ac695b058891d40024ecb01f5eadce9b1203de445694"
+  },
+  {
+   "id": "E-V-CB-FIRM",
+   "source_id": "S-CHINACOM-2019",
+   "ok": true,
+   "excerpt_sha256": "c7d6e3287e9c0ce39fa3b98c60e7f5a333f6a5cd31d6431ef9b59ec75e292030"
+  },
+  {
+   "id": "E-V-XT-1920",
+   "source_id": "S-CJN-2013",
+   "ok": true,
+   "excerpt_sha256": "513a485061b8726d9cee29c2684587f928ccd1fbfb633fc3e1f60b71e074ebf7"
+  },
+  {
+   "id": "E-V-XT-5F",
+   "source_id": "S-CJN-2013",
+   "ok": true,
+   "excerpt_sha256": "66f72188eaf8530fd1d1f5c1f751073db4f31067da901b7a956a3681409cf32a"
+  },
+  {
+   "id": "E-V-XT-NOTRU",
+   "source_id": "S-CJN-2013",
+   "ok": true,
+   "excerpt_sha256": "3bdcb10179afa2276483a93a5ae99a288436909fcccb57dea061252348ece896"
+  },
+  {
+   "id": "E-V-XT-1866",
+   "source_id": "S-CJN-2013",
+   "ok": true,
+   "excerpt_sha256": "ae2f5cbf87e2372a4e6d4a7302aa8cf7bc245153089cf7e5ef5eb8831890822f"
+  },
+  {
+   "id": "E-V-XT-UK",
+   "source_id": "S-CJN-2013",
+   "ok": true,
+   "excerpt_sha256": "7efdcb9573992bb4fa61092fe0ba52fef9834723e22f574c449d775b5657e0c6"
+  },
+  {
+   "id": "E-V-XT-DESIGN",
+   "source_id": "S-CJN-2013",
+   "ok": true,
+   "excerpt_sha256": "a9d65d2d5159b28883eafa9813058b208a08a4ebd47fec11f4b53937817b02b5"
+  },
+  {
+   "id": "E-V-XT-SIMPLE",
+   "source_id": "S-CJN-2013",
+   "ok": true,
+   "excerpt_sha256": "7392bcb12bd38edd342d8650252a11c96b3e6f33a535b859b9b7a17cfeed1880"
+  },
+  {
+   "id": "E-V-HS-REVIVAL",
+   "source_id": "S-ZJ-HKZJ",
+   "ok": true,
+   "excerpt_sha256": "5b88b593c6abf5592190a20e9e251438117b3d7f2b84da8822c02b33dda51cc3"
+  },
+  {
+   "id": "E-V-HS-GRANITE",
+   "source_id": "S-ZJ-HKZJ",
+   "ok": true,
+   "excerpt_sha256": "2c198642d8e4e5ced734c5a670ff813cd8b84b2e09cbd3a93d96133698380e03"
+  },
+  {
+   "id": "E-V-HS-IONIC",
+   "source_id": "S-ZJ-HKZJ",
+   "ok": true,
+   "excerpt_sha256": "c458d3f764f589fdb1b8f072ebe6c5540434f2cc87fd8e13999076819734bbe8"
+  },
+  {
+   "id": "E-V-YK-REVIVAL",
+   "source_id": "S-ZJ-HKZJ",
+   "ok": true,
+   "excerpt_sha256": "a62446b273006c636c7ee4193cd5e5c232ea807794f2ddbfd963d890663b4084"
+  },
+  {
+   "id": "E-V-CA-1876",
+   "source_id": "S-ZJ-RWZ",
+   "ok": true,
+   "excerpt_sha256": "325a15aceda2095b93225176132468821630b5c8eae8033c2f9c94784fbf163e"
+  },
+  {
+   "id": "E-V-CA-BUILT",
+   "source_id": "S-ZJ-JMDB-REL",
+   "ok": true,
+   "excerpt_sha256": "18b3a57a637c1f97c2a6b1b5f585a330ecade21ef3f5593bd25270733829ef35"
+  },
+  {
+   "id": "E-V-CA-REOPEN",
+   "source_id": "S-ZJ-JMDB-REL",
+   "ok": true,
+   "excerpt_sha256": "5c86dabee35e63c78e2bd32967ac122aabf23399a32b3a3011e9e079baa8c9b9"
+  },
+  {
+   "id": "E-V-HS-TREASURY",
+   "source_id": "S-ZJ-JMDB-BANK",
+   "ok": true,
+   "excerpt_sha256": "c04eb7348487993926377326f0b08860050e5290fc1384e0a36a178a0964ce1a"
+  },
+  {
+   "id": "E-V-HS-1950",
+   "source_id": "S-ZJ-JMDB-BANK",
+   "ok": true,
+   "excerpt_sha256": "000ec6d680b0e3d3fab3a39aa87e69cd3bdae8ec7c60538029f5553b01c5eb6e"
+  },
+  {
+   "id": "E-V-HS-1920",
+   "source_id": "S-CJN-2013-HSBC",
+   "ok": true,
+   "excerpt_sha256": "70bd43e85202f5a1fbac691755a0bb94e3d8802f393a7c8a7f5d9ea0acc1b407"
+  },
+  {
+   "id": "E-V-HS-4F",
+   "source_id": "S-CJN-2013-HSBC",
+   "ok": true,
+   "excerpt_sha256": "32fcd3696ee9ef409760074d856946516048be8b1dd4d12f022b339a4003c2ff"
+  },
+  {
+   "id": "E-V-HS-PAINA",
+   "source_id": "S-CJN-2013-HSBC",
+   "ok": true,
+   "excerpt_sha256": "020449a0d4f1aa59dd5560339efd36ad484cd153c63258b4febd211daed80f30"
+  },
+  {
+   "id": "E-V-YK-1921Q",
+   "source_id": "S-CJN-2013-YK",
+   "ok": true,
+   "excerpt_sha256": "aef2b42e9528c87acf979e12b5238373aad4f6c10e3f0b66b8742d845cbbd58b"
+  },
+  {
+   "id": "E-V-YK-HEMMINGS",
+   "source_id": "S-CJN-2013-YK",
+   "ok": true,
+   "excerpt_sha256": "7d84f93683d0a8df4975c02ea7cd186d59a066d1dd7bd2aa5ff7127716c1e4bb"
+  },
+  {
+   "id": "E-V-YK-IONIC",
+   "source_id": "S-CJN-2013-YK",
+   "ok": true,
+   "excerpt_sha256": "895681588cb1cf99e68e176ff2663f0aaf7f6fe46ae485aa5e7e49d569e6b9b6"
+  },
+  {
+   "id": "E-V-YK-2013USE",
+   "source_id": "S-CJN-2013-YK",
+   "ok": true,
+   "excerpt_sha256": "b2fc594e4dcde105090d77a21a583c997d37355254d9ad52ec6209de2c2e4768"
+  },
+  {
+   "id": "E-V-CA-KEYSITE",
+   "source_id": "S-WH-OVERVIEW",
+   "ok": true,
+   "excerpt_sha256": "815104e4094bf14d369ffc13be4511e88252f29405d5c46fbc719e26ba4af4ca"
   }
  ]
 }
