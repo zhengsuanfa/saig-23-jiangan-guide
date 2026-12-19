@@ -298,6 +298,11 @@ node scripts/video/q23.mjs              # 正式版：豆包配音，输出 提�
 
 ## 线上静态演示版（只读回放，不连后端）
 
+**线上地址：** https://saig-23-jiangan-guide.netlify.app
+- 2026-12-19 16:35 部署到 Netlify 免费站点（项目 ID `7cfa0b79-9879-4456-9f2d-244248ba6856`），未关联 GitHub。
+- 线上验证：426 与 390 两个宽度 44/44 通过，见 `evidence/deploy/online-verify.json`，截图为 `online-*`。
+- Netlify 会在页面右下角注入一个浮动徽标。静态版在每页底部留了空白，滚到页面末尾时，问答输入栏在徽标上方。
+
 完整产品要在本地运行：真实检索与问答、SAIG 大模型、录音与识别、朗读回答、评委实测都依赖本地后端。线上版只用于先看一眼。
 
 - **开关：** 前端构建开关 `VITE_STATIC_DEMO=1`，代码在 `frontend/src/staticDemo.ts`。

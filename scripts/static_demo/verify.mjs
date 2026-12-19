@@ -96,10 +96,15 @@ try {
     await ans.waitFor({ timeout: 15000 });
     ok(await ans.getAttribute('data-status') === 'direct' && /1910/.test(await ans.innerText()) && await ans.getByTestId('citation-chip').count() > 0, `${w}px 预置问题 → 真实冻结回答（1910 年建成，带引用）`);
     await shot('04-answer');
+    // like a visitor: scroll to the end of the conversation, where the input bar sits above the host's badge
+    const toEnd = () => page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await toEnd();
     await page.getByTestId('question-input').fill('巴公房子的门牌号是多少？');
+    await toEnd();
     await page.getByTestId('send').click();
     await page.getByTestId('error-card').last().waitFor({ timeout: 10000 });
     ok(/请本地运行/.test(await page.getByTestId('error-card').last().innerText()), `${w}px 自由提问 → 明确提示“演示版不可用，请本地运行”`);
+    await toEnd();
     await page.getByTestId('mode-toggle').click();
     ok(/请本地运行|需本地运行/.test(await page.getByTestId('notice').innerText().catch(() => '')), `${w}px 麦克风 → 明确提示录音和识别需本地运行`);
     await shot('05-ask-unavailable');

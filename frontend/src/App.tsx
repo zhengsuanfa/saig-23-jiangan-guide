@@ -43,7 +43,7 @@ export default function App() {
   return (
     <LangProvider>
       <BuildingsProvider>
-        <div className={isJudge ? 'judge-root' : 'app-root'}>
+        <div className={`${isJudge ? 'judge-root' : 'app-root'}${STATIC_DEMO ? ' static-demo' : ''}`}>
           {STATIC_DEMO && <StaticBanner />}
           <main className={isJudge ? '' : 'phone'}>
             <Routes>

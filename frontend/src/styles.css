@@ -2000,6 +2000,11 @@ a {
   color: #ffd2b0;
   text-decoration: underline;
 }
+/* the host injects a fixed badge at the bottom right: leave room so the end of every page (the ask input bar) can
+   scroll above it */
+.static-demo {
+  padding-bottom: 72px;
+}
 .static-presets {
   margin: 6px 16px 10px;
   padding: 10px 12px;
