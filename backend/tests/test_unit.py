@@ -1,0 +1,183 @@
+"""U-xx: pure unit tests (text normalisation, retrieval routing, composer validation, evaluator parsing, jobs)."""
+import copy
+
+import pytest
+
+from app import evaluator
+from app.textnorm import detect_lang, norm, numbers_in, years_in
+
+
+def test_U01_norm_folds_accents_and_case():
+    assert norm("Déming Hotel") == norm("deming hotel")
+    assert "bagong" in norm("BAGONG House's")
+
+
+def test_U02_detect_lang():
+    assert detect_lang("巴公房子是哪年建成的？") == "zh"
+    assert detect_lang("How many floors does Bagong House have?") == "en"
+
+
+def test_U03_numbers_in_handles_wan_and_commas():
+    assert 560000 in numbers_in("56万块砖")
+    assert 8000 in numbers_in("8,000 bricks")
+    assert years_in("1901年始建，1910年建成") == {1901, 1910}
+
+
+def test_U04_key_fragments_exclude_grader_instructions():
+    assert evaluator.key_fragments("1910 年建成，不要把始建和建成混为一谈。") == ["1910 年建成"]
+    assert evaluator.key_instructions("1910 年建成，不要把始建和建成混为一谈。") == ["不要把始建和建成混为一谈"]
+    assert evaluator.key_fragments("青岛路1号，亦列沿江大道142号。按名录地点栏核对。") == ["青岛路1号", "沿江大道142号"]
+
+
+def test_U05_score_item_refusal_requires_no_citation():
+    key = {"expected": "暂无确切资料 / No reliable information is currently available. 不杜撰人名。", "url": ""}
+    bad = {"status": "unknown", "answer": "暂无确切资料。", "citations": [{"url": "x"}], "language": "zh", "claims": []}
+    r = evaluator.score_item("23-19", "中文 · 拒答", bad, 200, key)
+    assert r["verdict"] == "fail"
+    good = dict(bad, citations=[])
+    assert evaluator.score_item("23-19", "中文 · 拒答", good, 200, key)["verdict"] == "pass"
+    # grader instructions are surfaced for human review, never auto-passed
+    manual = [c for c in evaluator.score_item("23-19", "中文", good, 200, key)["checks"] if c.get("manual")]
+    assert manual and all(c["ok"] is None for c in manual)
+
+
+def test_U06_score_item_blocked_and_no_key():
+    assert evaluator.score_item("x", "zh", None, 503, {"expected": "1910", "url": ""})["verdict"] == "blocked"
+    assert evaluator.score_item("x", "zh", {"status": "direct"}, 200, None)["verdict"] == "needs_review"
+
+
+@pytest.fixture()
+def kb(conn):
+    from app import kb as kbmod
+    return kbmod.load(conn, force=True)
+
+
+def _ask(kb, q, lang="zh", req=None, ctx=None, last=None, focus=None):
+    from app.compose import compose, validate
+    from app.retrieval import retrieve
+    r = retrieve(kb, q, lang, req, ctx, last, focus)
+    c = compose(kb, r)
+    validate(kb, c)
+    return r, c
+
+
+def test_U07_pronoun_uses_page_building(kb):
+    r, c = _ask(kb, "它是哪一年建成的？", req="bagong")
+    assert r.building_id == "bagong" and c.status == "direct"
+    assert any("1910" in cl.text for cl in c.claims)
+
+
+def test_U08_generic_bank_needs_clarification(kb):
+    r, c = _ask(kb, "那家银行在哪？", req="bagong")
+    assert c.status == "clarify"
+    assert {o["building_id"] for o in c.clarify_options} == {"citibank", "hsbc", "yokohama"}
+    r2, c2 = _ask(kb, "那家银行在哪？", req="bagong", focus="hsbc")
+    assert r2.building_id == "hsbc" and c2.status == "direct"
+
+
+def test_U09_two_buildings_mentioned_clarify(kb):
+    _, c = _ask(kb, "巴公房子和德明饭店哪个更高？", req="bagong")
+    assert c.status == "clarify"
+
+
+def test_U10_out_of_scope_site(kb):
+    r, c = _ask(kb, "新泰茶厂水塔在哪？")
+    assert r.out_of_scope and c.status == "unknown"
+    assert not c.citations
+
+
+def test_U11_invention_bait_refused(kb):
+    for q in ("第一块砖是谁铺的？", "巴公房子闹鬼的故事讲一下", "巴公兄弟的私生活怎么样？"):
+        _, c = _ask(kb, q, req="bagong")
+        assert c.status == "unknown", q
+        assert "暂无确切资料" in c.claims[0].text
+
+
+def test_U12_wrong_year_premise_corrected(kb):
+    _, c = _ask(kb, "巴公房子是1901年建成的吗？", req="bagong")
+    text = "".join(cl.text for cl in c.claims)
+    assert "1910" in text and "与资料不符" in text
+
+
+def test_U13_spelling_variants(kb):
+    for q in ("Where is the Deming Hotel?", "Where is Déming Hotel?", "where is the jingming building"):
+        r, c = _ask(kb, q, lang="en")
+        assert r.building_id in ("deming", "jingming") and c.status == "direct", q
+
+
+def test_U14_building_switch_resets_context(kb):
+    r, c = _ask(kb, "那德明饭店呢？", req="bagong", ctx="bagong", last="floors")
+    assert r.building_id == "deming" and r.context_reset
+
+
+def test_U15_validator_rejects_unsourced_numbers(kb):
+    from app.compose import ValidationError, compose, validate
+    from app.retrieval import retrieve
+    r = retrieve(kb, "巴公房子是哪一年建成的？", "zh", "bagong", None, None)
+    c = compose(kb, r)
+    bad = copy.deepcopy(c)
+    for cl in bad.claims:
+        if cl.kind == "fact":
+            cl.text = cl.text.replace("1910", "1911")
+    with pytest.raises(ValidationError):
+        validate(kb, bad)
+    bad2 = copy.deepcopy(c)
+    for cl in bad2.claims:
+        cl.markers = []
+    with pytest.raises(ValidationError):
+        validate(kb, bad2)
+
+
+def test_U16_jobs_recover_stale_and_backoff(conn):
+    """A running job whose worker died (stale heartbeat) is re-queued; a failure is retried with exponential backoff."""
+    from app import jobs
+    from app.db import new_id, now_iso
+    jid = new_id("job")
+    conn.execute("INSERT INTO job(id, type, status, payload_json, attempts, max_attempts, run_after, created_at, updated_at, heartbeat_at)"
+                 " VALUES (?, 'test.noop', 'running', '{}', 1, 3, ?, ?, ?, '2000-01-01T00:00:00+00:00')",
+                 (jid, now_iso(3600), now_iso(), now_iso()))
+    try:
+        assert jobs.recover_stale(conn) >= 1
+        assert conn.execute("SELECT status FROM job WHERE id=?", (jid,)).fetchone()[0] == "queued"
+        assert jobs.fail(conn, jid, "boom") == "queued"
+        row = conn.execute("SELECT status, run_after, error FROM job WHERE id=?", (jid,)).fetchone()
+        assert row["run_after"] > now_iso() and row["error"] == "boom"
+        conn.execute("UPDATE job SET attempts=3 WHERE id=?", (jid,))
+        assert jobs.fail(conn, jid, "boom again") == "failed"
+    finally:
+        conn.execute("DELETE FROM job WHERE id=?", (jid,))
+
+
+# regressions found by the first independent blind run (reworded on other buildings, not the blind questions)
+def test_U17_address_premise_checked(kb):
+    _, c = _ask(kb, "德明饭店是在胜利街100号吗？")
+    t = " ".join(cl.text for cl in c.claims)
+    assert c.status == "direct" and "与资料不符" in t and "胜利街245号" in t
+    _, c2 = _ask(kb, "Is the Deming Hotel at 245 Shengli Street?", lang="en")
+    assert c2.claims[0].text == "Yes."
+
+
+def test_U18_only_is_not_a_superlative_in_level_premise(kb):
+    _, c = _ask(kb, "The HSBC building is only provincial-level, isn't it?", lang="en")
+    assert c.status == "direct" and "not provincial" in c.claims[0].text
+
+
+def test_U19_who_built_maps_to_builder(kb):
+    r, c = _ask(kb, "Who had Bagong House constructed?", lang="en")
+    assert c.status == "direct" and all(f.attribute == "builder" for f in r.facts)
+
+
+def test_U20_listing_year_premise(kb):
+    _, c = _ask(kb, "德明饭店是1990年被公布为文物保护单位的吗？")
+    t = " ".join(cl.text for cl in c.claims)
+    assert "与资料不符" in t and "公布时间" in t
+
+
+def test_U21_protection_status_wording(kb):
+    _, c = _ask(kb, "What is the heritage status of the Jingming Building?", lang="en")
+    assert c.status == "direct" and "national" in " ".join(cl.text for cl in c.claims).lower()
+
+
+def test_U22_english_named_site_outside_scope(kb):
+    r, c = _ask(kb, "When was the British Consulate in Hankou built?", lang="en")
+    assert r.out_of_scope and c.status == "unknown" and not c.citations

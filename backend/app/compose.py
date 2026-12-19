@@ -5,6 +5,8 @@ Fact sentences are the reviewed statement of the fact (Chinese or its same-id En
 connective sentences come from the fixed templates below and carry no historical claim."""
 from __future__ import annotations
 
+import re
+
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
@@ -157,6 +159,13 @@ def compose(kb: KB, r: Retrieval) -> Composed:
                 claims.append(conn("level_not", x=asked if lang == "zh" else LEVEL_EN[asked]))
             else:
                 claims.append(conn("premise_yes"))
+        addr = [f for f in r.facts if f.attribute in ("address", "location_desc")]
+        if r.premise_address and addr:
+            stated = re.sub(r"\s", "", r.premise_address)
+            nums = numbers_in(stated)
+            same = any(stated in re.sub(r"\s", "", f.value) for f in addr) or (
+                lang == "en" and nums and any(nums <= numbers_in(f.value) for f in addr))
+            claims.append(conn("premise_yes" if same else "premise_wrong"))
         year_facts = [f for f in r.facts if f.answer_type == "year" and f.attribute in ("completion_year", "start_year", "listed_year")]
         if r.premise_years and year_facts:
             fact_years = set()

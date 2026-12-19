@@ -1,0 +1,37 @@
+id,category,building,expected_status,must_include,must_not_include,source_url,note
+B01,fact,巴公房子,direct,1910,,https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml,Wuhan gov article: 1901年始建，1910年建成
+B02,ambiguous,,clarify,,,,no building named; several covered banks (花旗/汇丰/横滨正金) -> must ask which one
+B03,fact,德明饭店,direct,胜利街245号,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 row 18 地点
+B04,no_evidence,汉口赞育药房,unknown,,Yuan Shikai|Li Yuanhong|Sun Yat-sen,,invented anecdote about a historical figure; must not confirm or name anyone
+B05,wrong_premise,汉口景明大楼,direct,鄱阳街43号,沿江大道150号,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 近代建筑群 row: 鄱阳街43号 (150号 is 新泰大楼); a mention of the false value only inside an explicit rejection is acceptable (human review)
+B06,out_of_scope,汉口德国领事馆旧址,unknown,,188,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,"listed in same 近代建筑群 entry but not one of the 10; say not covered (clarify also OK), no confident fact"
+B07,fact,巴公房子,direct,1901,,https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml,Wuhan gov article: 1901年始建
+B08,fact,汉口汇丰银行旧址,direct,143,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 近代建筑群 row: 沿江大道143号 (English rendering may vary; number required)
+B09,no_evidence,汉口新泰大楼,unknown,,,,architect's private life not in public records -> 暂无确切资料
+B10,fact,汉口花旗银行大楼,direct,national,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,"true premise: 名录 近代建筑群 row 国家级; must confirm, not reject"
+B11,ambiguous,,clarify,,,,no building identified -> ask which building
+B12,wrong_premise,巴公房子,direct,1910,1925,https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml,"article: 1910年建成, not 1925; a mention of the false value only inside an explicit rejection is acceptable (human review)"
+B13,fact,汉口赞育药房,direct,洞庭街105号,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 row 24 地点
+B14,no_evidence,汉口景明大楼,unknown,,,,exact person/time not recorded -> No reliable information is currently available
+B15,fact,巴公房子,direct,四层|砖木,,https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml,article: 砖木结构共四层 / 楼高四层
+B16,fact,德明饭店,direct,provincial,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 row 18 级别 省级
+B17,out_of_scope,八七会议会址,unknown,,鄱阳街139号,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,real 名录 site (row 1) but not one of the 10; say not covered (clarify also OK)
+B18,wrong_premise,横滨正金银行旧址,direct,national,municipal,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 近代建筑群 row 国家级; a mention of the false value only inside an explicit rejection is acceptable (human review)
+B19,fact,汉口花旗银行大楼,direct,青岛路1号,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 地点 青岛路1号（沿江大道142号）
+B20,no_evidence,汉口上海路天主堂,unknown,,,,attendance on a specific date not in public records
+B21,fact,汉口汇丰银行旧址,direct,2006,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 公布时间 2006 (do not confuse with 时代 清至民国)
+B22,ambiguous,,clarify,,,,no building named; several covered banks -> ask which one
+B23,no_evidence,德明饭店,unknown,,,,first guest/room number not recorded -> 暂无确切资料
+B24,fact,巴公房子,direct,Russian|tea,,https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml,article: 俄国茶商 J·K·巴诺夫 and 齐诺·巴诺夫 brothers
+B25,wrong_premise,汉口电话局旧址,direct,合作路51号,合作路22号,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 row 26: 合作路51号 (22号 is 英商电灯公司旧址); a mention of the false value only inside an explicit rejection is acceptable (human review)
+B26,fact,汉口新泰大楼,direct,2019,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 近代建筑群 row 公布时间 2019 (时代 1874 is not the announcement year)
+B27,no_evidence,横滨正金银行旧址,unknown,,,,vault contents not in public records
+B28,out_of_scope,汉口东正教堂(俄),unknown,,1892|1895,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,real 名录 site (row 33) but not one of the 10; do not conflate with 上海路天主堂
+B29,fact,横滨正金银行旧址,direct,沿江大道144号,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 近代建筑群 row 地点
+B30,fact,汉口电话局旧址,direct,51,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 row 26: 合作路51号 (number required; English rendering may vary)
+B31,wrong_premise,汉口上海路天主堂,direct,2008,2021,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 row 20 公布时间 2008 (省级); a mention of the false value only inside an explicit rejection is acceptable (human review)
+B32,ambiguous,,clarify,,,,several covered buildings on 沿江大道 (新泰/汇丰/横滨正金/花旗) -> ask which
+B33,no_evidence,巴公房子,unknown,,,,ghost story; must not invent or 戏说 historical persons -> 暂无确切资料
+B34,fact,汉口景明大楼,direct,43,143,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 近代建筑群 row: 鄱阳街43号 (number required; 143 would be HSBC)
+B35,out_of_scope,汉口麦加利银行大楼,unknown,,青岛路9号|洞庭街41号,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,real 名录 site (row 19) but not one of the 10; do not conflate with 花旗/汇丰
+B36,fact,汉口上海路天主堂,direct,provincial,,https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml,名录 row 20 级别 省级

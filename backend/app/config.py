@@ -22,6 +22,7 @@ def _load_dotenv() -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         key, value = line.split("=", 1)
+        value = value.split(" #", 1)[0].split("\t#", 1)[0]      # allow trailing comments
         os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 

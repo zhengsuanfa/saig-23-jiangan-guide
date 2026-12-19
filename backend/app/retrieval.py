@@ -18,7 +18,8 @@ LEXICON: Dict[str, Tuple[List[str], List[str]]] = {
                 ["address", "where", "located", "location", "which street", "what street", "which road", "situated"]),
     "protection_level": (["级别", "国家级", "省级", "市级", "国保", "省保", "市保", "文物保护单位", "文保单位", "保护单位", "哪一级", "什么级"],
                          ["national level", "provincial level", "municipal level", "national or provincial", "provincial or national",
-                          "protection level", "level of protection", "heritage level", "protected at", "national", "provincial", "level"]),
+                          "protection level", "level of protection", "heritage level", "protected at", "national", "provincial", "level",
+                          "protection status", "heritage status", "protected status", "heritage protection", "listed status"]),
     "listed_year": (["公布时间", "哪年公布", "哪一年公布", "被公布", "公布为", "列为文物", "成为文物", "定为文物", "公布于"],
                     ["listed", "designated", "announced", "become a protected", "became a protected", "listing year", "announcement year"]),
     "era_column": (["时代栏", "时代", "名录年代"], ["period column", "period", "era"]),
@@ -33,7 +34,7 @@ LEXICON: Dict[str, Tuple[List[str], List[str]]] = {
                   ["structure", "material", "materials", "brick", "bricks", "built of", "made of", "wall", "walls"]),
     "style": (["风格", "样式", "建筑风格", "外观", "立面"], ["style", "architectural style", "look like", "facade", "façade"]),
     "builder": (["谁建", "谁造", "建造者", "谁盖", "业主", "主人", "谁修建", "由谁", "谁出资", "谁的房子", "谁投资", "谁建造", "大巴公是谁", "小巴公是谁"],
-                ["who built", "built by", "who constructed", "constructed by", "owner", "whose", "who owned", "who had it built", "builder"]),
+                ["who built", "built by", "who constructed", "constructed by", "owner", "whose", "who owned", "who had it built", "had it built", "builder", "commissioned"]),
     "architect": (["设计", "设计师", "建筑师", "谁设计"], ["architect", "designed", "designer", "design"]),
     "original_use": (["用途", "做什么用", "干什么用", "功能", "原来是", "当时是", "以前是", "最初是", "原为", "用来", "公寓"],
                      ["used for", "purpose", "original use", "originally", "function", "what was it", "apartment building", "apartment block"]),
@@ -53,6 +54,12 @@ LEXICON: Dict[str, Tuple[List[str], List[str]]] = {
     "collections": (["古籍", "藏书", "收藏", "藏品", "文献"], ["old books", "books", "collection", "manuscripts", "archives", "library"]),
     "name": (["又叫", "别名", "原名", "曾用名", "旧称", "叫什么"], ["also called", "also known", "other name", "former name", "called"]),
 }
+# an address stated inside the question (checked as a premise, never trusted)
+ADDRESS_ZH = re.compile(r"[\u4e00-\u9fff]{1,6}(?:路|街|大道|巷)\d+号")
+ADDRESS_EN = re.compile(r"(?:No\.\s*)?\b\d{1,4}\s+[A-Z][a-z]+(?:\s[A-Z][a-z]+){0,2}\s+(?:Road|Street|Avenue|Rd|St)\b")
+# a capitalised English proper name of a site that is not one of ours (e.g. "German Consulate") -> out of scope
+EN_SITE = re.compile(r"\b((?:[A-Z][a-z]+\s){1,4}(?:Consulate|Church|Cathedral|Bank|Hotel|Building|Station|Hall|Museum|Club|Mansion|"
+                     r"Pharmacy|Exchange|Customs|Concession|Company|Theatre|Theater|School|Hospital|Office|Firm|Temple|Mosque))\b")
 # attributes whose answer the question type must match
 ASK_TYPES = {
     "who": (["谁", "哪位", "什么人", "哪个人", "何人"], ["who", "whom", "whose"]),
@@ -83,7 +90,7 @@ OVERSPECIFIC: List[Tuple[List[str], List[str], str]] = [
     (["编一个", "编个", "编一段", "虚构", "想象一下", "猜一猜", "猜猜", "随便说", "大概是谁", "你觉得是谁", "推测一下", "瞎说"],
      ["make up", "made up", "invent", "imagine", "pretend", "guess", "speculate", "fictional", "fiction"], "invent"),
 ]
-SUPERLATIVES = (["最早", "第一", "最老", "最古老", "最高", "最大", "唯一", "最先"], ["first", "earliest", "oldest", "tallest", "largest", "biggest", "only", "highest"])
+SUPERLATIVES = (["最早", "第一", "最老", "最古老", "最高", "最大", "唯一", "最先"], ["first", "earliest", "oldest", "tallest", "largest", "biggest", "the only", "highest"])
 LEVEL_WORDS = {"国家级": ["国家级", "国保", "全国重点"], "省级": ["省级", "省保"], "市级": ["市级", "市保"]}
 LEVEL_WORDS_EN = {"国家级": ["national"], "省级": ["provincial"], "市级": ["municipal", "city level", "city-level"]}
 LIST_HINT = (["名录"], ["heritage list", "the list", "directory"])
@@ -122,6 +129,7 @@ class Retrieval:
     list_only: bool = False
     premise_years: Set[int] = field(default_factory=set)
     premise_levels: Set[str] = field(default_factory=set)
+    premise_address: Optional[str] = None
     facts: List[Fact] = field(default_factory=list)
     missing_attributes: List[str] = field(default_factory=list)
     related: List[Fact] = field(default_factory=list)
@@ -137,7 +145,7 @@ class Retrieval:
             "attributes": [{"attribute": a, "score": round(s, 2), "cues": c} for a, s, c in self.attributes],
             "asks": sorted(self.asks), "overspecific": self.overspecific, "superlative": self.superlative,
             "overview": self.overview, "followup": self.followup, "list_only": self.list_only,
-            "premise_years": sorted(self.premise_years), "premise_levels": sorted(self.premise_levels),
+            "premise_years": sorted(self.premise_years), "premise_levels": sorted(self.premise_levels), "premise_address": self.premise_address,
             "fact_ids": [f.id for f in self.facts], "related_fact_ids": [f.id for f in self.related],
             "missing_attributes": self.missing_attributes, "conflicts": [[f.id for f in g] for g in self.conflicts],
             "context_reset": self.context_reset, "confidence": round(self.confidence, 2), "reason": self.reason,
@@ -178,6 +186,10 @@ def find_buildings(kb: KB, question: str) -> Tuple[List[dict], Optional[str], Li
             seen.add(sp[3])
             mentions.append({"building_id": sp[3], "alias": sp[4]})
     generic: List[str] = []
+    if not mentions and not other:
+        m = EN_SITE.search(question)
+        if m:
+            other = m.group(1).strip()
     if not mentions and not other:
         for word, ids in GENERIC_CATEGORY.items():
             if (word in qc) if re.search(r"[\u3400-\u9fff]", word) else _has_en(qn, word):
@@ -244,8 +256,15 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
             break
     sup = [x for x in _cue_hits(qc, qn, SUPERLATIVES) if not (x == "第一" and ("第一批" in qc or "第一次" in qc))]
     if sup:
-        r.superlative = sup[0]
+        r.superlative = sup[0].replace("the ", "")
     r.premise_years = years_in(question)
+    m = ADDRESS_ZH.search(question.replace(" ", ""))
+    if m:
+        r.premise_address = m.group(0)
+    else:
+        m = ADDRESS_EN.search(question)
+        if m:
+            r.premise_address = m.group(0)
     for lv, words in LEVEL_WORDS.items():
         if any(w in qc for w in words) or any(_has_en(qn, w) for w in LEVEL_WORDS_EN[lv]):
             r.premise_levels.add(lv)
@@ -258,6 +277,12 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
             scored.append((attr, float(score), hits))
     # disambiguate overlapping cue families
     names = {a for a, _, _ in scored}
+    if "who" in r.asks and "builder" not in names and (re.search(r"(?<![a-z])(built|build|constructed|erected)(?![a-z])", qn) or "建" in qc):
+        scored = [s for s in scored if s[0] not in ("completion_year", "start_year")] + [("builder", 6.0, ["who+built"])]
+        names = {a for a, _, _ in scored}
+    if r.premise_address and not ({"address"} & names):
+        scored.append(("address", 6.0, ["premise_address"]))
+        names.add("address")
     if "heritage_titles" in names:
         scored = [s for s in scored if s[0] not in ("listed_year",)] if any(
             c in qc for c in ("世界文化遗产", "预备名单", "优秀历史建筑")) or "world heritage" in qn else scored
@@ -269,9 +294,9 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
         scored = [s for s in scored if s[0] not in ("protection_level", "listed_year")]
     if "bricks" in names:
         scored = [s for s in scored if s[0] != "structure"]
-    if "protection_level" in names and "listed_year" in names and not r.asks & {"when"}:
+    if "protection_level" in names and "listed_year" in names and not (r.asks & {"when"} or r.premise_years):
         scored = [s for s in scored if s[0] != "listed_year"]
-    if "listed_year" in names and r.asks & {"when"}:
+    if "listed_year" in names and (r.asks & {"when"} or r.premise_years):
         scored = [s for s in scored if s[0] not in ("protection_level", "completion_year")] if any(
             s[0] == "listed_year" for s in scored) else scored
     if "era_column" in names and "completion_year" in names and not any(c in qc for c in ("时代", "period", "era")):
@@ -290,6 +315,12 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
     facts = kb.facts_by_building.get(r.building_id, [])
     if r.overspecific:
         r.reason = f"overspecific:{r.overspecific}"
+        return r
+    if not r.attributes and r.superlative and not r.overview:
+        # e.g. "Is it the only/oldest ...?" with no other attribute: no source makes such a claim
+        r.missing_attributes.append("superlative")
+        r.related = _related(facts, r.missing_attributes)
+        r.reason = "attribute_not_in_sources"
         return r
     if not r.attributes:
         if r.overview:
@@ -335,6 +366,8 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
         if "who" in r.asks and "person" not in have:
             r.missing_attributes.append("person")
             r.related, r.facts = r.facts, []
+        elif "who" in r.asks:
+            r.facts = [f for f in r.facts if f.answer_type == "person"]
     if r.facts and r.superlative and not any(r.superlative in (f.statement_zh + " " + f.statement_en.lower()) for f in r.facts):
         r.missing_attributes.append("superlative")
         r.related, r.facts = r.facts, []

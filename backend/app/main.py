@@ -540,7 +540,9 @@ def judge_material(name: str):
     if name not in allowed or not allowed[name][1].exists():
         raise ApiError(404, "NOT_FOUND", "材料不存在 / material not found")
     mime, path = allowed[name]
-    return FileResponse(path, media_type=mime, filename=name)
+    import hashlib
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    return FileResponse(path, media_type=mime, filename=name, headers={"X-Content-SHA256": digest, "ETag": f'"{digest}"'})
 
 
 @app.post("/api/v1/judge/demos", tags=["judge"], status_code=201)
