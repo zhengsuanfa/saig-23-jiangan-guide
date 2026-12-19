@@ -1914,3 +1914,56 @@ a {
   margin: 4px 0 0;
   word-break: break-all;
 }
+
+/* narration hero: three.js sound field (decoration only; see components/SoundField.tsx) */
+.soundfield {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.soundfield-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.soundfield-static {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  width: 100%;
+  height: 120px;
+  opacity: 0.7;
+}
+.sheet-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.motionbtn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  border: 1px solid #e6d8cb;
+  background: #fff;
+  color: var(--ink-2, #6b5b4e);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.motionbtn.on {
+  border-color: #e9b9a3;
+  color: var(--terra, #c8553d);
+}
+.motionbtn:focus-visible {
+  outline: 3px solid var(--terra, #c8553d);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .soundfield-static {
+    opacity: 0.55;
+  }
+}

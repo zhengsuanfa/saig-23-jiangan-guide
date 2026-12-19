@@ -1,0 +1,63 @@
+{
+ "base": "http://127.0.0.1:5123",
+ "capturedAt": "2026-12-19T03:17:26.608Z",
+ "shots": [
+  {
+   "name": "426",
+   "width": 426,
+   "mode": "webgl",
+   "reason": "",
+   "running": "true",
+   "overflowX": false
+  },
+  {
+   "name": "390",
+   "width": 390,
+   "mode": "webgl",
+   "reason": "",
+   "running": "true",
+   "overflowX": false
+  },
+  {
+   "name": "375",
+   "width": 375,
+   "mode": "webgl",
+   "reason": "",
+   "running": "true",
+   "overflowX": false
+  },
+  {
+   "name": "320",
+   "width": 320,
+   "mode": "webgl",
+   "reason": "",
+   "running": "true",
+   "overflowX": false
+  },
+  {
+   "name": "1280",
+   "width": 1280,
+   "mode": "webgl",
+   "reason": "",
+   "running": "true",
+   "overflowX": false
+  },
+  {
+   "name": "1440",
+   "width": 1440,
+   "mode": "webgl",
+   "reason": "",
+   "running": "true",
+   "overflowX": false
+  },
+  {
+   "name": "426-reduced-motion",
+   "width": 426,
+   "mode": "static",
+   "reason": "reduced-motion",
+   "running": "false",
+   "overflowX": false
+  }
+ ],
+ "errors": []
+}

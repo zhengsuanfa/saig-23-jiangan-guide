@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, errorText } from '../api'
 import type { Narration } from '../api'
 import { fmt, player, usePlayer } from '../audio'
+import SoundField from '../components/SoundField'
 import { CitationChip, ErrorCard, Icon, LangToggle, Logo, Markers, buildingName, t, useLang } from '../components/ui'
 import { Hero, useBuildings, useNarrationAudio } from '../components/shared'
 
@@ -18,6 +19,7 @@ export default function NarrationPage() {
   const [script, setScript] = useState<Narration | null>(null)
   const [err, setErr] = useState<string | null>(null)
   const [showAll, setShowAll] = useState(false)
+  const [motion, setMotion] = useState<boolean>(() => localStorage.getItem('jg.motion') !== 'off')
   const [saved, setSaved] = useState<boolean>(() => (JSON.parse(localStorage.getItem('jg.saved') || '[]') as string[]).includes(id))
   const narr = useNarrationAudio(id, lang)
   const p = usePlayer()
@@ -67,12 +69,17 @@ export default function NarrationPage() {
     localStorage.setItem('jg.saved', JSON.stringify([...list]))
     setSaved(list.has(id))
   }
+  const toggleMotion = () => {
+    localStorage.setItem('jg.motion', motion ? 'off' : 'on')
+    setMotion(!motion)
+  }
   const pct = mine && p.duration ? (p.current / p.duration) * 100 : 0
   const bars = 56
 
   return (
     <div className="screen narration" data-testid="screen-narration">
       <Hero id={id} height={468}>
+        <SoundField playing={mine && p.playing} progress={pct / 100} enabled={motion} />
         <header className="topbar three">
           <button className="iconbtn light" onClick={() => nav(`/${location.search}`)} aria-label={en ? 'Back to list' : '返回目录'} data-testid="back">
             <Icon.back size={26} />
@@ -95,9 +102,15 @@ export default function NarrationPage() {
             </span>
             {t('sync', lang)}
           </span>
+          <div className="sheet-actions">
+          <button className={`motionbtn ${motion ? 'on' : ''}`} onClick={toggleMotion} aria-pressed={motion}
+            aria-label={en ? 'Sound-field animation while playing' : '播放时的声场动效'} data-testid="motion-toggle">
+            {en ? (motion ? 'Motion on' : 'Motion off') : motion ? '动效 开' : '动效 关'}
+          </button>
           <button className={`iconbtn ${saved ? 'saved' : ''}`} onClick={toggleSave} aria-pressed={saved} aria-label={en ? 'Bookmark this building' : '收藏这栋楼'} data-testid="bookmark">
             <Icon.bookmark size={24} />
           </button>
+          </div>
         </div>
         {err && <ErrorCard en={en} message={err} onRetry={loadScript} />}
         {!script && !err && <p className="muted">{t('loading', lang)}</p>}
