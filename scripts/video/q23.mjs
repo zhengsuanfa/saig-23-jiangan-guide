@@ -228,6 +228,8 @@ for (const port of [WEB_PORT, API_PORT]) {
   must(!busy, `端口 ${port} 空闲`);
 }
 for (const f of ['app.sqlite', 'app.sqlite-wal', 'app.sqlite-shm']) fs.rmSync(path.join(VAR_DIR, f), { force: true });
+// 演示栈自己的语音缓存也清掉：镜头里说“声音由豆包合成”，就要在本次录制里真的调用豆包（约 14 句），不拿上一轮的缓存充数
+fs.rmSync(path.join(VAR_DIR, 'files', 'tts-cache'), { recursive: true, force: true });
 fs.mkdirSync(path.join(VAR_DIR, 'run'), { recursive: true });
 const PY = path.join(ROOT, 'backend/.venv/bin/python');
 const NODE_BIN = path.join(os.homedir(), '.local/node/bin');
@@ -266,6 +268,11 @@ const wavRes = await fetch(API + narr.j.url);
 const wavBuf = Buffer.from(await wavRes.arrayBuffer());
 const sha = (await import('node:crypto')).createHash('sha256').update(wavBuf).digest('hex');
 must(wavBuf.length === narr.j.bytes && sha === narr.j.sha256 && wavBuf.slice(0, 4).toString() === 'RIFF', `讲解 WAV ${wavBuf.length} 字节，sha256 与接口一致`);
+{
+  const vt = ((await getJson(`${API}/api/v1/ready`)).j.checks.external || {}).volcengine_tts || {};
+  must(vt.state === 'real' && vt.calls_since_start > 0 && !vt.cache_hits_since_start,
+    `豆包语音合成本次真实调用 ${vt.calls_since_start} 次、缓存命中 ${vt.cache_hits_since_start || 0} 次，状态 ${vt.state}`);
+}
 // 从讲解开头截 7.5 秒原声，放进视频音轨（录屏本身不带页面声音）
 function wavClip(buf, secs) {
   const ch = buf.readUInt16LE(22), rate = buf.readUInt32LE(24), bits = buf.readUInt16LE(34);
