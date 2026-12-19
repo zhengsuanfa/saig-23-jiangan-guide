@@ -10,6 +10,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     server: { host: '127.0.0.1', port, strictPort: true, proxy: { '/api': { target, changeOrigin: false } } },
     preview: { host: '127.0.0.1', port, strictPort: true, proxy: { '/api': { target, changeOrigin: false } } },
-    build: { outDir: 'dist', sourcemap: true },
+    // VITE_STATIC_DEMO=1: the backend-less online demo (scripts/static_demo/build.sh), built without source maps
+    build: { outDir: 'dist', sourcemap: env.VITE_STATIC_DEMO !== '1' },
   }
 })

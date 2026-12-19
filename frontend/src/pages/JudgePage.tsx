@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ApiError, errorText, request } from '../api'
 import { Icon, Logo } from '../components/ui'
 import { useRecorder } from '../components/recorder'
+import { STATIC_DEMO } from '../staticDemo'
 
 // ---------- types ----------
 interface Overview {
@@ -455,7 +456,7 @@ export default function JudgePage() {
                 {m}
               </button>
             ))}
-            <a className="linkbtn" href="/api/v1/docs" target="_blank" rel="noreferrer">OpenAPI 文档</a>
+            <a className="linkbtn" href={STATIC_DEMO ? 'https://github.com/zhengsuanfa/saig-23-jiangan-guide/blob/feat/saig-23/docs/API.md' : '/api/v1/docs'} target="_blank" rel="noreferrer">OpenAPI 文档</a>
           </div>
         </div>
         <div className="jgrid">
@@ -484,6 +485,11 @@ export default function JudgePage() {
             <ul className="todo">{ov?.not_done.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
           <div className="jcard" data-testid="system-status">
+            {STATIC_DEMO && (
+              <p className="warn" data-testid="static-status-note">
+                线上静态演示版：下面的状态是从本地开发栈导出时的快照{ov && (ov as { exportedAt?: string }).exportedAt ? `（${(ov as { exportedAt?: string }).exportedAt}）` : ''}，不是实时状态；线上不调用模型、不连数据库。单题实测、批量重测、演示会话和导入都需本地运行。
+              </p>
+            )}
             <h3>当前系统状态 <StatusPill state={ov?.status.status || 'down'} /></h3>
             <table className="status">
               <tbody>

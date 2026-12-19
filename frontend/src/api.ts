@@ -1,4 +1,6 @@
 // Single configurable API client. All business rules live on the server; this file only transports.
+import { STATIC_DEMO, staticRequest } from './staticDemo'
+
 const BASE: string = (import.meta.env.VITE_API_BASE as string | undefined) ?? ''
 
 export class ApiError extends Error {
@@ -39,6 +41,8 @@ export function demoToken(): string | null {
 }
 
 export async function request<T>(path: string, o: ReqOpts = {}): Promise<T> {
+  // online static demo (VITE_STATIC_DEMO=1 only): replay exported snapshots, never reach a backend or a model
+  if (STATIC_DEMO) return staticRequest<T>(path, o)
   const method = o.method || 'GET'
   const retries = o.retries ?? (method === 'GET' ? 2 : 0)
   let attempt = 0
@@ -241,6 +245,7 @@ export const api = {
 
 export function errorText(e: unknown, en: boolean): string {
   if (e instanceof ApiError) {
+    if (e.code === 'STATIC_DEMO_UNAVAILABLE') return e.message.split(' / ')[en ? 1 : 0]
     if (e.code === 'NETWORK') return en ? 'Network error — the service could not be reached. This is not “no information”.' : '网络故障：无法连接服务（这不是“暂无确切资料”）。'
     if (e.code === 'TIMEOUT') return en ? 'The request timed out.' : '请求超时。'
     if (e.code === 'CANCELED') return en ? 'Canceled.' : '已取消。'

@@ -6,6 +6,7 @@ import { player, usePlayer } from '../audio'
 import { Bars, CitationChip, ErrorCard, Icon, LangToggle, Logo, Markers, buildingName, t, useLang } from '../components/ui'
 import { Hero, useBuildings, useNarrationAudio, voiceSource } from '../components/shared'
 import { useRecorder } from '../components/recorder'
+import { STATIC_DEMO, staticIndex, type StaticAnswerEntry } from '../staticDemo'
 
 interface Turn {
   key: string
@@ -40,7 +41,15 @@ export default function AskPage() {
   const { items } = useBuildings()
   const b = items.find((x) => x.id === id)
   const [turns, setTurns] = useState<Turn[]>(loadTurns)
-  const [mode, setMode] = useState<'voice' | 'keyboard'>(() => (localStorage.getItem('jg.input') as 'voice' | 'keyboard') || 'voice')
+  const [mode, setMode] = useState<'voice' | 'keyboard'>(() => (STATIC_DEMO ? 'keyboard' : (localStorage.getItem('jg.input') as 'voice' | 'keyboard') || 'voice'))
+  // online static demo only: the preset questions whose frozen real answers can be replayed for this building
+  const [presets, setPresets] = useState<StaticAnswerEntry[]>([])
+  useEffect(() => {
+    if (!STATIC_DEMO) return
+    staticIndex()
+      .then((ix) => setPresets(ix.answers.filter((a) => a.buildingId === id)))
+      .catch(() => setPresets([]))
+  }, [id])
   const [text, setText] = useState('')
   const [draft, setDraft] = useState<(Transcript & { ms: number }) | null>(null)
   const [asrBusy, setAsrBusy] = useState(false)
@@ -348,6 +357,16 @@ export default function AskPage() {
             </div>
           ))}
         </div>
+        {STATIC_DEMO && presets.length > 0 && !draft && (
+          <div className="static-presets" data-testid="static-presets">
+            <p>{en ? 'Online demo: tap a preset question to replay its frozen real answer (benchmark run). Free questions need the local backend.' : '演示版：点预置问题，回放它的真实冻结回答（基准实测）；自由提问需本地运行。'}</p>
+            {presets.map((s) => (
+              <button key={s.caseId} className="suggchip" onClick={() => ask(s.question)} data-testid="static-preset">
+                <Icon.chat size={18} /> {s.question}
+              </button>
+            ))}
+          </div>
+        )}
         {suggestions.length > 0 && !draft && (
           <div className="sugg" data-testid="suggestions">
             {suggestions.map((s) => (
@@ -415,7 +434,7 @@ export default function AskPage() {
           </div>
         )}
         <div className="inputbar">
-          <button className="round big" onClick={() => setMode(mode === 'voice' ? 'keyboard' : 'voice')} aria-label={mode === 'voice' ? (en ? 'Switch to keyboard' : '切换到键盘输入') : en ? 'Switch to voice' : '切换到语音输入'} data-testid="mode-toggle">
+          <button className="round big" onClick={() => (STATIC_DEMO ? setNotice(en ? 'Not available in the online demo: recording and speech recognition need the local backend (see README).' : '演示版不可用：录音和语音识别需本地运行（见 README）。') : setMode(mode === 'voice' ? 'keyboard' : 'voice'))} aria-label={mode === 'voice' ? (en ? 'Switch to keyboard' : '切换到键盘输入') : en ? 'Switch to voice' : '切换到语音输入'} data-testid="mode-toggle">
             {mode === 'voice' ? <Icon.keyboard size={26} /> : <Icon.mic size={26} />}
           </button>
           {mode === 'voice' ? (

@@ -1983,3 +1983,35 @@ a {
     opacity: 0.55;
   }
 }
+
+/* ---------------- online static demo (VITE_STATIC_DEMO=1 builds only) ---------------- */
+.static-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #3b2418;
+  color: #fff4e8;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 7px 14px;
+  text-align: center;
+}
+.static-banner a {
+  color: #ffd2b0;
+  text-decoration: underline;
+}
+.static-presets {
+  margin: 6px 16px 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.static-presets p {
+  margin: 0 0 2px;
+  font-size: 12.5px;
+  color: var(--muted, #7a6a5d);
+}

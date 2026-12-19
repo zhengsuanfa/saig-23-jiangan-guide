@@ -9,6 +9,19 @@ import JudgePage from './pages/JudgePage'
 import { BuildingsProvider } from './components/shared'
 import { LangProvider } from './components/ui'
 import { player } from './audio'
+import { README_URL, STATIC_DEMO } from './staticDemo'
+
+function StaticBanner() {
+  return (
+    <div className="static-banner" role="note" data-testid="static-banner">
+      线上为静态演示版：数据为预置演示数据，不调用模型，完整功能需本地运行（
+      <a href={README_URL} target="_blank" rel="noreferrer">
+        见 README
+      </a>
+      ）
+    </div>
+  )
+}
 
 function NotFound() {
   return (
@@ -31,6 +44,7 @@ export default function App() {
     <LangProvider>
       <BuildingsProvider>
         <div className={isJudge ? 'judge-root' : 'app-root'}>
+          {STATIC_DEMO && <StaticBanner />}
           <main className={isJudge ? '' : 'phone'}>
             <Routes>
               <Route path="/" element={<Catalog />} />

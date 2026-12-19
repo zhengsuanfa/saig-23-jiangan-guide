@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { api, ApiError, errorText } from '../api'
+import { STATIC_DEMO } from '../staticDemo'
 import type { AudioMeta, BuildingSummary } from '../api'
 import { player } from '../audio'
 import { t, useLang } from './ui'
@@ -104,6 +105,8 @@ const FALLBACK_REASON: Record<string, [string, string]> = {
   bad_response: ['返回异常', 'bad response'],
 }
 export function voiceSource(m: AudioMeta, en: boolean): string {
+  // online static demo: the file was synthesised beforehand by the local backend, nothing is called while it plays
+  if (STATIC_DEMO) return en ? `Voice: AI speech synthesis (${m.engine === 'doubao' ? 'Doubao' : m.engine}), pre-generated audio` : `语音：AI 合成语音（${m.engine === 'doubao' ? '豆包' : m.engine}，预先生成的音频）`
   if (m.engine === 'doubao') return en ? 'Voice: Doubao TTS (cloud)' : '语音：豆包语音合成（云端）'
   if (m.fallbackFrom === 'doubao') {
     const r = FALLBACK_REASON[m.fallbackReason?.category || ''] || ['未知原因', 'unknown reason']

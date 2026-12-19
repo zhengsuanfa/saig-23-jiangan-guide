@@ -24,3 +24,6 @@ evidence/raw/
 
 # demo videos (large binaries, never committed)
 提交视频/
+
+# Netlify CLI state (online static demo is uploaded from var/static-demo, never committed)
+.netlify/
