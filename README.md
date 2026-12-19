@@ -128,7 +128,7 @@ python3 scripts/score_blind.py --frozen evidence/blind2/blind-frozen.json --key 
 |---|---|---|
 | 录音 | 浏览器 MediaRecorder：按住说话，或点一下开始、再点一下结束 | 第一次使用会说明用途与保存方式；不支持或被拒时自动切到键盘 |
 | 识别 ASR | 本机 faster-whisper `small`（CTranslate2 int8，CPU） | 服务端适配器 `backend/app/speech.py`；识别稿可修改后再发送 |
-| 合成 TTS | macOS `say`（Tingting 中文 / Samantha 英文）生成 WAV | 带分段时间，用于文字同步 |
+| 合成 TTS | 豆包语音合成（火山引擎 doubao-seed-tts-3.0，云端）；或 macOS `say`（Tingting 中文 / Samantha 英文，本机）。由 `TTS_ENGINE` 选择，豆包失败时自动用本机语音并在播放处标明 | 逐句合成后拼成一个 WAV，带分段时间，用于文字同步 |
 | 播放 | 全局只有一个播放器 | 暂停、±15 秒、0.75–1.5× 语速、进度条；切楼或离开页面就停止，不会叠音 |
 
 **隐私与保存：**
@@ -142,13 +142,59 @@ python3 scripts/score_blind.py --frozen evidence/blind2/blind-frozen.json --key 
 | 能力 | 提供方 | 环境变量 | 当前状态 | 说明 |
 |---|---|---|---|---|
 | ASR | faster-whisper（本机，开源） | `ASR_ENGINE`、`ASR_MODEL` | **真实，本机运行** | 免费，无需账号 |
-| TTS | macOS `say`（本机） | `TTS_ENGINE`、`TTS_VOICE_ZH`、`TTS_VOICE_EN` | **真实，本机运行** | 免费 |
+| TTS（本机） | macOS `say` | `TTS_ENGINE`、`TTS_VOICE_ZH`、`TTS_VOICE_EN` | **真实，本机运行**；离线和降级路径 | 免费 |
 | 大模型网关 | SAIG 网关（OpenAI 兼容 `/chat/completions`） | `SAIG_BASE_URL`、`SAIG_API_KEY`、`SAIG_MODEL` 及调参变量（见下文） | **真实可用**（本机 `.env` 已配置，2026-12-19 实测） | 付费；用户已授权本题接入 |
-| 云端 TTS | 火山引擎 | `VOLC_TTS_API_KEY`、`VOLC_TTS_APP_ID` | **本版本不接入、不调用**。只报告变量是否存在：存在时状态为“已配置·未接入”，否则为“未配置”。朗读始终用本机 TTS | 付费，需另行授权 |
+| TTS（云端） | 豆包语音合成（火山引擎） | `VOLC_TTS_API_KEY` 及可选变量（见下文） | **真实可用**（本机 `.env` 已配置，2026-12-19 实测） | 按字数计费；用户已授权本题接入 |
+| ASR（云端） | 豆包录音文件识别极速版 | 同一个 `VOLC_TTS_API_KEY` | **未接入**：2026-12-19 用同一 Key 实测 1 次，返回 403 `45000030 requested resource not granted`（资源 `volc.bigasr.auc_turbo` 未开通）。识别继续用本机 faster-whisper | 开通需在火山引擎控制台操作，属付费资源 |
 
 - `/ready` 和评委页如实显示每个外部服务的状态：真实可用 / 已配置未验证 / 上游故障 / 未配置 / 测试环境停用。
-- 测试桩只出现在 `backend/tests/test_failures.py`，用于注入故障；业务代码里没有桩，也不会在服务缺失时返回演示结果。
+- 测试桩只出现在测试文件里（`test_failures.py` 注入故障，`test_llm.py`、`test_volc.py` 用假的网关）；业务代码里没有桩，也不会在服务缺失时返回演示结果。
 - 密钥只放在被 gitignore 的 `.env` 里，不会进入前端、日志或报告。
+
+## 豆包语音合成接入
+
+**改动的文件**
+- 新增：
+  - `backend/app/volc_tts.py`：豆包 TTS 服务端适配器，唯一和豆包通信的地方；
+  - `backend/migrations/0004_tts_calls.sql`：`tts_calls` 调用记录表（不存 Key，文本只记哈希和长度）；
+  - 测试 `backend/tests/test_volc.py`（V01–V10，假的豆包接口，只在测试进程内）和 `backend/tests/test_volc_real.py`（VR01–VR02，真实调用）；
+  - 探测脚本 `scripts/volc_probe.py`；浏览器取证 `frontend/tools/doubao-evidence.mjs`。
+- 修改：
+  - 后端 `speech.py`（引擎选择、逐句合成拼接、回落）、`main_services.py`（按实际引擎缓存）、`main.py`（`/ready`）、`config.py`；
+  - 前端 `NarrationPage.tsx`、`AskPage.tsx`、`shared.tsx`、`JudgePage.tsx`、`ui.tsx`、`styles.css`；
+  - `scripts/test-real.sh`、`.env.example`。
+
+**怎样切换豆包和本机 say**
+- `TTS_ENGINE=auto`（默认）：配置了 `VOLC_TTS_API_KEY` 就用豆包，否则用本机 say。
+- `TTS_ENGINE=doubao`：要求用豆包；没配置 Key 时用本机 say，`/ready` 写明原因。
+- `TTS_ENGINE=macos_say`：只用本机 say，不调用豆包。
+- 改 `.env` 后重启 `./scripts/start.sh`。也可以临时覆盖：`TTS_ENGINE=doubao ./scripts/start.sh`。
+- 本机 `.env` 现为 `TTS_ENGINE=auto`（主控 2026-12-19 改；旧版 `.env.example` 默认是 `macos_say`）。重启后 `/ready` 的 `checks.tts.engine` 为 `doubao`，评委页“语音合成”一行显示“豆包语音合成（云端）”。
+
+**怎样调用**
+- 前端只调用本服务：`POST /api/v1/speech/synthesize`（讲解 `kind=narration`、回答 `kind=answer`、任意文本 `kind=text`），返回音频的 `engine`（`doubao` / `macos_say`）、`mode`（`real-cloud` / `real-local`）、`sha256`、分段时间；`GET /api/v1/audio/:id` 返回真实 WAV 字节，带 `X-Content-SHA256`。
+- 讲解和回答都逐句请求豆包（PCM 24 kHz），拼成一个 WAV，所以同步文字、暂停、±15 秒、语速、切楼停止、不叠音都和本机语音一样。
+- 豆包失败时，同一段文字改用本机语音，返回 `fallbackFrom: "doubao"` 和 `fallbackReason.category`；页面上写“语音：本机语音（豆包语音暂不可用：原因）”。回落录音按本机语音的缓存键存放，下次仍会先试豆包。
+- 请求体：`{"text", "model_id": "doubao-seed-tts-3.0", "output_format": {"format": "pcm", "sample_rate": 24000}, "enable_inline_tag": false}`，语速不是 1 时加 `voice_settings.speed`。`enable_inline_tag=false`，方括号按字面处理；出处角标 `[n]` 在送去合成前已经去掉。
+
+**容错与计费控制**
+- 单次超时、每句总预算、并发上限（默认 4）、每分钟限流（默认 120）都可配置。
+- 401/403 不重试；429 和 `rate_limit_error` 按 Retry-After 有限重试；5xx、超时、网络错误有限退避重试（默认最多 2 次）；参数错误不重试。
+- 每句按“模型 + 音色 + 语速 + 采样率 + 文本”缓存在 `var/<环境>/files/tts-cache/`（默认 7 天，`VOLC_TTS_CACHE_DAYS`），同一句话不会重复计费；整段音频另有 24 小时缓存。
+- 测试环境默认停用豆包（`VOLC_IN_TESTS=1` 只在 `test-real.sh` 里设置），`test-all.sh` 不产生付费调用。
+- 管理员预热 `POST /api/v1/admin/prewarm` 会合成全部 10 栋中英讲解；用豆包时会按字数计费，只在需要时手动触发。
+
+**环境变量（只列名字）**
+- 必填：`VOLC_TTS_API_KEY`（新版控制台的单个 API Key，不需要 `VOLC_TTS_APP_ID`）。
+- 可选：`VOLC_TTS_BASE_URL`、`VOLC_TTS_MODEL`、`VOLC_TTS_VOICE`、`VOLC_TTS_VOICE_EN`、`VOLC_TTS_SAMPLE_RATE`、`VOLC_TTS_SPEED`、`VOLC_TTS_TIMEOUT_S`、`VOLC_TTS_BUDGET_S`、`VOLC_TTS_MAX_RETRIES`、`VOLC_TTS_MAX_CONCURRENCY`、`VOLC_TTS_RATE_LIMIT_PER_MIN`、`VOLC_TTS_CACHE_DAYS`、`VOLC_TTS_DISABLED`。
+
+**真实测试结果（2026-12-19，doubao-seed-tts-3.0）**
+- 探测（`scripts/volc_probe.py`，`evidence/volc/probe.json`）：TTS 以 PCM 格式返回 HTTP 200 和 105 KB 原始音频；ASR 极速版返回 403 资源未开通。
+- 浏览器 → 本服务 → 豆包 → 播放（`evidence/volc/browser-evidence.json` 和两张截图）：
+  - 景明大楼中文讲解 24 句由豆包合成，WAV 230 秒，下载字节的 sha256 与接口一致；播放、暂停（时间不走）、快进 15 秒都正常；页面标明“语音：豆包语音合成（云端）”。
+  - 英文回答 3 句由豆包英文音色合成并播放。
+  - 本次启动共 27 次请求，0 失败，浏览器报错 0。
+- `test-real.sh` 的豆包用例见 `evidence/test-runs/SUMMARY.md`。
 
 ## SAIG 大模型接入
 
@@ -234,6 +280,23 @@ three.js 的包体变化（生产构建）：
 - 按需加载的 `three-lite` 分包 517,426 字节，gzip 后 127,212，只在讲解页下载。
 
 细节见 [evidence/motion/README.md](evidence/motion/README.md)。
+
+## 已知风险与未做事项（2026-12-19）
+
+- **SAIG 路径耗时。** 单题中位数 7–10 秒，最长约 24 秒（每题预算）。超时会回到规则路径，并在 `generation.path` 标明 `rule_fallback`。
+- **豆包讲解首次出声慢。** 一段讲解要逐句合成全部 24 句左右，首次约 15–25 秒才能出声，之后命中缓存即时播放。整段 WAV 约 0.05 MB/秒（230 秒约 11 MB），仅限本机运行。
+- **豆包 ASR 未接入。** 同一 Key 未开通识别资源（403），识别用本机 faster-whisper。
+- **资料冲突与缺口。**
+  - 德明饭店的建成年份（1910/1914/1919）和层数（3/5）在不同资料中说法不一，问到时如实列出各说法，按“暂无确切资料”处理。
+  - 赞育药房、电话局、天主堂的设计者仍没有可核验的资料。
+- **依赖审计（只读，未升级）。**
+  - `npm audit`：4 项，均有修复版本。
+    - `vite` 严重：开发服务器路径穿越，以及 Windows 下 launch-editor 的问题；
+    - `esbuild` 中等：开发服务器可被任意网站请求；
+    - `react-router` 高：`<Link>`/`useNavigate` 反斜杠开放重定向、SSR 反序列化（本应用无 SSR，导航目标都是站内固定路径）；
+    - `react-router-dom` 中等：随 react-router。
+  - 前两项只影响开发服务器（本项目只绑定 127.0.0.1）。升级需要重新回归，本轮未做。
+  - `pip-audit` 本机未安装，按要求不安装，未审计 Python 依赖。Python 版本保持 3.9（主控决定不升级）。
 
 ## 目录
 

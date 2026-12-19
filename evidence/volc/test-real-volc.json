@@ -1,0 +1,20 @@
+{
+ "provider": "Doubao TTS (Volcengine), doubao-seed-tts-3.0",
+ "tests": [
+  {
+   "name": "test_VR01_chinese_sentence",
+   "result": "passed"
+  },
+  {
+   "name": "test_VR02_english_sentence",
+   "result": "passed"
+  }
+ ],
+ "tts_requests": 2,
+ "per_test": [
+  "lang=zh seconds=5.0 voice=multi_female_kefunvsheng_v3_uranus_bigtts",
+  "lang=en seconds=4.0 voice=multi_female_sarah_v3_uranus_bigtts"
+ ],
+ "asr": "not called: on 2026-12-19 the same key was refused the flash ASR resource (403 45000030), see evidence/volc/probe.json",
+ "exit": 0
+}

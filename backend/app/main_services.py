@@ -74,7 +74,7 @@ def _cache_key(engine: str, voice: str, texts) -> str:
     return hashlib.sha256(json.dumps([engine, voice, list(texts)], ensure_ascii=False).encode()).hexdigest()
 
 
-def _store_audio(conn, kind: str, lang: str, voice: str, key: str, wav: bytes, bounds, filename: str) -> dict:
+def _store_audio(conn, kind: str, lang: str, voice: str, key: str, wav: bytes, bounds, filename: str, engine: str = "macos_say") -> dict:
     s = get_settings()
     aid = new_id("aud")
     d = s.files_dir / "audio"
@@ -88,7 +88,7 @@ def _store_audio(conn, kind: str, lang: str, voice: str, key: str, wav: bytes, b
     segments = [{"index": i, "startMs": a, "endMs": b} for i, (a, b) in enumerate(bounds)]
     conn.execute("INSERT INTO audio(id, kind, lang, engine, voice, cache_key, path, filename, mime, bytes, sha256, duration_ms, segments_json, created_at, expires_at)"
                  " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                 (aid, kind, lang, "macos_say", voice, key, str(path), filename, "audio/wav", len(wav), digest, duration,
+                 (aid, kind, lang, engine, voice, key, str(path), filename, "audio/wav", len(wav), digest, duration,
                   json.dumps(segments), now_iso(), now_iso(s.audio_ttl_hours * 3600)))
     return audio_view(conn.execute("SELECT * FROM audio WHERE id=?", (aid,)).fetchone(), cached=False)
 
@@ -96,7 +96,8 @@ def _store_audio(conn, kind: str, lang: str, voice: str, key: str, wav: bytes, b
 def audio_view(row, cached: bool) -> dict:
     return {"audioId": row["id"], "url": f"/api/v1/audio/{row['id']}", "mime": row["mime"], "bytes": row["bytes"], "sha256": row["sha256"],
             "durationMs": row["duration_ms"], "segments": json.loads(row["segments_json"] or "[]"), "engine": row["engine"], "voice": row["voice"],
-            "language": row["lang"], "filename": row["filename"], "expiresAt": row["expires_at"], "cached": cached, "mode": "real-local"}
+            "language": row["lang"], "filename": row["filename"], "expiresAt": row["expires_at"], "cached": cached,
+            "mode": "real-cloud" if row["engine"] == "doubao" else "real-local"}
 
 
 def _cached(conn, key: str) -> Optional[dict]:
@@ -107,19 +108,32 @@ def _cached(conn, key: str) -> Optional[dict]:
 
 
 def synthesize_texts(conn, kind: str, lang: str, texts, filename: str) -> dict:
-    s = get_settings()
     st = speech.tts_status()
     if st["state"] != "ready":
         raise ApiError(503, "SERVICE_UNAVAILABLE", "语音合成未配置或不可用 / TTS not configured", {"tts": st})
-    voice = s.tts_voice_zh if lang == "zh" else s.tts_voice_en
     spoken = [speech.speakable(t, lang) for t in texts]
     spoken = [t for t in spoken if t] or ["。"]
-    key = _cache_key("macos_say", voice, spoken)
-    hit = _cached(conn, key)
+    engine = speech.selected_engine()
+    hit = _cached(conn, _engine_key(engine, lang, spoken))
     if hit:
         return hit
-    wav, bounds, voice = speech.synthesize_segments(spoken, lang)
-    return _store_audio(conn, kind, lang, voice, key, wav, bounds, filename)
+    out = speech.synthesize_segments(spoken, lang)
+    # stored under the key of the engine that actually spoke: a fallback recording never stands in for Doubao later
+    res = _store_audio(conn, kind, lang, out["voice"], _engine_key(out["engine"], lang, spoken), out["wav"], out["bounds"], filename,
+                       engine=out["engine"])
+    for k in ("fallbackFrom", "fallbackReason", "doubao"):
+        if k in out:
+            res[k] = out[k]
+    return res
+
+
+def _engine_key(engine: str, lang: str, spoken) -> str:
+    s = get_settings()
+    if engine == "doubao":
+        from . import volc_tts
+        cfg = volc_tts.load_config()
+        return _cache_key(f"doubao:{cfg.model}:{cfg.speed}:{cfg.sample_rate}", cfg.voice(lang), spoken)
+    return _cache_key("macos_say", s.tts_voice_zh if lang == "zh" else s.tts_voice_en, spoken)
 
 
 def synthesize_narration(conn, bid: str, lang: str) -> dict:
@@ -146,4 +160,7 @@ def cleanup_files(conn) -> dict:
             if p.is_file() and time.time() - p.stat().st_mtime > 600:
                 p.unlink()
                 tmp_removed += 1
-    return {"expired_audio_removed": removed, "temp_files_removed": tmp_removed}
+    from . import volc_tts
+    days = float(os.environ.get("VOLC_TTS_CACHE_DAYS", "7"))
+    return {"expired_audio_removed": removed, "temp_files_removed": tmp_removed,
+            "tts_cache_removed": volc_tts.cleanup_cache(days * 86400)}

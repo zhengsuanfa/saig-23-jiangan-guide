@@ -1,0 +1,40 @@
+{
+ "runs": [
+  {
+   "at": "2026-12-19T13:02:02+0800",
+   "paidCalls": 2,
+   "results": [
+    {
+     "call": "tts",
+     "requested_format": "pcm",
+     "voice": "multi_female_kefunvsheng_v3_uranus_bigtts",
+     "http": 200,
+     "requestId": "2f4cc552110c4acc8c4b58f7c502a322",
+     "latencyMs": 1357,
+     "events": [
+      "audio",
+      "final",
+      "ready"
+     ],
+     "audioBytes": 105516,
+     "head_hex": "00000000",
+     "looks_like": "raw (headerless)"
+    },
+    {
+     "call": "asr",
+     "endpoint": "POST https://openspeech.bytedance.com/api/v3/auc/bigmodel/recognize/flash",
+     "resourceId": "volc.bigasr.auc_turbo",
+     "input": "macOS say Tingting, 16 kHz WAV, '巴公房子是哪一年建成的？'",
+     "inputBytes": 86576,
+     "http": 403,
+     "requestId": "96955fad-bed8-4ad0-918b-51df7ca4eca6",
+     "apiStatus": "45000030",
+     "apiMessage": "[resource_id=volc.bigasr.auc_turbo] requested resource not granted",
+     "latencyMs": 263,
+     "text": "",
+     "error": "{\"header\":{\"reqid\":\"96955fad-bed8-4ad0-918b-51df7ca4eca6\",\"code\":45000030,\"message\":\"[resource_id=volc.bigasr.auc_turbo] requested resource not granted\"}}"
+    }
+   ]
+  }
+ ]
+}

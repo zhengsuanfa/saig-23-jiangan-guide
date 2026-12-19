@@ -5,7 +5,7 @@ import type { Narration } from '../api'
 import { fmt, player, usePlayer } from '../audio'
 import SoundField from '../components/SoundField'
 import { CitationChip, ErrorCard, Icon, LangToggle, Logo, Markers, buildingName, t, useLang } from '../components/ui'
-import { Hero, useBuildings, useNarrationAudio } from '../components/shared'
+import { Hero, useBuildings, useNarrationAudio, voiceSource } from '../components/shared'
 
 const RATES = [0.75, 1, 1.25, 1.5]
 
@@ -181,6 +181,11 @@ export default function NarrationPage() {
               {t('cancel', lang)}
             </button>
           </div>
+        )}
+        {narr.meta && !narr.loading && (
+          <p className={`voice-src ${narr.meta.fallbackFrom ? 'warn' : ''}`} data-testid="audio-engine">
+            {voiceSource(narr.meta, en)}
+          </p>
         )}
         {narr.error && <ErrorCard en={en} message={narr.error} onRetry={() => narr.start(true)} />}
         {p.error && mine && <ErrorCard en={en} message={(en ? 'Audio could not play: ' : '音频无法播放：') + p.error} />}

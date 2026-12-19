@@ -118,8 +118,16 @@ function StatusPill({ state }: { state: string }) {
   return <span className={`pill ${cls}`}>{label[state] || state}</span>
 }
 
-const EXT_NAME: Record<string, string> = { saig_llm_gateway: 'SAIG 大模型', volcengine_tts: '火山 TTS' }
-const EXT_NOTE: Record<string, string> = { volcengine_tts: '本版本不接入，朗读用本机 TTS' }
+const EXT_NAME: Record<string, string> = { saig_llm_gateway: 'SAIG 大模型', volcengine_tts: '豆包 TTS', volcengine_asr: '豆包 ASR' }
+const EXT_NOTE: Record<string, string> = { volcengine_tts: '失败时回落本机语音并在播放处标明' }
+
+function ttsText(t: Record<string, unknown> | undefined): string {
+  if (!t) return ''
+  const fb = t.fallback as { state?: string } | undefined
+  if (t.engine === 'doubao') return `豆包语音合成（云端，${String(t.model || '')}）· ${String(t.doubaoLabel || '')} · 回落：本机 say ${fb?.state === 'ready' ? '就绪' : '不可用'}`
+  const why = t.doubao as { label?: string; detail?: string } | undefined
+  return `本机 say · ${String(t.mode || '')}` + (why ? ` · 豆包${why.label || ''}${why.detail ? `（${why.detail}）` : ''}` : '')
+}
 
 type ExtState = { state: string; label?: string; detail?: string; model?: string; last_error?: string | null; calls_since_start?: number }
 type ProbeOut = { ok: boolean; reply?: string; model?: string; latencyMs?: number; requestId?: string; upstreamId?: string | null; error?: string }
@@ -483,7 +491,7 @@ export default function JudgePage() {
                 <tr><td>数据库</td><td><StatusPill state={String(checks.database?.state || 'down')} /> {String(checks.database?.engine || '')} · {String(checks.database?.schema || '')}</td></tr>
                 <tr><td>知识库</td><td><StatusPill state={String(checks.knowledge?.state || 'down')} /> {String(checks.knowledge?.buildings ?? '')} 栋 · {String(checks.knowledge?.facts ?? '')} 条事实 · {String(checks.knowledge?.sources ?? '')} 个来源 · 在线核验 {String(checks.knowledge?.evidence_verified_online ?? '')}/{String(checks.knowledge?.evidence ?? '')}</td></tr>
                 <tr><td>语音识别</td><td><StatusPill state={String(checks.asr?.state || 'down')} /> {String(checks.asr?.engine || '')} · {String(checks.asr?.model || '')} · {String(checks.asr?.mode || '')}</td></tr>
-                <tr><td>语音合成</td><td><StatusPill state={String(checks.tts?.state || 'down')} /> {String(checks.tts?.engine || '')} · {String(checks.tts?.mode || '')}</td></tr>
+                <tr data-testid="tts-row"><td>语音合成</td><td><StatusPill state={String(checks.tts?.state || 'down')} /> {ttsText(checks.tts as Record<string, unknown> | undefined)}</td></tr>
                 <tr><td>回答生成</td><td><StatusPill state={String(checks.generation?.state || 'ok')} /> {String(checks.generation?.mode || '')} {String(checks.generation?.detail || '')}</td></tr>
                 <tr><td>后台任务</td><td><StatusPill state={String(checks.worker?.state || 'down')} /> {String(checks.worker?.detail || checks.worker?.last_heartbeat || '')}</td></tr>
                 {Object.entries((checks.external as Record<string, ExtState> | undefined) || {}).map(([k, v]) => (

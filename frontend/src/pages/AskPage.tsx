@@ -4,7 +4,7 @@ import { api, ApiError, errorText } from '../api'
 import type { Answer, Transcript } from '../api'
 import { player, usePlayer } from '../audio'
 import { Bars, CitationChip, ErrorCard, Icon, LangToggle, Logo, Markers, buildingName, t, useLang } from '../components/ui'
-import { Hero, useBuildings, useNarrationAudio } from '../components/shared'
+import { Hero, useBuildings, useNarrationAudio, voiceSource } from '../components/shared'
 import { useRecorder } from '../components/recorder'
 
 interface Turn {
@@ -46,6 +46,7 @@ export default function AskPage() {
   const [asrBusy, setAsrBusy] = useState(false)
   const [asrErr, setAsrErr] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  const [answerVoice, setAnswerVoice] = useState<Record<string, { text: string; warn: boolean }>>({})
   const [consent, setConsent] = useState(false)
   const [history, setHistory] = useState<null | { question: string; answer: string; status: string }[]>(null)
   const [toggleMode, setToggleMode] = useState(false)
@@ -158,6 +159,7 @@ export default function AskPage() {
     try {
       player.setLoading(owner, true)
       const m = await api.synthesize({ kind: 'answer', turn_id: a.turnId, lang: a.language }, conv?.token)
+      setAnswerVoice((v) => ({ ...v, [a.turnId]: { text: voiceSource(m, en), warn: !!m.fallbackFrom } }))
       const blob = await api.audioBlob(m.url)
       await player.load(owner, blob, true)
     } catch (e) {
@@ -326,7 +328,7 @@ export default function AskPage() {
                   <ErrorCard en={en} message={tu.error} onRetry={() => ask(tu.question, { inputMode: tu.inputMode, transcriptId: tu.transcriptId, voiceMs: tu.voiceMs, focusBuildingId: tu.focus, retryKey: tu.key })} />
                 </div>
               )}
-              {tu.answer && <AnswerCard a={tu.answer} question={tu.question} en={en} from={from(tu.key)} onPlay={() => playAnswer(tu.answer!)} playing={p.owner === `answer:${tu.answer.turnId}` && p.playing} loading={p.owner === `answer:${tu.answer.turnId}` && p.loading} onAsk={(q, focus) => ask(q, { focusBuildingId: focus })} />}
+              {tu.answer && <AnswerCard a={tu.answer} question={tu.question} en={en} from={from(tu.key)} onPlay={() => playAnswer(tu.answer!)} voice={answerVoice[tu.answer.turnId]} playing={p.owner === `answer:${tu.answer.turnId}` && p.playing} loading={p.owner === `answer:${tu.answer.turnId}` && p.loading} onAsk={(q, focus) => ask(q, { focusBuildingId: focus })} />}
             </div>
           ))}
         </div>
@@ -441,12 +443,17 @@ export default function AskPage() {
   )
 }
 
-function AnswerCard({ a, question, en, from, onPlay, playing, loading, onAsk }: { a: Answer; question: string; en: boolean; from: string; onPlay: () => void; playing: boolean; loading: boolean; onAsk: (q: string, focus?: string) => void }) {
+function AnswerCard({ a, question, en, from, onPlay, voice, playing, loading, onAsk }: { a: Answer; question: string; en: boolean; from: string; onPlay: () => void; voice?: { text: string; warn: boolean }; playing: boolean; loading: boolean; onAsk: (q: string, focus?: string) => void }) {
   const playBtn = (
     <button className="miniplay" onClick={onPlay} aria-label={playing ? (en ? 'Pause answer audio' : '暂停朗读') : en ? 'Read the answer aloud' : '朗读回答'} data-testid="answer-play">
       {loading ? <span className="spinner sm" /> : playing ? <Icon.pause size={18} /> : <Icon.play size={18} />}
     </button>
   )
+  const voiceLine = voice ? (
+    <p className={`voice-src ${voice.warn ? 'warn' : ''}`} data-testid="answer-voice">
+      {voice.text}
+    </p>
+  ) : null
   const factClaims = a.claims
   if (a.status === 'unknown') {
     const [head, ...rest] = factClaims
@@ -458,6 +465,7 @@ function AnswerCard({ a, question, en, from, onPlay, playing, loading, onAsk }: 
             <h3>{head?.text.replace(/[。.]$/, '') || (en ? 'No reliable information' : '暂无确切资料')}</h3>
             {playBtn}
           </div>
+          {voiceLine}
           <div className="unk-body">
             {rest.map((c) => (
               <p key={c.id} className={c.kind}>{c.text}<Markers ids={c.citationIds} /></p>
@@ -513,6 +521,7 @@ function AnswerCard({ a, question, en, from, onPlay, playing, loading, onAsk }: 
           <div className="chips">{a.citations.map((c) => <CitationChip key={c.id} c={c} from={from} compact />)}</div>
           {a.status !== 'clarify' && playBtn}
         </div>
+        {voiceLine}
       </div>
     </div>
   )

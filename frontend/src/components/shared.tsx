@@ -95,3 +95,19 @@ export function useNarrationAudio(buildingId: string | null, lang: 'zh' | 'en') 
   }, [owner])
   return { meta, loading, error, start, cancel, owner }
 }
+
+// ---------- which voice spoke (Doubao cloud TTS, or the local voice, and why when Doubao was not used) ----------
+const FALLBACK_REASON: Record<string, [string, string]> = {
+  auth: ['鉴权失败', 'authentication failed'], forbidden: ['无权限', 'not permitted'], rate_limited: ['服务限流', 'rate limited'],
+  rate_limited_local: ['本服务限流', 'local rate limit'], busy: ['请求繁忙', 'busy'], timeout: ['超时', 'timed out'],
+  network: ['网络故障', 'network error'], upstream: ['上游故障', 'upstream error'], bad_request: ['请求被拒', 'request rejected'],
+  bad_response: ['返回异常', 'bad response'],
+}
+export function voiceSource(m: AudioMeta, en: boolean): string {
+  if (m.engine === 'doubao') return en ? 'Voice: Doubao TTS (cloud)' : '语音：豆包语音合成（云端）'
+  if (m.fallbackFrom === 'doubao') {
+    const r = FALLBACK_REASON[m.fallbackReason?.category || ''] || ['未知原因', 'unknown reason']
+    return en ? `Voice: on-device (Doubao TTS unavailable: ${r[1]})` : `语音：本机语音（豆包语音暂不可用：${r[0]}）`
+  }
+  return en ? 'Voice: on-device TTS' : '语音：本机语音合成'
+}

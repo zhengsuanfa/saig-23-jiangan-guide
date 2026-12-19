@@ -187,6 +187,9 @@ export interface AudioMeta {
   engine: string
   voice: string
   cached: boolean
+  mode?: string
+  fallbackFrom?: string
+  fallbackReason?: { category: string; status?: number | null }
 }
 export interface Transcript {
   transcriptId: string

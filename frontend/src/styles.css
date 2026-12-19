@@ -566,6 +566,15 @@ a {
     transform: rotate(360deg);
   }
 }
+.voice-src {
+  font-size: 12px;
+  color: var(--ink2);
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+.voice-src.warn {
+  color: #9a4a12;
+}
 .inline-note {
   font-size: 13px;
   color: var(--ink2);
@@ -1606,10 +1615,17 @@ a {
   border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
+.status {
+  table-layout: fixed;
+}
+.status td {
+  overflow-wrap: anywhere;   /* model names, resource ids and paths must wrap on a 320 px screen */
+}
 .status td:first-child {
   white-space: nowrap;
   color: var(--muted);
   width: 72px;
+  overflow-wrap: normal;
 }
 .num {
   text-align: right;

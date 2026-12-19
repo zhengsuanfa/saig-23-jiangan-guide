@@ -3,9 +3,13 @@
 ASR: faster-whisper (open-source Whisper "small", CTranslate2 int8 on CPU) running locally on this machine.
      Raw uploaded audio is written to a private temp file, decoded, transcribed and deleted in `finally`;
      only the text transcript and the audio's sha256 are stored.
-TTS: macOS `say` (system voices Tingting zh_CN / Samantha en_US) -> 16-bit PCM WAV, cached with an expiry.
-Cloud providers (Volcengine TTS, SAIG gateway) are only reported as configured / not configured; they are
-not called by this build without explicit authorisation.
+TTS: TTS_ENGINE picks the voice:
+     doubao    - Doubao speech synthesis (Volcengine cloud, app/volc_tts.py), sentence by sentence as PCM;
+     macos_say - the local macOS `say` voices (Tingting zh_CN / Samantha en_US), offline;
+     auto      - (default) doubao when it is configured and enabled in this environment, else macos_say.
+     Either way the sentences are joined into one 16-bit PCM WAV with exact sentence timings, cached with an expiry.
+     When Doubao fails (auth, rate limit, timeout, upstream error ...) the same text is spoken with the local voice and
+     the reply says so (fallbackFrom / fallbackReason); a failure is never silent and never passed off as Doubao.
 """
 from __future__ import annotations
 
@@ -150,12 +154,8 @@ def _voices() -> List[str]:
     return _voices_cache
 
 
-def tts_status() -> dict:
+def _say_status() -> dict:
     s = get_settings()
-    if s.tts_engine == "none":
-        return {"engine": "none", "state": "not_configured"}
-    if s.tts_engine != "macos_say":
-        return {"engine": s.tts_engine, "state": "not_configured", "detail": "unknown TTS_ENGINE"}
     if not shutil.which("say"):
         return {"engine": "macos_say", "state": "unavailable", "detail": "`say` not found (macOS only)"}
     v = _voices()
@@ -163,6 +163,37 @@ def tts_status() -> dict:
     en_ok = any(x.startswith(s.tts_voice_en) for x in v)
     return {"engine": "macos_say", "mode": "real-local", "state": "ready" if zh_ok and en_ok else "voice_missing",
             "voices": {"zh": s.tts_voice_zh if zh_ok else None, "en": s.tts_voice_en if en_ok else None}}
+
+
+def selected_engine() -> str:
+    """doubao | macos_say | none: the engine a new synthesis starts with."""
+    from . import volc_tts
+    want = get_settings().tts_engine
+    if want == "none":
+        return "none"
+    if want == "doubao" or (want == "auto" and volc_tts.available()):
+        return "doubao"
+    return "macos_say"
+
+
+def tts_status() -> dict:
+    from . import volc_tts
+    want = get_settings().tts_engine
+    if want not in ("auto", "doubao", "macos_say", "none"):
+        return {"engine": want, "state": "not_configured", "detail": "unknown TTS_ENGINE (auto | doubao | macos_say | none)"}
+    if want == "none":
+        return {"engine": "none", "state": "not_configured", "requested": want}
+    local = _say_status()
+    if selected_engine() == "macos_say":
+        return {**local, "requested": want}
+    cloud = volc_tts.status()
+    if cloud["state"] in ("not_configured", "disabled"):
+        # TTS_ENGINE=doubao but the provider cannot be used here: the local voice speaks, and the status says why
+        return {**local, "requested": want, "doubao": {"state": cloud["state"], "label": cloud.get("label"), "detail": cloud.get("detail")}}
+    ok = cloud["state"] in ("real", "configured_unchecked") or local["state"] == "ready"
+    return {"engine": "doubao", "mode": "real-cloud", "requested": want, "state": "ready" if ok else "unavailable",
+            "provider": cloud["provider"], "model": cloud["model"], "voices": cloud["voices"], "doubaoState": cloud["state"],
+            "doubaoLabel": cloud["label"], "fallback": {"engine": "macos_say", "state": local["state"]}}
 
 
 _CJK_RUN = re.compile(r"[\u3400-\u9fff（）“”‘’《》、，。：；·]+")
@@ -196,37 +227,78 @@ def _say_wav(text: str, voice: str, rate: int, timeout: float = 40.0) -> bytes:
         return dst.read_bytes()
 
 
-def synthesize_segments(texts: List[str], lang: str) -> Tuple[bytes, List[Tuple[int, int]], str]:
-    """Synthesize each segment with the system voice and concatenate into one WAV; returns (wav, [(start_ms,end_ms)], voice)."""
-    st = tts_status()
+def _join_pcm(chunks: List[bytes], framerate: int, nchannels: int = 1, sampwidth: int = 2, gap_ms: int = 350) -> Tuple[bytes, List[Tuple[int, int]]]:
+    """Join PCM pieces into one WAV with a short pause between them; returns (wav, [(start_ms, end_ms)])."""
+    frame_bytes = nchannels * sampwidth
+    gap = b"\x00" * (int(framerate * gap_ms / 1000) * frame_bytes)
+    frames, bounds, cursor = [], [], 0
+    for data in chunks:
+        data = data[: len(data) - len(data) % frame_bytes]
+        n = len(data) // frame_bytes
+        start = cursor
+        cursor += int(n * 1000 / framerate)
+        bounds.append((start, cursor))
+        frames += [data, gap]
+        cursor += gap_ms
+    out = io.BytesIO()
+    with wave.open(out, "wb") as w:
+        w.setnchannels(nchannels)
+        w.setsampwidth(sampwidth)
+        w.setframerate(framerate)
+        w.writeframes(b"".join(frames))
+    return out.getvalue(), bounds
+
+
+def _say_segments(texts: List[str], lang: str) -> Tuple[bytes, List[Tuple[int, int]], str]:
+    st = _say_status()
     if st["state"] != "ready":
         raise ApiError(503, "SERVICE_UNAVAILABLE", "语音合成未就绪 / TTS not ready", {"tts": st})
     s = get_settings()
     voice = s.tts_voice_zh if lang == "zh" else s.tts_voice_en
     rate = 200 if lang == "zh" else 175
-    frames, params, bounds, cursor = [], None, [], 0
-    gap = None
+    chunks, params = [], None
     for t in texts:
-        wav = _say_wav(t, voice, rate)
-        with wave.open(io.BytesIO(wav)) as w:
-            if params is None:
-                params = w.getparams()
-                gap = b"\x00\x00" * int(params.framerate * 0.35) * params.nchannels
-            data = w.readframes(w.getnframes())
-            n = w.getnframes()
-        start = cursor
-        cursor += int(n * 1000 / params.framerate)
-        bounds.append((start, cursor))
-        frames.append(data)
-        frames.append(gap)
-        cursor += 350
-    out = io.BytesIO()
-    with wave.open(out, "wb") as w:
-        w.setnchannels(params.nchannels)
-        w.setsampwidth(params.sampwidth)
-        w.setframerate(params.framerate)
-        w.writeframes(b"".join(frames))
-    return out.getvalue(), bounds, voice
+        with wave.open(io.BytesIO(_say_wav(t, voice, rate))) as w:
+            params = params or w.getparams()
+            chunks.append(w.readframes(w.getnframes()))
+    wav, bounds = _join_pcm(chunks, params.framerate, params.nchannels, params.sampwidth)
+    return wav, bounds, voice
+
+
+_doubao_pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix="doubao-tts")   # the adapter's semaphore is the real cap
+
+
+def _doubao_segments(texts: List[str], lang: str) -> Tuple[bytes, List[Tuple[int, int]], str, dict]:
+    from . import volc_tts
+    cfg = volc_tts.load_config()
+    futures = [_doubao_pool.submit(volc_tts.synthesize_pcm, t, lang) for t in texts]
+    results = [f.result() for f in futures]          # raises the first TTSError
+    wav, bounds = _join_pcm([pcm for pcm, _ in results], cfg.sample_rate)
+    info = {"requests": sum(m["attempts"] for _, m in results), "cachedSentences": sum(1 for _, m in results if m["cached"]),
+            "sentences": len(results), "model": cfg.model}
+    return wav, bounds, cfg.voice(lang), info
+
+
+def synthesize_segments(texts: List[str], lang: str) -> dict:
+    """Speak each sentence and join them into one WAV. Returns {wav, bounds, voice, engine, [fallbackFrom, fallbackReason], [doubao]}."""
+    from . import volc_tts
+    engine = selected_engine()
+    if engine == "none":
+        raise ApiError(503, "SERVICE_UNAVAILABLE", "语音合成未配置 / TTS not configured", {"tts": tts_status()})
+    if engine == "doubao":
+        try:
+            wav, bounds, voice, info = _doubao_segments(texts, lang)
+            return {"wav": wav, "bounds": bounds, "voice": voice, "engine": "doubao", "doubao": info}
+        except volc_tts.TTSError as e:
+            reason = {"category": e.category, "status": e.status, "upstreamId": e.upstream_id}
+            if _say_status()["state"] != "ready":
+                code = 504 if e.category == "timeout" else 429 if e.category in ("rate_limited", "rate_limited_local", "busy") else 502
+                raise ApiError(code, "UPSTREAM_FAILED", f"豆包语音合成失败，且本机语音不可用 / Doubao TTS failed ({e.category}) and no local voice",
+                               {"doubao": reason})
+            wav, bounds, voice = _say_segments(texts, lang)
+            return {"wav": wav, "bounds": bounds, "voice": voice, "engine": "macos_say", "fallbackFrom": "doubao", "fallbackReason": reason}
+    wav, bounds, voice = _say_segments(texts, lang)
+    return {"wav": wav, "bounds": bounds, "voice": voice, "engine": "macos_say"}
 
 
 def wav_duration_ms(data: bytes) -> int:

@@ -1,0 +1,79 @@
+{
+ "base": "http://127.0.0.1:5123",
+ "capturedAt": "2026-12-19T05:10:17.401Z",
+ "steps": [
+  {
+   "step": "narration zh (jingming)",
+   "synth": {
+    "engine": "doubao",
+    "mode": "real-cloud",
+    "voice": "multi_female_kefunvsheng_v3_uranus_bigtts",
+    "mime": "audio/wav",
+    "bytes": 11070484,
+    "sha256": "4e2427adad8bbb183c959a0881912a4ef1c11d47fc590be979a5b5d164d85ee5",
+    "durationMs": 230634,
+    "segments": 24,
+    "cached": false,
+    "doubao": {
+     "requests": 24,
+     "cachedSentences": 0,
+     "sentences": 24,
+     "model": "doubao-seed-tts-3.0"
+    },
+    "fallbackFrom": null,
+    "fallbackReason": null
+   },
+   "msToFirstSound": 24477,
+   "audioGet": {
+    "status": 200,
+    "contentType": "audio/wav",
+    "sha256Header": "4e2427adad8bbb183c959a0881912a4ef1c11d47fc590be979a5b5d164d85ee5",
+    "bytes": 11070484
+   },
+   "clock": {
+    "playingAt": "00:03",
+    "pausedA": "00:03",
+    "pausedB": "00:03",
+    "afterFwd": "00:18"
+   },
+   "voiceSourceShown": "语音：豆包语音合成（云端）"
+  },
+  {
+   "step": "answer en read aloud",
+   "synth": {
+    "engine": "doubao",
+    "mode": "real-cloud",
+    "voice": "multi_female_sarah_v3_uranus_bigtts",
+    "mime": "audio/wav",
+    "bytes": 1060060,
+    "sha256": "87ff012f2be01f8b8cc0069355fe2944a0334d012492449721fb19a0a8f1cd7d",
+    "durationMs": 22083,
+    "segments": 3,
+    "cached": false,
+    "doubao": {
+     "requests": 3,
+     "cachedSentences": 0,
+     "sentences": 3,
+     "model": "doubao-seed-tts-3.0"
+    },
+    "fallbackFrom": null,
+    "fallbackReason": null
+   },
+   "voiceSourceShown": "语音：豆包语音合成（云端）"
+  }
+ ],
+ "errors": [],
+ "failedRequests": [],
+ "readyAfter": {
+  "tts": {
+   "engine": "doubao",
+   "mode": "real-cloud"
+  },
+  "volcengine_tts": {
+   "state": "real",
+   "calls_since_start": 27,
+   "failures_since_start": 0,
+   "cache_hits_since_start": 0
+  }
+ }
+}

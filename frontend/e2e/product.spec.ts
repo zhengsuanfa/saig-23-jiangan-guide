@@ -26,8 +26,11 @@ test('E02 narration: real TTS audio, pause, ±15 s, speed, synced citation, stop
   await page.goto('/b/bagong')
   await expect(page.getByTestId('sync-text')).toContainText('[1]')
   await page.getByTestId('play').click()
-  await expect(page.getByTestId('time-total')).not.toHaveText('--:--', { timeout: 60_000 })
-  await expect(page.getByTestId('play')).toHaveAttribute('aria-label', '暂停')
+  // the first play synthesises the whole narration (real local TTS): wait for playback itself, not the duration label
+  await expect(page.getByTestId('play')).toHaveAttribute('aria-label', '暂停', { timeout: 60_000 })
+  await expect(page.getByTestId('time-total')).not.toHaveText(/^(--:--|00:00)$/)
+  // the page says which voice speaks: in the test environment the paid cloud voice is off, so the local voice
+  await expect(page.getByTestId('audio-engine')).toHaveText('语音：本机语音合成')
   await page.getByTestId('fwd').click()
   await expect.poll(async () => page.getByTestId('time-current').textContent()).not.toBe('00:00')
   const t = (await page.getByTestId('time-current').textContent())!

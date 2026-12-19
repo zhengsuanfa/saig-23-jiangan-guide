@@ -15,7 +15,7 @@
 |---|---|---|---|---|---|
 | 01 目录 · 列表 | GET `/api/v1/buildings` | — → `[{id,name_zh,search_alias_en,image,…}]` | building, alias | 网络失败 → 错误卡 + 重试 | A03, E01 |
 | 01 目录 · 搜索 | GET `/api/v1/buildings?q=` | q（中/英/拼写变体）→ 命中列表或空 + 范围外说明 | alias, other_site | 范围外名称 → “不在收录的 10 栋中” | A04, U13, E01 |
-| 01 目录 · 播放 / 行内播放 | POST `/api/v1/speech/synthesize` {kind:narration} → GET `/api/v1/audio/:id` | → audioId、sha256、分段时间 → WAV 字节（支持 Range） | audio；`var/<env>/files/audio/` | TTS 失败 → 502 UPSTREAM_FAILED 提示；24 h 到期清理 | A13, S03, F04, E02 |
+| 01 目录 · 播放 / 行内播放 | POST `/api/v1/speech/synthesize` {kind:narration} → GET `/api/v1/audio/:id` | → audioId、sha256、分段时间、engine（doubao / macos_say）、mode → WAV 字节（支持 Range） | audio；`var/<env>/files/audio/`；豆包逐句缓存 `files/tts-cache/`；`tts_calls` | 豆包失败 → 本机语音并返回 fallbackFrom/fallbackReason；两者都不可用 → 502/504/429；24 h 到期清理 | A13, S03, F04, E02, V02, V03, V05, V10 |
 | 01 目录 · 出处清单 | 前端路由 `/sources`、`/sources/S-JA-LIST` | GET `/api/v1/sources` | source, evidence | — | A12, R* |
 | 02 讲解 · 文本同步 | GET `/api/v1/narrations?building_id=&lang=` | → segments[{text, fact_id, citations}] | narration_segment, fact_evidence | 未知楼 → 404 | A05, E02 |
 | 02 讲解 · 播放/暂停、±15 s、语速、进度条 | 本地单一播放器（`audio.ts`） | — | — | 切楼/离开页面释放，不叠音 | E02 |
@@ -25,7 +25,8 @@
 | 03 问答 · 追问代词 / 切楼 | 同上（conversation_id） | → contextReset 提示 | conversation | 切楼清空上下文 | U07, U14, E05 |
 | 03 问答 · 按住说话 / 点按录音 | 浏览器 MediaRecorder → POST `/api/v1/speech/transcribe`（multipart） | 音频 → {text, lang, engine, transcriptId} | transcript（只存文字与音频哈希）；原始音频处理完即删 | 拒绝麦克风/不支持 → 键盘；413 过长、415 类型、504 超时、503 未配置；可取消 | A15, S01, S04, F02, F03, E06, E07 |
 | 03 问答 · 识别稿编辑 / 发送 / 重录 | POST `/api/v1/questions` {input_mode:voice, transcript_id} | → 回答 | turn | — | S01, E06 |
-| 03 问答 · 朗读回答 | POST `/api/v1/speech/synthesize` {kind:answer, turn_id} + 对话令牌 | → audioId | audio | 他人令牌 403 | S02, E06 |
+| 03 问答 · 朗读回答 | POST `/api/v1/speech/synthesize` {kind:answer, turn_id} + 对话令牌 | → audioId、engine；页面在回答卡底部标明“语音：豆包语音合成（云端）/ 本机语音（原因）” | audio | 他人令牌 403 | S02, E06, V02 |
+| 02 讲解 · 语音来源说明 | 同上 {kind:narration} | `audio-engine` 行写明由谁朗读；回落时写原因 | — | — | E02, V05 |
 | 03 问答 · 历史 / 清除 | GET/DELETE `/api/v1/conversations/:id`（X-Conversation-Token） | → turns | conversation, turn | 无令牌 401、错令牌 403 | A09 |
 | 05 暂无确切资料 · 你可以问 | POST `/api/v1/questions` | → unknown，无引用；建议问题可直接再问 | turn | 诱导编造、精确到时分、鬼故事、原因臆测 | U11, U27, E04 |
 | 05 暂无确切资料 · 拒答说明点名的槽位 | POST `/api/v1/questions` | 说明里点名的槽位必须与所问一致（现状用途/原始用途、高度/层数、入住人物…），识别不出或多个槽位时用通用拒答 | — | 楼名中的词（Hotel、药房）不作为槽位线索 | U30–U33 |
@@ -69,6 +70,12 @@
 | 重启后可查 | 对话与音频在重启后仍可读取 | F05 |
 | 上游故障 ≠ 证据不足 | QA 崩溃 → 503 + status=unavailable；前端“网络故障，这不是暂无确切资料” | F01, E08 |
 | 校验每句事实可追溯 | `compose.validate`：事实句必须是复核过的陈述，数字必须出现在证据中，否则降级为 unknown；SAIG 生成句另经 `check_sentence` 逐句核对（数字、引号、专名、字词覆盖、无回指、点名建筑），且每条被引用事实的数字与主要内容必须保留在引用它的句子里，否则整段退回复核陈述 | U15, L09, L10, L13, L14 |
+| 豆包 TTS 适配 | 请求体（model_id、PCM 24 kHz、enable_inline_tag=false、语速≠1 才带 voice_settings）、中英音色、JSON 行解析、拼接 WAV 且分句时间连续 | V02, V03 |
+| 豆包 TTS 容错 | 401/403 不重试并回落；429 / rate_limit_error、5xx、超时有限重试；参数错误不重试；无 final 或流中报错判为异常；本地限流与并发上限；不留半写缓存 | V05–V08 |
+| 豆包 TTS 计费控制 | 按“模型+音色+语速+采样率+文本”缓存，同句不重复请求；回落录音不冒充豆包，下次仍先试豆包；测试环境未显式开启时不发请求 | V01, V04, V10 |
+| 豆包 TTS 状态与脱敏 | `/ready` 显示真实可用 / 已配置未调用 / 上游故障 / 未配置 / 本环境停用；Key 不出现在响应、`/ready` 与 `tts_calls` | V09, J-E1 |
+| 豆包 TTS 真实调用 | `test-real.sh`：中文一句、英文一句，经真实接口合成，记录请求数 | VR01, VR02 |
+| 豆包 ASR | 同一 Key 调用录音文件识别极速版返回 403 资源未开通（`evidence/volc/probe.json`），未接入；识别用本机 faster-whisper | 人工记录（探测 1 次） |
 | 外部模型容错 | 超时、每题预算、并发上限、每分钟限流；401/403 不重试，429/5xx/超时有限退避；requestId 贯通；日志脱敏 | L01–L08, L12 |
 | 模型不能决定拒答方向 | 模型的“要求推测”标记只在所问槽位没有事实时才导致拒答；资料能回答的错误前提题照常用资料作答 | L11, L15 |
 | 序数不是排名；过细细节拒答 | “第一位客人 / 开业第一天 / 几号房”拒答且不带出处；“第一层”等序数不当作最高级 | U49 |

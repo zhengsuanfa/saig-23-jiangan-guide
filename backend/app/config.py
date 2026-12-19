@@ -43,7 +43,7 @@ class Settings:
     asr_engine: str          # faster_whisper | none
     asr_model_dir: Path
     asr_model_name: str
-    tts_engine: str          # macos_say | none
+    tts_engine: str          # auto | doubao | macos_say | none
     tts_voice_zh: str
     tts_voice_en: str
     volc_tts_configured: bool
@@ -76,7 +76,7 @@ def get_settings() -> Settings:
         asr_engine=os.environ.get("ASR_ENGINE", "faster_whisper"),
         asr_model_dir=Path(os.environ.get("ASR_MODEL_DIR", str(BACKEND / "models" / f"faster-whisper-{model_name}"))),
         asr_model_name=f"faster-whisper-{model_name}",
-        tts_engine=os.environ.get("TTS_ENGINE", "macos_say"),
+        tts_engine=os.environ.get("TTS_ENGINE", "auto").strip() or "auto",
         tts_voice_zh=os.environ.get("TTS_VOICE_ZH", "Tingting"),
         tts_voice_en=os.environ.get("TTS_VOICE_EN", "Samantha"),
         volc_tts_configured=bool(os.environ.get("VOLC_TTS_API_KEY")),

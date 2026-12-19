@@ -24,6 +24,7 @@
 | `blind4/` | 第四套独立盲测（30 题），在第二轮返修中由未参与开发的子代理编写。冻结前从未打开。`r2-*` 是首跑（两条路径），`r2b-rule-rerun-*` 是规则路径因评测脚本节奏触发本服务 429 后用同一代码重跑，`r3-*`（ade1eaa）和 `r4-*`（ab0a990）是修复后复跑（已非盲测）。 |
 | `benchmark/r2-*`、`r3-*`、`r4-*` | 基准 20 问在规则路径和 SAIG 路径下分别执行。`*-rescored.json` 是修正评分程序后对同一批冻结回答的重新评分，不是重新提问。 |
 | `saig/` | SAIG 大模型真实联调证据（已脱敏）：网关兼容性探测 `gateway-compat.json`、浏览器 → 本服务 → SAIG 的“只回复 SAIG OK”实测 `probe.json` 与截图 `judge-saig-probe.png`、产品内 SAIG 措辞回答截图 `product-saig-answer.png`、`test-real.sh` 的真实网关用例结果 `test-real-saig.json`。 |
+| `volc/` | 豆包语音合成（火山引擎）真实联调证据：一次性探测 `probe.json`（TTS 以 PCM 返回 200；ASR 极速版 403 资源未开通）、浏览器 → 本服务 → 豆包 → 播放的记录 `browser-evidence.json`，截图 `narration-zh-doubao.png`（中文讲解）与 `answer-en-doubao.png`（英文回答朗读）。不含任何音频文件或密钥。 |
 | `motion/` | 讲解页 three.js 声场动效：426/390/375/320/1280/1440 宽度的播放中截图、减少动态效果时的静态降级截图、包体与许可说明 `README.md`。 |
 | `test-runs/` | 最近一次 `scripts/test-all.sh` 的分层结果摘要，以及 `scripts/test-real.sh` 的来源在线复核结果。 |
 

@@ -8,7 +8,7 @@ test('J-E1 judge page: public overview + status without a token', async ({ page 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('江岸')
   // each external service shows the state the API reports, in words (whether it is configured depends on the machine)
   const ready = await (await page.request.get('/api/v1/ready')).json()
-  const words: Record<string, string> = { not_configured: '未配置', disabled: '已配置·本环境停用', configured_unused: '已配置·未接入', configured_unchecked: '已配置·未调用', real: '真实可用' }
+  const words: Record<string, string> = { not_configured: '未配置', disabled: '已配置·本环境停用', configured_unused: '已配置·未接入', configured_unchecked: '已配置·未调用', real: '真实可用', upstream_error: '上游故障' }
   for (const [k, v] of Object.entries(ready.checks.external as Record<string, { state: string }>)) {
     expect(words[v.state], `unlabelled state ${v.state}`).toBeTruthy()
     await expect(page.getByTestId(`ext-${k}`)).toContainText(words[v.state])

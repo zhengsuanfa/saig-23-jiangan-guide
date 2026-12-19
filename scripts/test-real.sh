@@ -3,7 +3,8 @@
 #  1. re-fetch every cited source page and confirm each stored excerpt is still on it (var/test-reports/source-recheck.json)
 #  2. SAIG gateway (paid): R01-R05 in backend/tests/test_saig_real.py, against the gateway configured in .env; the number
 #     of gateway calls made is counted from the call log and written to var/test-reports/saig-real.json
-#  3. other paid providers (Volcengine TTS): reported as configured / not configured only; not used by this build
+#  3. Doubao TTS (paid): VR01-VR02 in backend/tests/test_volc_real.py, one Chinese and one English sentence;
+#     the number of TTS requests is written to var/test-reports/volc-real.json. Doubao ASR is not called (not granted).
 # Key values are never printed. Real local ASR (faster-whisper) + TTS (macOS say) round trips run in test-all.sh.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -39,8 +40,30 @@ PY
 else
   echo "SAIG_BASE_URL / SAIG_API_KEY / SAIG_MODEL: not configured — SAIG checks blocked (no call made)"
 fi
-echo "## 3/3 other providers"
-for v in VOLC_TTS_API_KEY VOLC_TTS_APP_ID; do
-  if grep -qE "^$v=.+" .env 2>/dev/null; then echo "$v: set (not used by this build)"; else echo "$v: not configured"; fi
-done
+echo "## 3/3 Doubao TTS (real calls: one Chinese and one English sentence)"
+if grep -qE '^VOLC_TTS_API_KEY=.+' .env 2>/dev/null; then
+  ( cd backend && VOLC_REAL=1 APP_ENV=test .venv/bin/python -m pytest -q -p no:cacheprovider -s tests/test_volc_real.py \
+      -W ignore::DeprecationWarning --junitxml="$OUT/volc-real-junit.xml" ) | tee "$OUT/volc-real.log"
+  vrc=${PIPESTATUS[0]}
+  backend/.venv/bin/python - "$OUT" "$vrc" <<'PY'
+import json, re, sys, xml.etree.ElementTree as ET
+out, rc = sys.argv[1], int(sys.argv[2])
+log = open(f"{out}/volc-real.log", encoding="utf-8").read()
+per = [int(x) for x in re.findall(r"requests=(\d+)", log)]
+t = ET.parse(f"{out}/volc-real-junit.xml").getroot()
+s = t if t.tag == "testsuite" else t.find("testsuite")
+cases = [{"name": c.get("name"), "result": "failed" if c.find("failure") is not None or c.find("error") is not None
+          else "skipped" if c.find("skipped") is not None else "passed"} for c in s.iter("testcase")]
+lines = re.findall(r"lang=\w+ seconds=[\d.]+ voice=\S+", log)
+rep = {"provider": "Doubao TTS (Volcengine), doubao-seed-tts-3.0", "tests": cases, "tts_requests": sum(per),
+       "per_test": lines, "asr": "not called: on 2026-12-19 the same key was refused the flash ASR resource (403 45000030), see evidence/volc/probe.json",
+       "exit": rc}
+json.dump(rep, open(f"{out}/volc-real.json", "w"), indent=1)
+print(f"Doubao TTS real checks: {sum(c['result']=='passed' for c in cases)}/{len(cases)} passed; TTS requests sent: {sum(per)}")
+PY
+  [ "$vrc" -ne 0 ] && rc=1
+else
+  echo "VOLC_TTS_API_KEY: not configured — Doubao TTS checks blocked (no call made)"
+fi
+echo "Doubao ASR: not called (the key is not granted volc.bigasr.auc_turbo; see evidence/volc/probe.json)"
 exit $rc

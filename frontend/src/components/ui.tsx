@@ -41,7 +41,7 @@ export const T = {
   send: { zh: '发送', en: 'Send' },
   search: { zh: '搜索建筑（中文/英文/拼音）', en: 'Search (Chinese / English)' },
   loading: { zh: '加载中…', en: 'Loading…' },
-  genAudio: { zh: '正在用本机语音合成讲解音频…', en: 'Synthesizing narration audio on this machine…' },
+  genAudio: { zh: '正在合成讲解音频…', en: 'Synthesizing narration audio…' },
 }
 export const t = (k: keyof typeof T, l: Lang) => T[k][l]
 

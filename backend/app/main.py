@@ -22,7 +22,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import evaluator, jobs, judge, llm
 from . import kb as kbmod
-from . import qa, speech
+from . import qa, speech, volc_tts
 from .config import ROOT, get_settings
 from .db import connect, migrate, now_iso, schema_version, tx
 from .compose import LABELS
@@ -345,7 +345,12 @@ def ready(conn=Depends(get_conn)):
         checks["generation"] = {"state": "template", "detail": "回答由已核验事实的审定陈述句组成，未调用大模型 / answers are composed from reviewed fact statements; no LLM"}
     checks["external"] = {
         "saig_llm_gateway": saig,
-        "volcengine_tts": {"state": "configured_unused" if s.volc_tts_configured else "not_configured", "env": ["VOLC_TTS_API_KEY", "VOLC_TTS_APP_ID"]},
+        "volcengine_tts": volc_tts.status(),
+        "volcengine_asr": {"state": "configured_unused" if s.volc_tts_configured else "not_configured",
+                           "detail": "本版本不调用豆包语音识别，识别用本机 faster-whisper。2026-12-19 用同一 API Key 实测录音文件识别极速版"
+                                     "（resource volc.bigasr.auc_turbo）返回 403 45000030 requested resource not granted（见 evidence/volc/probe.json） / "
+                                     "Doubao ASR is not used: on 2026-12-19 the same key was refused that resource",
+                           "env": ["VOLC_TTS_API_KEY"]},
     }
     body = {"status": "ready" if ok else "not_ready", "env": s.env, "version": s.version, "git": s.git_sha, "checks": checks}
     return JSONResponse(body, status_code=200 if ok else 503)
