@@ -586,6 +586,9 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
             r.related, r.facts = r.facts, []
         elif "who" in r.asks:
             r.facts = [f for f in r.facts if f.answer_type == "person"]
+        elif "when" in r.asks and "year" in have and len(have) > 1:
+            # "when ..." answered by the facts that carry a date; the rest of the attribute stays out
+            r.facts = [f for f in r.facts if f.answer_type == "year"]
     if r.facts and r.superlative and not any(_says_superlative(kb, f, r.superlative) for f in r.facts):
         # answer with what the sources do say, and state that they make no such ranking claim
         r.superlative_unsupported = True

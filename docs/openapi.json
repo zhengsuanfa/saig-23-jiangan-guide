@@ -5035,6 +5035,13 @@
       ],
       "title": "Questions",
       "description": "adhoc 时的题目 [{question, language?, case_id?, input_mode?, transcript_id?}]"
+     },
+     "engine": {
+      "type": "string",
+      "pattern": "^(auto|rule|saig)$",
+      "title": "Engine",
+      "description": "回答路径：auto | rule（只用规则）| saig（要求 SAIG，失败回落并标明）",
+      "default": "auto"
      }
     },
     "type": "object",

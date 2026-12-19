@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-19T02:50:25+00:00",
- "kb_version": "kb-6fc3b7876239",
+ "checked_at": "2026-12-19T03:32:02+00:00",
+ "kb_version": "kb-639719734bff",
  "sources": [
   {
    "id": "S-JA-LIST",
@@ -181,49 +181,49 @@
    "id": "S-CJN-2013",
    "url": "http://web.archive.org/web/20170503214412/http://zt.cjn.cn:80/zt2013/wdy/fz/201305/t2270660.htm",
    "http_status": 200,
-   "page_sha256": "de524cc4d83a87fd693dc17fd1128f778ac41dfe30ff5c7dd31c7d36489e3871",
+   "page_sha256": "b61538ce15e97affb9e79c3680928e72201dfb7dc249fe9ebc212a5ce3834eda",
    "ok": true
   },
   {
    "id": "S-ZJ-HKZJ",
    "url": "https://web.archive.org/web/20250224052944/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/1091/category_id/417104.html",
    "http_status": 200,
-   "page_sha256": "dc6deaa9b349c322024f00e06022f15d3911d23170fcad49a1d21135a3f70864",
+   "page_sha256": "ab8ba68acf5e8cff9ea2c17d88cde63ad397b97fe9edac2c58e77062ffb184d8",
    "ok": true
   },
   {
    "id": "S-ZJ-RWZ",
    "url": "https://web.archive.org/web/20220123153430/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/243/category_id/89979.html",
    "http_status": 200,
-   "page_sha256": "ba794a97012688fd1b33068bb098a966aeaf1417f27e0f4ec0a51092fdb40171",
+   "page_sha256": "a38b955fc609c9ac55aff4da945723fd2e8790cb633be347237aa2f14465a92f",
    "ok": true
   },
   {
    "id": "S-ZJ-JMDB-REL",
    "url": "https://web.archive.org/web/20250514075457/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/361065.html",
    "http_status": 200,
-   "page_sha256": "6705b784f3d12e6564bd3e57909a2059b67e917cc19a6222a641a0703b357067",
+   "page_sha256": "dc0059dba2a7645d0ec4e81925a0a2aa07600091fd758a615b9e6aa7560c2f7e",
    "ok": true
   },
   {
    "id": "S-ZJ-JMDB-BANK",
    "url": "https://web.archive.org/web/20250207120535/http://szfzg.wuhan.gov.cn/book/dfz/bookread/id/994/category_id/360623.html",
    "http_status": 200,
-   "page_sha256": "20713acacbeae0f329d8dd12436e63a746204b91b2734f704fdefedb17ca93eb",
+   "page_sha256": "fe91b71b4bbc33b63dfec8f7ddbdb7768a80caf2cfa892ec70a496a1750ae0a5",
    "ok": true
   },
   {
    "id": "S-CJN-2013-HSBC",
    "url": "https://web.archive.org/web/20130901130635/http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270668.htm",
    "http_status": 200,
-   "page_sha256": "825a37a179c1aedf6e935ee1b844f22d31500fd096a0b79467ca1b80a810436a",
+   "page_sha256": "38dcb10fdf358dab2cccab112385a6c0a1dad71a98be43f62333cec1532fa6b1",
    "ok": true
   },
   {
    "id": "S-CJN-2013-YK",
    "url": "https://web.archive.org/web/20130901123303/http://zt.cjn.cn/zt2013/wdy/fz/201305/t2270666.htm",
    "http_status": 200,
-   "page_sha256": "19a9fcc2517618f5cdba4a955d1e6d0bd3d7c1ff1eff679b1b3ab588cd67d04f",
+   "page_sha256": "3e407315df4e0a0bff30101f0db8db8900155055c96053792474ff8077727377",
    "ok": true
   },
   {
@@ -231,6 +231,55 @@
    "url": "https://www.wuhan.gov.cn/zjwh/whgk/202004/t20200414_999422.shtml",
    "http_status": 200,
    "page_sha256": "e8fce98946541450ce620e85b47e8a3e5882c689f94201fdb1f99b6adcf6f7bd",
+   "ok": true
+  },
+  {
+   "id": "S-CNII-TEL2024",
+   "url": "https://www.cnii.com.cn/rmydb/202410/t20241014_606767.html",
+   "http_status": 200,
+   "page_sha256": "d5f435e8b1284e37c761f6ea712b3a797716d6624232fd238a7bf546eb697bca",
+   "ok": true
+  },
+  {
+   "id": "S-HBTV-TEL2024",
+   "url": "https://news.hbtv.com.cn/p/4472024.html",
+   "http_status": 200,
+   "page_sha256": "123115483cfb863717ca1565cfb2898135b947554d4549b279edf29f0333fd00",
+   "ok": true
+  },
+  {
+   "id": "S-HBTV-JH2023",
+   "url": "https://news.hbtv.com.cn/p/2636573.html",
+   "http_status": 200,
+   "page_sha256": "84f005aca516b2a1ba79bd8ccd75f7c5819f11fb2246260357a108007791acbb",
+   "ok": true
+  },
+  {
+   "id": "S-CNS-JH2019V",
+   "url": "https://www.chinanews.com/shipin/cns/2019/07-14/news823646.shtml",
+   "http_status": 200,
+   "page_sha256": "44607635221d79d5bf7d6a77d6438b8856514ca0656a3cab0051ae603a692996",
+   "ok": true
+  },
+  {
+   "id": "S-JCW-JH2013",
+   "url": "https://web.archive.org/web/20131216060128/http://news.cnhubei.com/xw/jj/201312/t2787691.shtml",
+   "http_status": 200,
+   "page_sha256": "9d7de529a4ad00d3035c7482afa9011b4b22c61ca2d20ba36265b4b1ec0b3064",
+   "ok": true
+  },
+  {
+   "id": "S-JCW-JM2015",
+   "url": "https://web.archive.org/web/20260618053052/http://wh.cnhubei.com/gygs/201510/t3423105.shtml",
+   "http_status": 200,
+   "page_sha256": "483d3f1e79e5b930adfc6790670bc125e8201743cf607484207f9330b83c49f5",
+   "ok": true
+  },
+  {
+   "id": "S-CTDSB-JM2026",
+   "url": "https://www.ctdsb.net/c1740_202607/2807137.html",
+   "http_status": 200,
+   "page_sha256": "b8210858a84576568f52923efa934a94f48dac6a61de4674388e44a715e6ad57",
    "ok": true
   }
  ],
@@ -722,6 +771,12 @@
    "excerpt_sha256": "c7d6e3287e9c0ce39fa3b98c60e7f5a333f6a5cd31d6431ef9b59ec75e292030"
   },
   {
+   "id": "E-V-CB-RC",
+   "source_id": "S-CHINACOM-2019",
+   "ok": true,
+   "excerpt_sha256": "b7721f6e00679fc5b78496540cfa64c211fe370432a5026ab730dc59589e2ca2"
+  },
+  {
    "id": "E-V-XT-1920",
    "source_id": "S-CJN-2013",
    "ok": true,
@@ -762,6 +817,18 @@
    "source_id": "S-CJN-2013",
    "ok": true,
    "excerpt_sha256": "7392bcb12bd38edd342d8650252a11c96b3e6f33a535b859b9b7a17cfeed1880"
+  },
+  {
+   "id": "E-V-XT-LATER",
+   "source_id": "S-CJN-2013",
+   "ok": true,
+   "excerpt_sha256": "3dd7f0a8d538330e0ec03ad8a63a11e00e53fff8f6f2fc4671e9d1be3ef3b7c8"
+  },
+  {
+   "id": "E-V-XT-CAPTION",
+   "source_id": "S-CJN-2013",
+   "ok": true,
+   "excerpt_sha256": "cf4f096c93c9606baff3d989c540b1fceab0525916946a70f9344b55d5c1174c"
   },
   {
    "id": "E-V-HS-REVIVAL",
@@ -860,10 +927,148 @@
    "excerpt_sha256": "b2fc594e4dcde105090d77a21a583c997d37355254d9ad52ec6209de2c2e4768"
   },
   {
+   "id": "E-V-YK-NEOCLASSIC",
+   "source_id": "S-CJN-2013-YK",
+   "ok": true,
+   "excerpt_sha256": "3b9bfaac59cd46bcd0e9a0547a283f5baa65d17d900583e06c5fa2c7d6187bc9"
+  },
+  {
    "id": "E-V-CA-KEYSITE",
    "source_id": "S-WH-OVERVIEW",
    "ok": true,
    "excerpt_sha256": "815104e4094bf14d369ffc13be4511e88252f29405d5c46fbc719e26ba4af4ca"
+  },
+  {
+   "id": "E-V-TEL-SITE",
+   "source_id": "S-CNII-TEL2024",
+   "ok": true,
+   "excerpt_sha256": "6707103c1e69dc5a0fa77975e14be07da6f5900794ba684533babc0114929bd1"
+  },
+  {
+   "id": "E-V-TEL-4F",
+   "source_id": "S-CNII-TEL2024",
+   "ok": true,
+   "excerpt_sha256": "ef370548393ce0deda00ae0d6e3a145dcbd9dd0416769241b5691cf7a30a0a05"
+  },
+  {
+   "id": "E-V-TEL-COLUMN",
+   "source_id": "S-CNII-TEL2024",
+   "ok": true,
+   "excerpt_sha256": "5945f0b40eefc90bb0b79f9605c07be6dd2925996b0df56b7256cc2f2a3ccce0"
+  },
+  {
+   "id": "E-V-TEL-NOW",
+   "source_id": "S-CNII-TEL2024",
+   "ok": true,
+   "excerpt_sha256": "a22bf94de1d8c0f7c82daa2f9570cff657a90be6cf4b7aa767c6f9141e7792ed"
+  },
+  {
+   "id": "E-V-TEL-EURO",
+   "source_id": "S-HBTV-TEL2024",
+   "ok": true,
+   "excerpt_sha256": "e722ac964ac7d40be8ea116598614fc885336243e77d32dd8ac3b7b20c993178"
+  },
+  {
+   "id": "E-V-DM-1919",
+   "source_id": "S-HBTV-JH2023",
+   "ok": true,
+   "excerpt_sha256": "21939454fb65b259f576370eba17ed9b31618da65cb7d45d1b69f7434c5d1079"
+  },
+  {
+   "id": "E-V-DM-RESTORE",
+   "source_id": "S-HBTV-JH2023",
+   "ok": true,
+   "excerpt_sha256": "eb7e138f8420c0c8fc9c3b5254bcab3280f264c74675533722a92930d9f1fe6c"
+  },
+  {
+   "id": "E-V-DM-FRENCH",
+   "source_id": "S-CNS-JH2019V",
+   "ok": true,
+   "excerpt_sha256": "52004a738045cc1fdc5f99b5b2c6d5faa565af4f17a47d2f5a5d289681df3121"
+  },
+  {
+   "id": "E-V-DM-STERN",
+   "source_id": "S-CNS-JH2019V",
+   "ok": true,
+   "excerpt_sha256": "0986783d431b8ab2a64b0837c22d67b8c2722f9be370d951d0d5fe07a4fa4c46"
+  },
+  {
+   "id": "E-V-DM-1954C",
+   "source_id": "S-CNS-JH2019V",
+   "ok": true,
+   "excerpt_sha256": "c15cb07a2b5248c8916248c142a0596080e3f3fcb6de99f1d4f9c668b1ea943a"
+  },
+  {
+   "id": "E-V-DM-MEANING",
+   "source_id": "S-CNS-JH2019V",
+   "ok": true,
+   "excerpt_sha256": "d1367671554df535488a04ffcf083f5969061dc7a09ae9f326767f26d59e13ba"
+  },
+  {
+   "id": "E-V-DM-RECEPTION",
+   "source_id": "S-CNS-JH2019V",
+   "ok": true,
+   "excerpt_sha256": "6ab6d7b1b42c07eb25ee85d28c80f206bdf8693c786690d3b83c8652f0145596"
+  },
+  {
+   "id": "E-V-DM-1900",
+   "source_id": "S-JCW-JH2013",
+   "ok": true,
+   "excerpt_sha256": "fa886d70639f15a54cd607472ba164c2aa06a33fa16be5369fe6df07ea43e84c"
+  },
+  {
+   "id": "E-V-DM-1914",
+   "source_id": "S-JCW-JH2013",
+   "ok": true,
+   "excerpt_sha256": "bc07457f3963258a55e93b5edf2ccdd5cae6247e8aca1101d1c23669631415a0"
+  },
+  {
+   "id": "E-V-DM-HOTEL",
+   "source_id": "S-JCW-JH2013",
+   "ok": true,
+   "excerpt_sha256": "f12800fe0a4a4cfcf73d244f1b59793df1022a83012e1d5ea9a9ee2bddd1edbe"
+  },
+  {
+   "id": "E-V-DM-1954J",
+   "source_id": "S-JCW-JH2013",
+   "ok": true,
+   "excerpt_sha256": "c15cb07a2b5248c8916248c142a0596080e3f3fcb6de99f1d4f9c668b1ea943a"
+  },
+  {
+   "id": "E-V-DM-CLOSED",
+   "source_id": "S-JCW-JH2013",
+   "ok": true,
+   "excerpt_sha256": "331993342deaec561f220b7363ed9d4d1e6662a72c367840b8f77c6e648dd009"
+  },
+  {
+   "id": "E-V-JM-6F",
+   "source_id": "S-JCW-JM2015",
+   "ok": true,
+   "excerpt_sha256": "1e00d7ac8a83787e738a096e8c9bee30b476f0108544e579d390730a14fa95e3"
+  },
+  {
+   "id": "E-V-JM-STYLE15",
+   "source_id": "S-JCW-JM2015",
+   "ok": true,
+   "excerpt_sha256": "cd8cebc5a17a65165865673eb8c3f1edd9dc69b798aae1938b2de7b5508f8bfe"
+  },
+  {
+   "id": "E-V-JM-POSTWAR",
+   "source_id": "S-JCW-JM2015",
+   "ok": true,
+   "excerpt_sha256": "5265a2aeff4006090594500480a170dfb963de92e4861b50bd940113c61dd475"
+  },
+  {
+   "id": "E-V-JM-2016",
+   "source_id": "S-CTDSB-JM2026",
+   "ok": true,
+   "excerpt_sha256": "0dc7ddf148968676543199324e7b944b3547b59ff76e6261a75026fc994c15fd"
+  },
+  {
+   "id": "E-V-JM-2026",
+   "source_id": "S-CTDSB-JM2026",
+   "ok": true,
+   "excerpt_sha256": "ea6f357ac56947cf9847a1ceaf2ac213760360380e2ec4ddb172173d080c8da4"
   }
  ]
 }

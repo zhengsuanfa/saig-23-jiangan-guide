@@ -344,3 +344,34 @@ def test_U44_every_fact_sentence_reads_on_its_own(kb):
     for f in kb.facts.values():
         assert not bad_zh.search(f.statement_zh), f.id
         assert not bad_en.search(f.statement_en), f.id
+
+
+def test_U45_source_parser_survives_malformed_conditional_comment():
+    from app import sourcecheck as sc
+    page = "<p>a</p><![endif]–><p>b</p><!--[if IE]><p>x</p><![endif]--><p>c</p><![if !IE]><p>d</p><![endif]><p>e</p>"
+    assert sc.squash(sc.parse(page)[0]) == "abcde"
+    # a page whose declared UTF-8 holds a few stray non-UTF-8 bytes still decodes as UTF-8
+    raw = '<meta charset="utf-8"><p>江岸</p>'.encode() + b"<!-- \xd6\xd3 -->" + "<p>老街</p>".encode()
+    assert "老街" in sc.decode_page(raw) and "江岸" in sc.decode_page(raw)
+
+
+def test_U46_when_question_keeps_dated_facts_only(kb):
+    # a "when" question about a name change is answered by the dated fact, not by every name the building had
+    r, c = _ask(kb, "江汉饭店这个名字是从哪一年开始用的？", req="deming")
+    assert c.status == "direct"
+    assert all(f.answer_type == "year" for f in r.facts)
+    assert any("1954" in cl.text for cl in c.claims)
+
+
+def test_U47_same_excerpt_is_not_said_twice(kb):
+    from app.compose import _covered
+    # two facts on one excerpt: the second adds nothing once the first sentence has said it
+    for b, facts in kb.facts_by_building.items():
+        for f in facts:
+            for g in facts:
+                if f is not g and _covered(f, [g], "zh"):
+                    assert set(f.evidence_ids) <= set(g.evidence_ids) and f.value in g.statement_zh
+    r, c = _ask(kb, "汇丰银行大楼有几层，是什么结构？", req="hsbc")
+    texts = [cl.text for cl in c.claims if cl.kind == "fact"]
+    assert len(texts) == len(set(texts))
+    assert sum("钢筋水泥" in t for t in texts) == 1

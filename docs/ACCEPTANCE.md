@@ -1,8 +1,13 @@
 # 验收矩阵 · 江岸听街（SAIG #23）
 
 每个可操作控件：控件 → 方法 + URL → 请求/响应 → 数据库表/文件 → 异常处理 → 测试编号。
-测试编号：后端 `backend/tests/`（U 单元、A API 契约与集成、J 评委、S 真实语音、F 故障注入、Z 限流）；浏览器 `frontend/e2e/`（E 产品、J-E 评委页、R 响应式）。
-全部可执行测试由 `scripts/test-all.sh` 一次运行；在线来源复核由 `scripts/test-real.sh` 单独运行。
+测试编号：
+- 后端 `backend/tests/`：U 单元、A API 契约与集成、J 评委、S 真实语音、F 故障注入、Z 限流、L SAIG 网关（假传输层）、R 真实 SAIG（仅 test-real）。
+- 浏览器 `frontend/e2e/`：E 产品、J-E 评委页、R 响应式、M 动效。
+
+运行方式：
+- 全部可执行测试由 `scripts/test-all.sh` 一次运行，不产生付费调用。
+- 在线来源复核和真实 SAIG 网关用例由 `scripts/test-real.sh` 单独运行。
 
 ## 产品（游客）
 
@@ -25,6 +30,12 @@
 | 05 暂无确切资料 · 你可以问 | POST `/api/v1/questions` | → unknown，无引用；建议问题可直接再问 | turn | 诱导编造、精确到时分、鬼故事、原因臆测 | U11, U27, E04 |
 | 05 暂无确切资料 · 拒答说明点名的槽位 | POST `/api/v1/questions` | 说明里点名的槽位必须与所问一致（现状用途/原始用途、高度/层数、入住人物…），识别不出或多个槽位时用通用拒答 | — | 楼名中的词（Hotel、药房）不作为槽位线索 | U30–U33 |
 | 03 问答 · 游客常问项 | POST `/api/v1/questions` | 建成年份、设计者、原/现用途、风格、层数/高度、曾用名、后来用途按资料直答；报道年份与名录“时代”栏不同时并列给出 | knowledge.json（supplement-visitor.json） | 英文别名（Panoff Mansion、Jianghan Hotel、St. Joseph's）、“X 是什么？”概览、询问人物私生活一律拒答 | U35–U42 |
+| 03 问答 · 回答路径标注 | POST `/api/v1/questions` {engine: auto/rule/saig} | → generation{path, nlu, model, llmCalls, llmLatencyMs, llmRequestIds}，requestId | turn（generation 随轮次保存）；llm_calls | SAIG 不可用/超时/校验不过 → rule_fallback 并标明 | L09–L13, R02–R05 |
+| 03 问答 · 最高级问法（最早/第一/最大） | 同上 | 资料有明确年份/事实时直答，并说明资料没有作出该排名判断 | — | 资料本身有“最早…”时照资料说 | U43 |
+| 03 问答 · 句句可独立阅读 | 同上 | 不出现“该文同时称/此楼/The same report…” | knowledge.json 构建检查 | SAIG 写出回指句即删除 | U44, L13 |
+| 03 问答 · “什么时候”只用带日期的事实；同一摘录不重复 | 同上 | — | — | — | U46, U47 |
+| 02 讲解 · 声场动效（three.js） | 前端按需 `import('./three-lite')` | — | — | 减少动态效果 / 无 WebGL / 加载失败 / 上下文丢失 → 静态图；页面隐藏、暂停、关闭动效即停；卸载释放 WebGL 上下文；不挡点击与焦点 | M01–M05 |
+| 02 讲解 · 动效 开/关 | 本地 `localStorage jg.motion` | — | — | aria-pressed | M01 |
 | 04 出处 · 查看原文 / 复制 / 返回 | 外链 `target=_blank rel=noopener` | — | — | 返回回到提问位置，问答保留 | E03 |
 
 ## 评委页 /judge
@@ -32,6 +43,7 @@
 | 控件 | 方法 + URL | 请求 → 响应 | 数据库 / 文件 | 异常与边界 | 测试 |
 |---|---|---|---|---|---|
 | 首屏概览 / 系统状态 | GET `/api/v1/judge/overview`、GET `/api/v1/ready` | → 题号、评分、红线、模型/数据库/外部服务状态（付费服务显示“未配置”） | kb_meta | 无令牌可看 | A01, J02, J-E1 |
+| SAIG 实测（只回复 SAIG OK） | POST `/api/v1/llm/probe`（演示令牌） | 固定提示 → {reply, model, latencyMs, requestId, upstreamId} | llm_calls | 每分钟 3 次；未配置/鉴权失败/上游故障分别显示 | L02, R01 |
 | 下载测试材料（kit/questions/answer-key/cases/sources/sources-list） | GET `/api/v1/judge/materials/:name` | → 文件字节 + `X-Content-SHA256` | `docs/` 文件 | 非白名单 / 路径穿越 404 | J02 |
 | 开始 5 分钟演示 | POST `/api/v1/judge/demos` | → {id, token} | demo_session | 每分钟限额 429 | J01, Z01, J-E2 |
 | 一键加载样本 | POST `/api/v1/questions`（演示令牌） | 3 道真实提问 | conversation, turn（带 demo_id） | — | J-E2 |
@@ -56,8 +68,10 @@
 | 任务恢复 / 退避 | SQLite 任务表；超时心跳重排；指数退避 | U16 |
 | 重启后可查 | 对话与音频在重启后仍可读取 | F05 |
 | 上游故障 ≠ 证据不足 | QA 崩溃 → 503 + status=unavailable；前端“网络故障，这不是暂无确切资料” | F01, E08 |
-| 校验每句事实可追溯 | `compose.validate`：事实句必须是复核过的陈述，数字必须出现在证据中，否则降级为 unknown | U15 |
-| 答案表防火墙 | 检索/问答代码不读取 answer-key；评测只发 question/lang/input_mode/transcript_id | J03, J07 |
+| 校验每句事实可追溯 | `compose.validate`：事实句必须是复核过的陈述，数字必须出现在证据中，否则降级为 unknown；SAIG 生成句另经 `check_sentence` 逐句核对（数字、引号、专名、字词覆盖、无回指、点名建筑） | U15, L09, L10, L13 |
+| 外部模型容错 | 超时、每题预算、并发上限、每分钟限流；401/403 不重试，429/5xx/超时有限退避；requestId 贯通；日志脱敏 | L01–L08, L12 |
+| 来源页解析稳健 | 声明 UTF-8 但夹杂坏字节的页面按声明解码；畸形条件注释不吞正文 | U45 |
+| 答案表防火墙 | 检索/问答代码不读取 answer-key；评测只发 question/lang/input_mode/transcript_id 与路径选择 engine | J03, J07 |
 | 响应式与可达性 | 1440/1280/390/375/320 无横向溢出、触控目标 ≥ 40 px、键盘焦点可见 | R ×5 |
 | 浏览器报错 | 每个 E2E 用例记录 console error、pageerror、失败请求、5xx，出现即失败 | E*, J-E*, R* |
 

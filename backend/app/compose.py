@@ -97,6 +97,14 @@ def _name(kb: KB, bid: str, lang: str) -> str:
     return b["name_zh"] if lang == "zh" else b["name_en_short"]
 
 
+def _covered(f: Fact, kept: List[Fact], lang: str) -> bool:
+    for k in kept:
+        # fact ids are shared by both languages, so the Chinese statement decides for both
+        if set(f.evidence_ids) <= set(k.evidence_ids) and f.value and f.value in k.statement_zh:
+            return True
+    return False
+
+
 def compose(kb: KB, r: Retrieval) -> Composed:
     lang = r.lang
     claims: List[Claim] = []
@@ -197,7 +205,11 @@ def compose(kb: KB, r: Retrieval) -> Composed:
                 claims.append(conn("premise_yes"))
         if r.superlative_unsupported and r.superlative:
             claims.append(conn("superlative_note", word=r.superlative))
+        kept: List[Fact] = []
         for f in r.facts + extra_facts:
+            if _covered(f, kept, lang):
+                continue          # same excerpt, and its content is already said by a fact in this answer
+            kept.append(f)
             claims.append(fact_claim(f))
         # a built/completed year from reports: show the heritage lists' period column when it gives another year
         built = [f for f in r.facts if f.attribute in ("completion_year", "start_year")]

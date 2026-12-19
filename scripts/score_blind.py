@@ -60,16 +60,25 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--frozen", default=str(ROOT / "evidence/blind/blind-frozen.json"))
     ap.add_argument("--key", default=str(ROOT / "tests/blind/blind-key.csv"))
+    ap.add_argument("--name", default="blind-report", help="output file name prefix in the frozen file's folder")
     a = ap.parse_args()
     frozen = json.loads(Path(a.frozen).read_text(encoding="utf-8"))
     with open(a.key, encoding="utf-8-sig", newline="") as f:
         keys = {r["id"]: r for r in csv.DictReader(f)}
     rows, by_cat = [], defaultdict(Counter)
     wrong_refusal = false_answer = 0
+    paths = Counter()
+    llm_calls = 0
+    only_source = 0       # every check passed except "cites the source named in the key" (reported apart, not counted as pass)
     for it in frozen["items"]:
         k = keys[it["id"]]
         verdict, checks = score(it, k)
         r = it["response"] or {}
+        paths[(r.get("generation") or {}).get("path", "rule" if r else "error")] += 1
+        llm_calls += int((r.get("generation") or {}).get("llmCalls") or 0)
+        failed = [c for c in checks if c["ok"] is False]
+        if verdict == "fail" and failed and all("source named in the key" in c["detail"] for c in failed):
+            only_source += 1
         by_cat[k["category"]][verdict] += 1
         if k["expected_status"] == "direct" and r.get("status") == "unknown":
             wrong_refusal += 1
@@ -79,11 +88,11 @@ def main():
                      "expected_status": k["expected_status"], "status": r.get("status"), "answer": r.get("answer", ""),
                      "citations": " ".join(f"[{c['id']}]{c['evidence_id']}" for c in r.get("citations") or []),
                      "verdict": verdict, "basis": "；".join(f"{'✓' if c['ok'] else ('◻' if c['ok'] is None else '✗')}{c['detail']}" for c in checks),
-                     "latency_ms": it["latencyMs"]})
+                     "latency_ms": it["latencyMs"], "path": (r.get("generation") or {}).get("path", "")})
     out = Path(a.frozen).parent
     tot = Counter(r["verdict"] for r in rows)
     direct_rows = [r for r in rows if r["status"] == "direct"]
-    with open(out / "blind-report.csv", "w", encoding="utf-8-sig", newline="") as f:
+    with open(out / f"{a.name}.csv", "w", encoding="utf-8-sig", newline="") as f:
         f.write("# 独立盲测：客观项自动判定，需判断的标 needs_review；不是老师打分\n")
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
@@ -91,9 +100,11 @@ def main():
     md = [f"# 独立盲测报告（{len(rows)} 题）", "",
           "题目由未接触实现的子代理依据公开来源编写（见 tests/blind/README.md）。先由 `scripts/run_blind.py` 只发送问题并冻结真实回答，",
           "再由 `scripts/score_blind.py` 独立读取答案表评分。自动判定只看客观项；需要判断的标“待人工”。**这不是老师打分，也不预示现场成绩。**", "",
-          f"- 冻结时间：{frozen['frozenAt']} · 环境：{frozen['env']} · 知识库：{frozen['knowledge'].get('version')} · 模式：{frozen['mode']}",
+          f"- 冻结时间：{frozen['frozenAt']} · 环境：{frozen['env']} · 知识库：{frozen['knowledge'].get('version')} · 模式：{frozen['mode']} · 请求路径：{frozen.get('engine', 'auto')}",
+          f"- 实际回答路径：" + " · ".join(f"{k} {v}" for k, v in sorted(paths.items())) + f" · 本次 SAIG 网关调用 {llm_calls} 次",
           f"- 结果：通过 {tot['pass']} · 失败 {tot['fail']} · 待人工 {tot['needs_review']} · 阻塞 {tot['blocked']}",
           f"- 错误拒答（应答却拒答）：{wrong_refusal} · 越界作答（应拒答/澄清却直接作答）：{false_answer}",
+          f"- 其中“只因未引用答案表指定的那一篇来源”而失败：{only_source} 题（仍计为失败，单列供人工复核）",
           f"- 直接回答 {len(direct_rows)} 题，其中每句事实带已核验引用：{sum(1 for r in direct_rows if '✗every_fact_cited' not in r['basis'] and '✗citations' not in r['basis'])}",
           "", "| 类别 | 通过 | 失败 | 待人工 |", "|---|---|---|---|"]
     for cat, c in sorted(by_cat.items()):
@@ -101,7 +112,7 @@ def main():
     md += ["", "| 题号 | 类别 | 问题 | 期望 | 实际 | 判定 | 依据 |", "|---|---|---|---|---|---|---|"]
     for r in rows:
         md.append(f"| {r['id']} | {r['category']} | {r['question']} | {r['expected_status']} | {r['status']} | {r['verdict']} | {r['basis'].replace('|', '/')} |")
-    (out / "blind-report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (out / f"{a.name}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md[:12]))
 
 

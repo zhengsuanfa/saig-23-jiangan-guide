@@ -53,7 +53,8 @@ def test_J03_benchmark_blind_run_freeze_then_score(http, demo, worker):
     c = connect()
     reqs = [json.loads(x[0]) for x in c.execute("SELECT request_json FROM eval_item WHERE run_id=?", (run_id,))]
     c.close()
-    assert all(set(q) <= {"question", "lang", "input_mode", "transcript_id"} for q in reqs)
+    assert all(set(q) <= {"question", "lang", "input_mode", "transcript_id", "engine"} for q in reqs)
+    assert all(q.get("engine", "auto") in ("auto", "rule", "saig") for q in reqs)     # path selector only, never answer data
     s = http.post(f"/api/v1/judge/runs/{run_id}/score", headers=demo["h"]).json()
     assert s["status"] == "scored"
     summ = s["summary"]

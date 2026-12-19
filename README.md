@@ -72,7 +72,11 @@
   - 后端 pytest 会在测试端口起真实的 uvicorn 与 worker，覆盖单元、真实数据库集成、API 契约、评委流程、本机 ASR/TTS 真实往返、故障注入和限流。
   - E2E 是真实点击、填写、上传、下载并解析，Chrome 假麦克风喂入 `say` 生成的真实语音。每个用例都会记录 console 报错、失败请求和 5xx，出现即判失败。
   - 报告写在 `var/test-reports/`。
-- **`test-real.sh`**：重新联网抓取全部来源页，逐字核对每条摘录，并报告付费外部服务是否已配置。它不会调用付费服务。
+- **`test-real.sh`**：真实服务补测，分三段。
+  - 重新联网抓取全部来源页，逐字核对每条摘录。
+  - 若已配置 SAIG，跑真实网关用例 R01–R05，并在 `var/test-reports/saig-real.json` 记下本次调用次数。
+  - 报告火山引擎是否已配置（未配置，不调用）。
+- `test-all.sh` 不会发起任何付费调用：测试环境默认关闭 SAIG，网关相关用例 L01–L13 用测试内的假传输层。
 
 独立盲测分两步，答案表绝不传给问答服务：
 
@@ -84,18 +88,19 @@ python3 scripts/run_blind.py --questions tests/blind2/blind-questions.csv --out 
 python3 scripts/score_blind.py --frozen evidence/blind2/blind-frozen.json --key tests/blind2/blind-key.csv
 ```
 
-- `run_blind.py` 只发送问题，并冻结真实回答。
+- `run_blind.py` 只发送问题，并冻结真实回答。`--engine rule|saig` 指定回答路径。
 - `score_blind.py` 是之后单独运行的评分程序。
+- `scripts/eval_dual.sh <标签>`：基准 20 题与盲测集 1–4 在规则路径和 SAIG 路径下各跑一遍，全部冻结后再统一评分。SAIG 路径会产生付费调用。
 
 最近一次实跑的数字见 [evidence/README.md](evidence/README.md)，盲测的完整过程（含修复前的失败）见 [evidence/BLIND-RESULTS.md](evidence/BLIND-RESULTS.md)。
 
 ## 怎样保证“每条史实有出处、不编造”
 
 1. **知识库只收录公开资料。**
-   - 来源共 33 个：江岸区和湖北省文物保护单位名录、国务院第八批国保通知、武汉地方志数字方志馆的《汉口租界志》《武汉市志》、武汉市政府网站及其转载报道、湖北日报、长江日报（长江网）、人民网、新华社、中国日报、中国网等官方媒体。
-   - 每条证据是表格单行或单句的逐字短摘，带定位和 sha256；全部 105 条摘录都在线逐字核验过（`scripts/verify_sources.py`）。原站点已失效的方志和旧专题页，使用 Internet Archive 快照核验，来源记录同时写明原始地址。
-   - 161 条事实各自关联明确的证据 ID，中英文表述共用同一个事实 ID；媒体报道或转述的说法，在陈述中写明出处（如“长江网2013年的介绍称…”“据报道中物业负责人介绍…”）。
-   - 2026-12-19 补充的游客常问项（建成年份、设计者、原用途/现用途、风格、层数/高度、曾用名）及取舍理由见 [docs/SOURCES-ROUND2.md](docs/SOURCES-ROUND2.md)。找不到可靠出处的项目（例如电话局和赞育药房的设计者、现用途）仍回答“暂无确切资料”。
+   - 来源共 40 个：江岸区和湖北省文物保护单位名录、国务院第八批国保通知、武汉地方志数字方志馆的《汉口租界志》《武汉市志》、武汉市政府网站及其转载报道、湖北日报、长江日报（长江网）、人民网、新华社、中国日报、中国网等官方媒体。
+   - 每条证据是表格单行或单句的逐字短摘，带定位和 sha256；全部 131 条摘录都在线逐字核验过（`scripts/verify_sources.py`）。原站点已失效的方志和旧专题页，使用 Internet Archive 快照核验，来源记录同时写明原始地址。
+   - 191 条事实各自关联明确的证据 ID，中英文表述共用同一个事实 ID；媒体报道或转述的说法，在陈述中写明出处（如“长江网2013年的介绍称…”“据报道中物业负责人介绍…”）。
+   - 2026-12-19 补充的游客常问项（建成年份、设计者、原用途/现用途、风格、层数/高度、结构、曾用名）及取舍理由见 [docs/SOURCES-ROUND2.md](docs/SOURCES-ROUND2.md)。找不到可靠出处的项目（例如电话局和赞育药房的设计者）仍回答“暂无确切资料”。
 2. **检索与生成分开。**
    - 先识别是哪栋楼和问的是什么属性。处理了别名、拼写错误、代词、比较对象，以及名录里其余 59 处“不在本导览范围”的建筑，再取出事实。
    - 回答只能由复核过的事实陈述拼成。
@@ -108,7 +113,10 @@ python3 scripts/score_blind.py --frozen evidence/blind2/blind-frozen.json --key 
    - 证据冲突无法化解。
 4. **错误前提会被纠正。** 题目里写错的年份、级别、地址，按资料纠正并附出处。几份资料记载不一致时，如实说明“记载不一”，并列出各自的出处。
 5. **网络或服务故障单独显示。** 显示为“网络故障 / 服务不可用”并提供重试，不会冒充“暂无确切资料”。
-6. **大模型没有参与作答。** 本版本不调用 LLM，回答完全由检索到的事实拼成。
+6. **大模型只帮忙理解问题和组织措辞，不决定内容。** 见下文“SAIG 大模型接入”。
+   - 是否拒答、引用哪几条证据，仍由检索决定。
+   - 模型写出的每一句都要逐句对照证据：数字、引号内文字、专有名词、字词覆盖，都必须能在该句所依据的摘录和陈述里找到。不合格的句子删除；删到不能覆盖全部事实时，退回复核过的陈述原句。
+   - 每个回答都标明走的是哪条路径。
 
 已知的资料差异在问答和出处页里如实呈现，不替资料下结论：
 - 花旗银行大楼的国保公布年份：名录“公布时间”栏为 2019，湖北省资料备注为 2006 年并入第六批全国重点文物保护单位。
@@ -135,12 +143,62 @@ python3 scripts/score_blind.py --frozen evidence/blind2/blind-frozen.json --key 
 |---|---|---|---|---|
 | ASR | faster-whisper（本机，开源） | `ASR_ENGINE`、`ASR_MODEL` | **真实，本机运行** | 免费，无需账号 |
 | TTS | macOS `say`（本机） | `TTS_ENGINE`、`TTS_VOICE_ZH`、`TTS_VOICE_EN` | **真实，本机运行** | 免费 |
-| 大模型网关 | SAIG 网关 | `SAIG_BASE_URL`、`SAIG_API_KEY`、`SAIG_MODEL` | **未配置，本版本不调用** | 付费，需另行授权 |
+| 大模型网关 | SAIG 网关（OpenAI 兼容 `/chat/completions`） | `SAIG_BASE_URL`、`SAIG_API_KEY`、`SAIG_MODEL` 及调参变量（见下文） | **真实可用**（本机 `.env` 已配置，2026-12-19 实测） | 付费；用户已授权本题接入 |
 | 云端 TTS | 火山引擎 | `VOLC_TTS_API_KEY`、`VOLC_TTS_APP_ID` | **未配置，本版本不调用** | 付费，需另行授权 |
 
-- `/ready` 和评委页会如实显示“未配置”。
+- `/ready` 和评委页如实显示每个外部服务的状态：真实可用 / 已配置未验证 / 上游故障 / 未配置 / 测试环境停用。
 - 测试桩只出现在 `backend/tests/test_failures.py`，用于注入故障；业务代码里没有桩，也不会在服务缺失时返回演示结果。
 - 密钥只放在被 gitignore 的 `.env` 里，不会进入前端、日志或报告。
+
+## SAIG 大模型接入
+
+**改动的文件**
+- 新增：
+  - `backend/app/llm.py`：唯一的模型调用服务；
+  - `backend/app/saig_qa.py`：问题理解和受约束措辞；
+  - `backend/migrations/0003_llm.sql`：`llm_calls` 调用记录表；
+  - 测试 `backend/tests/test_llm.py`（L01–L13）和 `backend/tests/test_saig_real.py`（R01–R05）；
+  - `frontend/tools/saig-evidence.mjs`。
+- 修改：
+  - 后端 `qa.py`、`retrieval.py`、`compose.py`、`main.py`；
+  - 评测 `judge.py`、`worker.py`；
+  - 脚本 `scripts/test-real.sh`、`scripts/_env.sh`、`scripts/run_blind.py`、`scripts/score_blind.py`、`scripts/export_benchmark.py`；
+  - 前端 `api.ts`、`AskPage.tsx`、`JudgePage.tsx`；
+  - `.env.example`。
+
+**怎样启动**
+- 在被 gitignore 的根目录 `.env` 里填好 `SAIG_BASE_URL`、`SAIG_API_KEY`、`SAIG_MODEL`，然后照常运行 `./scripts/start.sh`。
+- 开发模式下，如果环境变量和 `.env` 都没有密钥，启动脚本会在关闭回显的情况下尝试读取 macOS 钥匙串项 `SAIG-2026-Claude-Code`（账户 qidu），读不到就当作未配置。
+- 测试环境默认关闭 SAIG（`SAIG_IN_TESTS=1` 才打开），所以 `test-all.sh` 不产生付费调用。
+
+**怎样调用模型**
+- 前端只调用本服务。
+- 问答接口 `POST /api/v1/questions` 的 `engine` 字段：
+  - `auto`（默认，SAIG 可用时使用 SAIG）；
+  - `saig`（要求走 SAIG，失败则回落并标明）；
+  - `rule`（只用规则）。
+- 回答里的 `generation.path` 说明实际走的路径：`saig`（SAIG 组织措辞，每句已核对）、`saig_nlu_template`（SAIG 只参与理解问题，措辞用复核陈述）、`rule_fallback`（SAIG 不可用或超时，回到规则）、`rule`。同一处还记录了调用次数、耗时和 requestId。
+- 连通性自检：`POST /api/v1/llm/probe`，需要演示令牌，每分钟限 3 次。只能发送固定提示“只回复 SAIG OK”。评委页的“SAIG 实测”按钮就是走这条链路。
+- 调用记录：`GET /api/v1/llm/calls`，需要演示令牌。不保存密钥，提示词只记哈希和长度。
+
+**怎样切换模型**
+- 改 `.env` 里的 `SAIG_MODEL`，若换了网关再改 `SAIG_BASE_URL`，然后重启。
+- 网关需兼容 OpenAI `/chat/completions`，并支持 `response_format: json_object`。不支持时会自动去掉该参数重试，并用 schema 校验加有限次修复兜底。
+
+**生产环境变量（只列名字）**
+- 必填：`SAIG_BASE_URL`、`SAIG_API_KEY`、`SAIG_MODEL`。
+- 调优：`SAIG_TIMEOUT_S`、`SAIG_BUDGET_S`、`SAIG_QA_BUDGET_S`、`SAIG_MAX_RETRIES`、`SAIG_MAX_CONCURRENCY`、`SAIG_RATE_LIMIT_PER_MIN`、`SAIG_JSON_MODE`、`SAIG_MAX_REPAIRS`、`SAIG_TEMPERATURE`。
+- 开关：`SAIG_DISABLED`；`SAIG_IN_TESTS` 仅测试用。
+
+**容错**
+- 单次超时、每题总预算、并发上限和每分钟限流都可配置。
+- 401/403 判为鉴权失败，不重试；429 按 Retry-After 有限重试；5xx、超时和网络错误有限退避重试。
+- 每次调用都带 `X-Request-Id`，并记录上游 id。日志已脱敏。
+
+**真实测试结果（2026-12-19，qwen4-max）**
+- 浏览器 → 本服务 → SAIG 的链路实测：回复 “SAIG OK”。脱敏证据见 `evidence/saig/probe.json` 和两张截图。
+- `test-real.sh` 中 R01–R05 5/5 通过，本次网关调用 6 次（`evidence/saig/test-real-saig.json`）。
+- 双路径评测的结果见 [evidence/BLIND-RESULTS.md](evidence/BLIND-RESULTS.md)。
 
 ## 依赖与许可
 
@@ -153,8 +211,15 @@ python3 scripts/score_blind.py --frozen evidence/blind2/blind-frozen.json --key 
 | React 18、react-router-dom 6 | 前端 | MIT | npm |
 | Vite 5、TypeScript 5.6 | 构建 | MIT / Apache-2.0 | npm |
 | @playwright/test | 浏览器 E2E（使用本机 Chrome） | Apache-2.0 | npm |
+| three 0.187.0（开发依赖 @types/three 0.187.0） | 讲解页声场动效，仅在讲解页按需加载 | MIT / MIT | npm |
 
-所有版本都锁定在 `backend/requirements.lock` 和 `frontend/package-lock.json`。没有系统级安装，也没有付费依赖。
+所有版本都锁定在 `backend/requirements.lock` 和 `frontend/package-lock.json`。没有系统级安装。唯一的付费外部服务是 SAIG 大模型网关，已获授权。
+
+three.js 的包体变化（生产构建）：
+- 主包 246,406 → 252,889 字节，gzip 后 79,831 → 82,520，增加约 2.7 KB。
+- 按需加载的 `three-lite` 分包 517,426 字节，gzip 后 127,212，只在讲解页下载。
+
+细节见 [evidence/motion/README.md](evidence/motion/README.md)。
 
 ## 目录
 

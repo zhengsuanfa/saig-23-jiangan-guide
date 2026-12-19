@@ -252,6 +252,90 @@
    "published_note": "页面显示更新时间",
    "kind": "government_site",
    "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-CNII-TEL2024",
+   "title": "守护通信 服务人民 武汉电信合作路局址140年的传承与记忆",
+   "title_en": "Wuhan Telecom's Hezuo Road office: 140 years",
+   "org": "人民邮电报（工业和信息化部新闻宣传中心）",
+   "platform": "中国信息产业网 cnii.com.cn（人民邮电报电子版）",
+   "url": "https://www.cnii.com.cn/rmydb/202410/t20241014_606767.html",
+   "published_at": "2024-10-14",
+   "published_note": "报道对象为江岸区合作路的武汉电信合作路局址，未写明门牌号",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-HBTV-TEL2024",
+   "title": "文物开讲·75年75个故事 | 我国第一个光纤通信系统工程",
+   "title_en": "Heritage stories: China's first optical-fibre communication project",
+   "org": "长江云（湖北广播电视台）",
+   "platform": "news.hbtv.com.cn",
+   "url": "https://news.hbtv.com.cn/p/4472024.html",
+   "published_at": "2024-09-26",
+   "published_note": "",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-HBTV-JH2023",
+   "title": "百年历史建筑江汉饭店恢复原貌",
+   "title_en": "Century-old Jianghan Hotel restored",
+   "org": "长江云（湖北广播电视台）",
+   "platform": "news.hbtv.com.cn",
+   "url": "https://news.hbtv.com.cn/p/2636573.html",
+   "published_at": "2023-09-05",
+   "published_note": "",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-CNS-JH2019V",
+   "title": "武汉百年老建筑原江汉饭店突发大火 市民感叹可惜",
+   "title_en": "Fire at the century-old former Jianghan Hotel in Wuhan (video report)",
+   "org": "中国新闻网",
+   "platform": "www.chinanews.com（中新网视频，解说词文字稿）",
+   "url": "https://www.chinanews.com/shipin/cns/2019/07-14/news823646.shtml",
+   "published_at": "2019-07-14",
+   "published_note": "视频页的解说词文字",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-JCW-JH2013",
+   "title": "武汉江汉饭店黄金路段荒置近3年 生死仍未卜",
+   "title_en": "Wuhan's Jianghan Hotel, idle for nearly 3 years",
+   "org": "荆楚网（湖北日报网）",
+   "platform": "荆楚网（Internet Archive 2013-12-16 快照）",
+   "url": "https://web.archive.org/web/20131216060128/http://news.cnhubei.com/xw/jj/201312/t2787691.shtml",
+   "published_at": "2013-12-15",
+   "published_note": "原站点 2026-12-19 本机访问超时，使用 Internet Archive 快照核验；原始地址：http://news.cnhubei.com/xw/jj/201312/t2787691.shtml",
+   "kind": "official_media_archived",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-JCW-JM2015",
+   "title": "94岁景明大楼明年5月换装亮相",
+   "title_en": "The 94-year-old Jingming Building to reopen next May",
+   "org": "荆楚网（转载长江商报）",
+   "platform": "荆楚网（Internet Archive 2026-06-18 快照）",
+   "url": "https://web.archive.org/web/20260618053052/http://wh.cnhubei.com/gygs/201510/t3423105.shtml",
+   "published_at": "2015-10-22",
+   "published_note": "原站点 2026-12-19 本机访问超时，使用 Internet Archive 快照核验；原始地址：http://wh.cnhubei.com/gygs/201510/t3423105.shtml；正文标“长江商报消息”",
+   "kind": "official_media_archived",
+   "reuse_note": "仅保存定位句的短摘。"
+  },
+  {
+   "id": "S-CTDSB-JM2026",
+   "title": "武汉城投城市更新研究院揭牌成立",
+   "title_en": "Wuhan urban-renewal institute opens in the Jingming Building",
+   "org": "极目新闻（楚天都市报）",
+   "platform": "www.ctdsb.net",
+   "url": "https://www.ctdsb.net/c1740_202607/2807137.html",
+   "published_at": "2026-07-21",
+   "published_note": "",
+   "kind": "official_media",
+   "reuse_note": "仅保存定位句的短摘。"
   }
  ],
  "evidence": [
@@ -631,6 +715,188 @@
    "source_id": "S-WH-OVERVIEW",
    "locator": "“宗教”段（以“武汉宗教历史悠久”开头）倒数第2句（“全市有全国重点寺观…”句）分号之后至句末",
    "excerpt": "全省重点宗教场所有佛教莲溪寺、古德寺，伊斯兰教汉口民权路清真寺、二七街清真寺、武昌起义门清真寺，天主教汉口上海路教堂、武昌花园山教堂、汉阳显正街教堂，基督教汉口荣光堂、救世堂和武昌堂、青山堂。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-TEL-SITE",
+   "source_id": "S-CNII-TEL2024",
+   "locator": "正文第1段第2句",
+   "excerpt": "这里曾是汉口电报局与汉口电话局的所在地，它们共同见证了武汉电信百年的发展历程。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-TEL-4F",
+   "source_id": "S-CNII-TEL2024",
+   "locator": "正文第2段第2句",
+   "excerpt": "其四层钢筋混凝土结构，配以仿麻石粉刷的外墙和横向线槽的装饰，显得既朴实又轻盈。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-TEL-COLUMN",
+   "source_id": "S-CNII-TEL2024",
+   "locator": "正文第2段第3句",
+   "excerpt": "古典柱式的设计语言，加上顶部三角形的牌面，使得整个建筑既庄重又不失优雅。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-TEL-NOW",
+   "source_id": "S-CNII-TEL2024",
+   "locator": "正文第4段第1句",
+   "excerpt": "如今，合作路局已发展成为武汉电信的重要组成部分，开展传输网、数据网、接入网、防汛抗灾等重要工作。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-TEL-EURO",
+   "source_id": "S-HBTV-TEL2024",
+   "locator": "正文第2段第1句",
+   "excerpt": "在老汉口中山大道的繁华街角，一座承载着厚重历史的欧式建筑静静地伫立，这里是湖北省文物保护单位——汉口电话局旧址，是武汉电信局的前身。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-1919",
+   "source_id": "S-HBTV-JH2023",
+   "locator": "正文第1段第1句",
+   "excerpt": "位于武汉市胜利街245号的江汉饭店是湖北省重点文物保护单位,由法国商人1919年建成。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-RESTORE",
+   "source_id": "S-HBTV-JH2023",
+   "locator": "正文第1段第3句",
+   "excerpt": "近日，这座百年历史建筑江汉饭店经过4年施工，已恢复原貌。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-CB-RC",
+   "source_id": "S-CHINACOM-2019",
+   "locator": "正文“中国最早的电梯如今还能使用”小节第3段（钟先生引语）第1句",
+   "excerpt": "“这栋大楼地基稳固，而且使用了当时最先进的钢筋混凝土工艺，所以历经百年光阴，主体结构依然坚固。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-XT-LATER",
+   "source_id": "S-CJN-2013",
+   "locator": "正文末段（全段一句）",
+   "excerpt": "现为国家物质诸备局设计院办公用地。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-XT-CAPTION",
+   "source_id": "S-CJN-2013",
+   "locator": "正文首张图片说明",
+   "excerpt": "俄商新泰大楼，侧立面外墙以厚实的方格形成墙体和窗户，尤显古典主义与现代主义结合的趣味",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-YK-NEOCLASSIC",
+   "source_id": "S-CJN-2013-YK",
+   "locator": "正文第1段（全段一句）句末",
+   "excerpt": "你能感受到这一种东方向西方的“匍匐”—— 一幢比欧洲还欧洲的新古典主义建筑。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-JM-6F",
+   "source_id": "S-JCW-JM2015",
+   "locator": "正文第2段第2句",
+   "excerpt": "它曾是武汉历史上最重要的一个外资建筑设计机构——英资景明洋行为自己设计建造的6层大楼，是当时汉口最高的钢筋混凝土建筑。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-JM-STYLE15",
+   "source_id": "S-JCW-JM2015",
+   "locator": "正文第2段第3句",
+   "excerpt": "该大楼是一幢具有西方古典主义元素特征的早期现代主义建筑，大楼平面布局合理，功能紧凑；",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-JM-POSTWAR",
+   "source_id": "S-JCW-JM2015",
+   "locator": "正文第3段第1句",
+   "excerpt": "第二次世界大战后，景明洋行停办，景明大楼改为一座外侨公寓。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-JM-2016",
+   "source_id": "S-CTDSB-JM2026",
+   "locator": "正文“本次研究院落地的汉口景明大楼”之后一段",
+   "excerpt": "据了解，该建筑始建于1921年，由英资景明洋行设计，是全国重点文物保护单位“汉口近代建筑群”重要组成部分，2016年已完成保护性修缮，实现历史建筑的“活化”。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-JM-2026",
+   "source_id": "S-CTDSB-JM2026",
+   "locator": "正文第1段第1句",
+   "excerpt": "近日，武汉城投城市更新研究院在百年历史建筑汉口景明大楼揭牌成立。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-FRENCH",
+   "source_id": "S-CNS-JH2019V",
+   "locator": "解说词第7段第1句",
+   "excerpt": "位于武汉市汉口蔡锷路口、胜利街与中山大道交接处的原江汉饭店大楼是一幢法式建筑。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-STERN",
+   "source_id": "S-CNS-JH2019V",
+   "locator": "解说词第7段第2句",
+   "excerpt": "据公开资料显示，该饭店于20世纪10年代建成开业，设计师法籍犹太人史德生夫妇为这栋建筑取名“德明饭店”。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-1954C",
+   "source_id": "S-CNS-JH2019V",
+   "locator": "解说词第8段第1句",
+   "excerpt": "1954年，“德明饭店”更名为“江汉饭店”。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-MEANING",
+   "source_id": "S-CNS-JH2019V",
+   "locator": "解说词第7段第3句",
+   "excerpt": "“德明”取自法语，意为“终点”。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-RECEPTION",
+   "source_id": "S-CNS-JH2019V",
+   "locator": "解说词第8段第2句",
+   "excerpt": "更名之后，江汉饭店成为新中国外交和重要政治接待活动的一个缩影，曾接待过胡志明、赫鲁晓夫、尼赫鲁等国际知名人士。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-1900",
+   "source_id": "S-JCW-JH2013",
+   "locator": "正文“黄金路段百年名店闲置三年”小节第7段第3句",
+   "excerpt": "实际上，当1900年犹太建筑师史德生拿出图纸之时，这里就是当时中国最引人注目的建筑之一。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-1914",
+   "source_id": "S-JCW-JH2013",
+   "locator": "正文“黄金路段百年名店闲置三年”小节第7段第4句",
+   "excerpt": "1914年，史德生建成了这座高三层的法式建筑，取名“德明饭店”。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-HOTEL",
+   "source_id": "S-JCW-JH2013",
+   "locator": "正文“黄金路段百年名店闲置三年”小节第8段第1句",
+   "excerpt": "从民国时期到解放初，这座饭店，一直是近现代以来大汉口最为高级的官方旅馆。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-1954J",
+   "source_id": "S-JCW-JH2013",
+   "locator": "正文“黄金路段百年名店闲置三年”小节第8段第2句",
+   "excerpt": "1954年，“德明饭店”更名为“江汉饭店”。",
+   "match": "sentence"
+  },
+  {
+   "id": "E-V-DM-CLOSED",
+   "source_id": "S-JCW-JH2013",
+   "locator": "正文“2011年3月”一段第1句",
+   "excerpt": "2011年3月，随着香港合资方的撤出，江汉饭店完全停业。",
    "match": "sentence"
   }
  ],
@@ -1789,6 +2055,645 @@
      "What is the Shanghai Road church today?"
     ]
    }
+  },
+  {
+   "id": "telephone.site.cnii24",
+   "building_id": "telephone",
+   "attribute": "original_use",
+   "value": "汉口电报局与汉口电话局的所在地",
+   "statement_zh": "《人民邮电报》2024年10月介绍江岸区合作路的武汉电信合作路局址时写道，这里曾是汉口电报局与汉口电话局的所在地；江岸区名录记载汉口电话局旧址位于合作路51号。",
+   "statement_en": "A People's Posts and Telecommunications News report (October 2024) on Wuhan Telecom's office on Hezuo Road in Jiang'an says the site was once home to the Hankou Telegraph Office and the Hankou Telephone Office; the Jiang'an district list gives the address of the former Hankou Telephone Office as No. 51 Hezuo Road.",
+   "evidence_ids": [
+    "E-V-TEL-SITE",
+    "E-LIST-telephone"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "汉口电话局旧址原来是做什么的？",
+     "电话局这栋楼以前是干什么用的？"
+    ],
+    "en": [
+     "What was the old Hankou Telephone Office building used for?"
+    ]
+   },
+   "note": "定位说明：报道对象为合作路的武汉电信合作路局址，报道未写门牌号"
+  },
+  {
+   "id": "telephone.floors.cnii24",
+   "building_id": "telephone",
+   "attribute": "floors",
+   "value": "四层",
+   "statement_zh": "《人民邮电报》2024年10月介绍江岸区合作路的武汉电信合作路局址（汉口电话局旧址所在的合作路）时写道，这座老建筑为四层钢筋混凝土结构。",
+   "statement_en": "Describing the old building of Wuhan Telecom's office on Hezuo Road (the road where the former Hankou Telephone Office stands), People's Posts and Telecommunications News (October 2024) says it is a four-storey reinforced-concrete structure.",
+   "evidence_ids": [
+    "E-V-TEL-4F"
+   ],
+   "answer_type": "count",
+   "questions": {
+    "zh": [
+     "汉口电话局旧址有几层？",
+     "电话局大楼多少层？"
+    ],
+    "en": [
+     "How many floors does the Hankou Telephone Office building have?"
+    ]
+   },
+   "note": "定位说明：报道对象为合作路的武汉电信合作路局址，报道未写门牌号"
+  },
+  {
+   "id": "telephone.structure.cnii24",
+   "building_id": "telephone",
+   "attribute": "structure",
+   "value": "钢筋混凝土结构",
+   "statement_zh": "《人民邮电报》2024年10月介绍江岸区合作路的武汉电信合作路局址（汉口电话局旧址所在的合作路）时写道，这座老建筑为钢筋混凝土结构，外墙为仿麻石粉刷并配横向线槽装饰。",
+   "statement_en": "People's Posts and Telecommunications News (October 2024), describing the old building of Wuhan Telecom's office on Hezuo Road (the road where the former Hankou Telephone Office stands), says it has a reinforced-concrete structure with imitation-granite rendered walls and horizontal grooves.",
+   "evidence_ids": [
+    "E-V-TEL-4F"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "汉口电话局旧址是什么结构？",
+     "电话局大楼用什么材料建的？"
+    ],
+    "en": [
+     "What is the Hankou Telephone Office building made of?"
+    ]
+   },
+   "note": "定位说明：报道对象为合作路的武汉电信合作路局址，报道未写门牌号"
+  },
+  {
+   "id": "telephone.style.hbtv24",
+   "building_id": "telephone",
+   "attribute": "style",
+   "value": "欧式建筑",
+   "statement_zh": "长江云2024年9月“文物开讲”报道称，湖北省文物保护单位汉口电话局旧址是一座欧式建筑；《人民邮电报》2024年介绍合作路局址的老建筑时，提到其古典柱式的设计语言和顶部三角形的牌面。",
+   "statement_en": "A Changjiang Cloud “heritage stories” report (September 2024) calls the former Hankou Telephone Office, a Hubei provincial heritage site, a European-style building; People's Posts and Telecommunications News (2024) mentions the classical columns and the triangular pediment of the old Hezuo Road office building.",
+   "evidence_ids": [
+    "E-V-TEL-EURO",
+    "E-V-TEL-COLUMN"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "汉口电话局旧址是什么风格？",
+     "电话局大楼是什么样式的建筑？"
+    ],
+    "en": [
+     "What style is the Hankou Telephone Office building?"
+    ]
+   }
+  },
+  {
+   "id": "telephone.history.hbtv24",
+   "building_id": "telephone",
+   "attribute": "later_use",
+   "value": "武汉电信局的前身",
+   "statement_zh": "长江云2024年9月“文物开讲”报道称，汉口电话局旧址是武汉电信局的前身。",
+   "statement_en": "A Changjiang Cloud “heritage stories” report (September 2024) says the Hankou Telephone Office was the forerunner of the Wuhan Telecommunications Bureau.",
+   "evidence_ids": [
+    "E-V-TEL-EURO"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "汉口电话局后来变成了什么？",
+     "电话局和武汉电信有什么关系？"
+    ],
+    "en": [
+     "What did the Hankou Telephone Office later become?"
+    ]
+   }
+  },
+  {
+   "id": "telephone.now.cnii24",
+   "building_id": "telephone",
+   "attribute": "current_use",
+   "value": "合作路局已发展成为武汉电信的重要组成部分",
+   "statement_zh": "《人民邮电报》2024年10月报道称，如今合作路局已发展成为武汉电信的重要组成部分，开展传输网、数据网、接入网、防汛抗灾等工作；报道没有说明这些业务是否都在汉口电话局旧址这栋老楼里。",
+   "statement_en": "People's Posts and Telecommunications News (October 2024) says the Hezuo Road office is now an important part of Wuhan Telecom, handling transmission, data and access networks and flood-season work; the report does not say whether all of this happens inside the old Hankou Telephone Office building.",
+   "evidence_ids": [
+    "E-V-TEL-NOW"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "汉口电话局旧址现在做什么用？",
+     "电话局大楼现在还在用吗？"
+    ],
+    "en": [
+     "What is the Hankou Telephone Office building used for now?"
+    ]
+   }
+  },
+  {
+   "id": "deming.style.media",
+   "building_id": "deming",
+   "attribute": "style",
+   "value": "法式建筑",
+   "statement_zh": "中新网2019年报道称原江汉饭店（德明饭店）大楼是一幢法式建筑；荆楚网2013年报道同样把德明饭店称作法式建筑。",
+   "statement_en": "A China News Service report (2019) describes the former Jianghan Hotel (Deming Hotel) as a French-style building; a Jingchu Net report (2013) also calls the Deming Hotel a French-style building.",
+   "evidence_ids": [
+    "E-V-DM-FRENCH",
+    "E-V-DM-1914"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "德明饭店是什么风格？",
+     "江汉饭店是什么样式的建筑？"
+    ],
+    "en": [
+     "What style is the Deming Hotel?"
+    ]
+   }
+  },
+  {
+   "id": "deming.architect.media",
+   "building_id": "deming",
+   "attribute": "architect",
+   "value": "史德生",
+   "statement_zh": "中新网2019年报道称德明饭店的设计师是法籍犹太人史德生夫妇；荆楚网2013年报道的写法是“犹太建筑师史德生”。",
+   "statement_en": "A China News Service report (2019) names the designers of the Deming Hotel as the French Jewish couple Shi Desheng (史德生); a Jingchu Net report (2013) writes “the Jewish architect Shi Desheng”.",
+   "evidence_ids": [
+    "E-V-DM-STERN",
+    "E-V-DM-1900"
+   ],
+   "answer_type": "person",
+   "questions": {
+    "zh": [
+     "德明饭店是谁设计的？",
+     "江汉饭店的建筑师是谁？"
+    ],
+    "en": [
+     "Who designed the Deming Hotel?"
+    ]
+   },
+   "note": "两篇报道均为媒体转述，中新网以“据公开资料显示”引出"
+  },
+  {
+   "id": "deming.rename.media",
+   "building_id": "deming",
+   "attribute": "name",
+   "value": "1954年，“德明饭店”更名为“江汉饭店”",
+   "statement_zh": "中新网2019年和荆楚网2013年的报道都记载：1954年，“德明饭店”更名为“江汉饭店”。",
+   "statement_en": "Both a China News Service report (2019) and a Jingchu Net report (2013) record that in 1954 the Deming Hotel was renamed the Jianghan Hotel.",
+   "evidence_ids": [
+    "E-V-DM-1954C",
+    "E-V-DM-1954J"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "德明饭店什么时候改名江汉饭店？",
+     "江汉饭店这个名字是哪年起的？"
+    ],
+    "en": [
+     "When was the Deming Hotel renamed the Jianghan Hotel?"
+    ]
+   }
+  },
+  {
+   "id": "deming.meaning.cns19",
+   "building_id": "deming",
+   "attribute": "name",
+   "value": "“德明”取自法语，意为“终点”",
+   "statement_zh": "中新网2019年视频报道的解说称，德明饭店的“德明”取自法语，意为“终点”。",
+   "statement_en": "The narration of a China News Service video report (2019) says the name “Deming” of the Deming Hotel comes from French and means “terminus”.",
+   "evidence_ids": [
+    "E-V-DM-MEANING"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "德明饭店的“德明”是什么意思？",
+     "德明这个名字怎么来的？"
+    ],
+    "en": [
+     "What does the name Deming mean?"
+    ]
+   }
+  },
+  {
+   "id": "deming.hotel.jcw13",
+   "building_id": "deming",
+   "attribute": "original_use",
+   "value": "大汉口最为高级的官方旅馆",
+   "statement_zh": "荆楚网2013年报道称，从民国时期到解放初，德明饭店一直是近现代以来大汉口最为高级的官方旅馆。",
+   "statement_en": "A Jingchu Net report (2013) says that from the Republican era to the first years after Liberation the Deming Hotel was the most prestigious official hotel of greater Hankou.",
+   "evidence_ids": [
+    "E-V-DM-HOTEL"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "德明饭店原来是做什么的？",
+     "德明饭店当年是什么样的旅馆？"
+    ],
+    "en": [
+     "What was the Deming Hotel originally?"
+    ]
+   }
+  },
+  {
+   "id": "deming.reception.cns19",
+   "building_id": "deming",
+   "attribute": "later_use",
+   "value": "成为新中国外交和重要政治接待活动的一个缩影",
+   "statement_zh": "中新网2019年报道称，1954年“德明饭店”更名为“江汉饭店”之后，江汉饭店成为新中国外交和重要政治接待活动的一个缩影，曾接待过胡志明、赫鲁晓夫、尼赫鲁等国际知名人士。",
+   "statement_en": "A China News Service report (2019) says that after the Deming Hotel was renamed the Jianghan Hotel in 1954, it became emblematic of New China's diplomatic and major political receptions, and once received international figures such as Ho Chi Minh, Khrushchev and Nehru.",
+   "evidence_ids": [
+    "E-V-DM-RECEPTION",
+    "E-V-DM-1954C"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "德明饭店后来做什么用？",
+     "江汉饭店接待过哪些人？"
+    ],
+    "en": [
+     "What was the Jianghan Hotel used for later?"
+    ]
+   },
+   "note": "只原样转述报道中的人物名单，不扩写具体事件"
+  },
+  {
+   "id": "deming.closed.jcw13",
+   "building_id": "deming",
+   "attribute": "later_use",
+   "value": "江汉饭店完全停业",
+   "statement_zh": "荆楚网2013年报道记载，2011年3月，随着香港合资方的撤出，江汉饭店（原德明饭店）完全停业。",
+   "statement_en": "A Jingchu Net report (2013) records that in March 2011, after the Hong Kong joint-venture partner withdrew, the Jianghan Hotel (former Deming Hotel) closed completely.",
+   "evidence_ids": [
+    "E-V-DM-CLOSED"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "江汉饭店什么时候停业的？",
+     "德明饭店为什么关门？"
+    ],
+    "en": [
+     "When did the Jianghan Hotel close?"
+    ]
+   }
+  },
+  {
+   "id": "deming.restored.hbtv23",
+   "building_id": "deming",
+   "attribute": "renovation",
+   "value": "经过4年施工，已恢复原貌",
+   "statement_zh": "长江云2023年9月报道称，百年历史建筑江汉饭店（原德明饭店）经过4年施工，已恢复原貌。",
+   "statement_en": "A Changjiang Cloud report (September 2023) says the century-old Jianghan Hotel (former Deming Hotel) has been restored to its original appearance after 4 years of work.",
+   "evidence_ids": [
+    "E-V-DM-RESTORE"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "德明饭店修好了吗？",
+     "江汉饭店修缮完成了吗？"
+    ],
+    "en": [
+     "Has the Deming Hotel been restored?"
+    ]
+   }
+  },
+  {
+   "id": "deming.built1914.jcw13",
+   "building_id": "deming",
+   "attribute": "completion_year",
+   "value": "1914年，史德生建成",
+   "statement_zh": "荆楚网2013年报道记载，1914年，史德生建成了这座高三层的法式建筑，取名“德明饭店”。",
+   "statement_en": "A Jingchu Net report (2013) records that Shi Desheng completed this three-storey French-style building in 1914 and named it the Deming Hotel.",
+   "evidence_ids": [
+    "E-V-DM-1914"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "德明饭店哪年建成？"
+    ],
+    "en": [
+     "When was the Deming Hotel built?"
+    ]
+   }
+  },
+  {
+   "id": "deming.built1919.hbtv23",
+   "building_id": "deming",
+   "attribute": "completion_year",
+   "value": "由法国商人1919年建成",
+   "statement_zh": "长江云2023年9月报道称，位于胜利街245号的江汉饭店（原德明饭店）由法国商人1919年建成。",
+   "statement_en": "A Changjiang Cloud report (September 2023) says the Jianghan Hotel (former Deming Hotel) at No. 245 Shengli Street was completed by French merchants in 1919.",
+   "evidence_ids": [
+    "E-V-DM-1919"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "德明饭店哪年建成？",
+     "江汉饭店是谁建的？"
+    ],
+    "en": [
+     "When was the Deming Hotel built?"
+    ]
+   }
+  },
+  {
+   "id": "deming.floors3.jcw13",
+   "building_id": "deming",
+   "attribute": "floors",
+   "value": "高三层",
+   "statement_zh": "荆楚网2013年报道称德明饭店是一座高三层的法式建筑。",
+   "statement_en": "A Jingchu Net report (2013) describes the Deming Hotel as a three-storey French-style building.",
+   "evidence_ids": [
+    "E-V-DM-1914"
+   ],
+   "answer_type": "count",
+   "questions": {
+    "zh": [
+     "德明饭店有几层？"
+    ],
+    "en": [
+     "How many floors does the Deming Hotel have?"
+    ]
+   }
+  },
+  {
+   "id": "jingming.floors.jcw15",
+   "building_id": "jingming",
+   "attribute": "floors",
+   "value": "6层大楼",
+   "statement_zh": "荆楚网2015年转载的长江商报报道称，景明大楼是英资景明洋行为自己设计建造的6层大楼。",
+   "statement_en": "A Changjiang Business Daily report carried by Jingchu Net (2015) says the Jingming Building is a 6-storey building that the British firm Hemmings & Berkley designed and built for itself.",
+   "evidence_ids": [
+    "E-V-JM-6F"
+   ],
+   "answer_type": "count",
+   "questions": {
+    "zh": [
+     "景明大楼有几层？",
+     "景明大楼多少层？"
+    ],
+    "en": [
+     "How many floors does the Jingming Building have?"
+    ]
+   }
+  },
+  {
+   "id": "jingming.selfuse.jcw15",
+   "building_id": "jingming",
+   "attribute": "original_use",
+   "value": "英资景明洋行为自己设计建造",
+   "statement_zh": "荆楚网2015年转载的长江商报报道称，景明大楼“曾是武汉历史上最重要的一个外资建筑设计机构——英资景明洋行为自己设计建造的6层大楼”。",
+   "statement_en": "A Changjiang Business Daily report carried by Jingchu Net (2015) says the Jingming Building was built by Hemmings & Berkley, described as the most important foreign architectural design firm in Wuhan's history, as its own 6-storey building.",
+   "evidence_ids": [
+    "E-V-JM-6F"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "景明大楼原来是做什么的？",
+     "景明大楼当年是谁在用？"
+    ],
+    "en": [
+     "What was the Jingming Building originally used for?"
+    ]
+   }
+  },
+  {
+   "id": "jingming.structure.jcw15",
+   "building_id": "jingming",
+   "attribute": "structure",
+   "value": "钢筋混凝土建筑",
+   "statement_zh": "荆楚网2015年转载的长江商报报道称，景明大楼是当时汉口最高的钢筋混凝土建筑。",
+   "statement_en": "A Changjiang Business Daily report carried by Jingchu Net (2015) says the Jingming Building was then the tallest reinforced-concrete building in Hankou.",
+   "evidence_ids": [
+    "E-V-JM-6F"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "景明大楼是什么结构？",
+     "景明大楼用什么建的？"
+    ],
+    "en": [
+     "What is the Jingming Building made of?"
+    ]
+   }
+  },
+  {
+   "id": "jingming.style.jcw15",
+   "building_id": "jingming",
+   "attribute": "style",
+   "value": "具有西方古典主义元素特征的早期现代主义建筑",
+   "statement_zh": "荆楚网2015年转载的长江商报报道称，景明大楼是一幢具有西方古典主义元素特征的早期现代主义建筑。",
+   "statement_en": "A Changjiang Business Daily report carried by Jingchu Net (2015) calls the Jingming Building an early modernist building with Western classical elements.",
+   "evidence_ids": [
+    "E-V-JM-STYLE15"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "景明大楼是什么风格？"
+    ],
+    "en": [
+     "What style is the Jingming Building?"
+    ]
+   }
+  },
+  {
+   "id": "jingming.postwar.jcw15",
+   "building_id": "jingming",
+   "attribute": "later_use",
+   "value": "景明大楼改为一座外侨公寓",
+   "statement_zh": "荆楚网2015年转载的长江商报报道称，第二次世界大战后，景明洋行停办，景明大楼改为一座外侨公寓。",
+   "statement_en": "A Changjiang Business Daily report carried by Jingchu Net (2015) says that after the Second World War the firm closed and the Jingming Building became an apartment house for foreign residents.",
+   "evidence_ids": [
+    "E-V-JM-POSTWAR"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "景明大楼后来做什么用？",
+     "二战后景明大楼变成了什么？"
+    ],
+    "en": [
+     "What was the Jingming Building used for later?"
+    ]
+   },
+   "note": "同段提到的1948年事件涉及具体人物，讲解不展开"
+  },
+  {
+   "id": "jingming.restored.ctdsb26",
+   "building_id": "jingming",
+   "attribute": "renovation",
+   "value": "2016年已完成保护性修缮",
+   "statement_zh": "极目新闻2026年7月报道称，汉口景明大楼2016年已完成保护性修缮。",
+   "statement_en": "A Jimu News report (July 2026) says the protective restoration of the Jingming Building was completed in 2016.",
+   "evidence_ids": [
+    "E-V-JM-2016"
+   ],
+   "answer_type": "year",
+   "questions": {
+    "zh": [
+     "景明大楼修缮过吗？",
+     "景明大楼哪年修缮完成？"
+    ],
+    "en": [
+     "When was the Jingming Building restored?"
+    ]
+   }
+  },
+  {
+   "id": "jingming.now.ctdsb26",
+   "building_id": "jingming",
+   "attribute": "current_use",
+   "value": "武汉城投城市更新研究院在百年历史建筑汉口景明大楼揭牌成立",
+   "statement_zh": "极目新闻2026年7月报道称，武汉城投城市更新研究院在百年历史建筑汉口景明大楼揭牌成立。",
+   "statement_en": "A Jimu News report (July 2026) says the Wuhan Urban Construction Investment urban-renewal institute was inaugurated in the century-old Jingming Building.",
+   "evidence_ids": [
+    "E-V-JM-2026"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "景明大楼现在做什么用？",
+     "景明大楼里现在是什么单位？"
+    ],
+    "en": [
+     "What is the Jingming Building used for now?"
+    ]
+   }
+  },
+  {
+   "id": "citibank.structure.cc19",
+   "building_id": "citibank",
+   "attribute": "structure",
+   "value": "钢筋混凝土工艺",
+   "statement_zh": "中国网2019年转载楚天都市报的报道中，汉口花旗银行大楼的物业负责人介绍，这栋大楼使用了当时最先进的钢筋混凝土工艺。",
+   "statement_en": "In a Chutian Metropolis Daily report carried by China.com.cn (2019), the property manager of the Citibank Building says it was built with what was then the most advanced reinforced-concrete technique.",
+   "evidence_ids": [
+    "E-V-CB-RC"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "花旗银行大楼是什么结构？",
+     "花旗银行大楼用什么建的？"
+    ],
+    "en": [
+     "What is the Citibank Building made of?"
+    ]
+   },
+   "note": "出自报道转述的物业负责人介绍"
+  },
+  {
+   "id": "hsbc.rc.cjn13",
+   "building_id": "hsbc",
+   "attribute": "structure",
+   "value": "汉口最早使用钢筋水泥的建筑",
+   "statement_zh": "长江网2013年“老房子”专题称，汉口汇丰银行大楼是汉口最早使用钢筋水泥的建筑。",
+   "statement_en": "Changjiang Net's 2013 “Old Houses” feature says the HSBC building was the first in Hankou to use reinforced concrete.",
+   "evidence_ids": [
+    "E-V-HS-4F"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "汇丰银行大楼是什么结构？",
+     "汇丰银行大楼用什么建的？"
+    ],
+    "en": [
+     "What is the HSBC building made of?"
+    ]
+   }
+  },
+  {
+   "id": "xintai.structure.cjn13",
+   "building_id": "xintai",
+   "attribute": "structure",
+   "value": "钢筋混凝土结构",
+   "statement_zh": "长江网2013年“老房子”专题记载，新泰大楼为5层钢筋混凝土结构。",
+   "statement_en": "Changjiang Net's 2013 “Old Houses” feature records that the Xintai Building is a 5-storey reinforced-concrete structure.",
+   "evidence_ids": [
+    "E-V-XT-5F"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "新泰大楼是什么结构？",
+     "新泰大楼用什么建的？"
+    ],
+    "en": [
+     "What is the Xintai Building made of?"
+    ]
+   }
+  },
+  {
+   "id": "xintai.later.cjn13",
+   "building_id": "xintai",
+   "attribute": "later_use",
+   "value": "国家物质诸备局设计院办公用地",
+   "statement_zh": "长江网2013年“老房子”专题写道，新泰大楼当时“现为国家物质诸备局设计院办公用地”（2013年的情况，引文照录原文）。",
+   "statement_en": "Changjiang Net's 2013 “Old Houses” feature says the Xintai Building was then office space of a design institute, which the source names as “国家物质诸备局设计院” (situation in 2013, quoted as written).",
+   "evidence_ids": [
+    "E-V-XT-LATER"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "新泰大楼后来做什么用？",
+     "新泰大楼2013年是做什么的？"
+    ],
+    "en": [
+     "What was the Xintai Building used for later?"
+    ]
+   }
+  },
+  {
+   "id": "xintai.style2.cjn13",
+   "building_id": "xintai",
+   "attribute": "style",
+   "value": "古典主义与现代主义结合",
+   "statement_zh": "长江网2013年“老房子”专题的图片说明写道，俄商新泰大楼侧立面外墙以厚实的方格形成墙体和窗户，尤显古典主义与现代主义结合的趣味。",
+   "statement_en": "A photo caption in Changjiang Net's 2013 “Old Houses” feature says the side facade of the Xintai Building, with thick grid-like walls and windows, shows a blend of classicism and modernism.",
+   "evidence_ids": [
+    "E-V-XT-CAPTION"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "新泰大楼是什么风格？"
+    ],
+    "en": [
+     "What style is the Xintai Building?"
+    ]
+   }
+  },
+  {
+   "id": "yokohama.style2.cjn13",
+   "building_id": "yokohama",
+   "attribute": "style",
+   "value": "新古典主义建筑",
+   "statement_zh": "长江网2013年“老房子”专题称横滨正金银行大楼是“一幢比欧洲还欧洲的新古典主义建筑”。",
+   "statement_en": "Changjiang Net's 2013 “Old Houses” feature calls the Yokohama Specie Bank building “a neoclassical building more European than Europe”.",
+   "evidence_ids": [
+    "E-V-YK-NEOCLASSIC"
+   ],
+   "answer_type": "text",
+   "questions": {
+    "zh": [
+     "横滨正金银行是什么风格？"
+    ],
+    "en": [
+     "What style is the Yokohama Specie Bank building?"
+    ]
+   },
+   "note": "专题作者的评论性文字"
   }
  ]
 }

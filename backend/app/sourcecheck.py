@@ -59,9 +59,16 @@ class _TableParser(HTMLParser):
             self._cell.append(data)
 
 
+_BAD_MARKED = re.compile(r"<!\[(?:if|endif|else)\b[^>\]]*\](?!\s*>)(?!--\s*>)[^<>]*>", re.I)
+
+
 def parse(page_html: str) -> Tuple[str, List[List[str]]]:
+    # a malformed conditional comment such as "<![endif]–>" (en dash) leaves HTMLParser waiting for "]>" and the rest
+    # of the page is never emitted: drop such tags, and flush whatever is still buffered at the end
+    page_html = _BAD_MARKED.sub("", page_html)
     p = _TableParser()
     p.feed(page_html)
+    p.close()
     return "".join(p.text), p.rows
 
 
@@ -84,12 +91,28 @@ def fetch(url: str, timeout: float = 20.0, attempts: int = 4) -> Tuple[int, str,
             if i == attempts - 1:
                 raise
         time.sleep(2 * 2 ** i)
-    for enc in ("utf-8", "gb18030"):
-        try:
-            return status, raw.decode(enc), hashlib.sha256(raw).hexdigest()
-        except UnicodeDecodeError:
-            continue
-    return status, raw.decode("utf-8", "replace"), hashlib.sha256(raw).hexdigest()
+    return status, decode_page(raw), hashlib.sha256(raw).hexdigest()
+
+
+def decode_page(raw: bytes) -> str:
+    """Strict UTF-8 first. A page that declares UTF-8 in its <meta> (a <script charset> injected by archive snapshots is
+    ignored) but holds a few stray bytes is decoded as UTF-8 tolerantly; otherwise strict GB18030, then the declared
+    charset tolerantly. (GB18030 accepts almost any byte string, so it must not be tried before a UTF-8 declaration.)"""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    head = raw[:4096].decode("ascii", "ignore")
+    m = re.search(r"<meta[^>]+charset\s*=\s*[\"']?([\w-]+)", head, re.I)
+    declared = (m.group(1).lower() if m else "")
+    if declared in ("utf-8", "utf8"):
+        return raw.decode("utf-8", "replace")
+    try:
+        return raw.decode("gb18030")
+    except UnicodeDecodeError:
+        pass
+    enc = "gb18030" if declared.startswith("gb") else "utf-8"
+    return raw.decode(enc, "replace")
 
 
 def _row_index(excerpt: str, rows: List[List[str]]) -> int:

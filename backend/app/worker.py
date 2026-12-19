@@ -47,7 +47,7 @@ def run_eval(conn, job, client: httpx.Client) -> dict:
             conn.execute("UPDATE eval_run SET status='canceled' WHERE id=?", (run_id,))
             return {"canceled": True, "done": done}
         req = json.loads(it["request_json"])
-        body = {"question": req["question"], "lang": "auto", "input_mode": req.get("input_mode", "text")}
+        body = {"question": req["question"], "lang": "auto", "input_mode": req.get("input_mode", "text"), "engine": req.get("engine", "auto")}
         if req.get("transcript_id"):
             body["transcript_id"] = req["transcript_id"]
         started = now_iso()

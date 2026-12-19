@@ -25,11 +25,14 @@ def call(api, path, method="GET", body=None, headers=None, raw=False):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--api", default="http://127.0.0.1:8123")
+    ap.add_argument("--engine", default="auto", choices=["auto", "rule", "saig"])
+    ap.add_argument("--out", default="evidence/benchmark", help="folder under the repo root")
+    ap.add_argument("--name", default="benchmark-report")
     a = ap.parse_args()
     demo = call(a.api, "/api/v1/judge/demos", "POST", {"label": "benchmark export"})
     h = {"X-Demo-Token": demo["token"]}
-    run = call(a.api, "/api/v1/judge/runs", "POST", {"suite": "benchmark"}, {**h, "Idempotency-Key": str(uuid.uuid4())})
-    for _ in range(240):
+    run = call(a.api, "/api/v1/judge/runs", "POST", {"suite": "benchmark", "engine": a.engine}, {**h, "Idempotency-Key": str(uuid.uuid4())})
+    for _ in range(1200):
         v = call(a.api, f"/api/v1/judge/runs/{run['runId']}", headers=h)
         if v.get("frozenAt"):
             break
@@ -37,14 +40,14 @@ def main():
     else:
         raise SystemExit("run did not freeze in time")
     v = call(a.api, f"/api/v1/judge/runs/{run['runId']}/score", "POST", headers=h)
-    out = ROOT / "evidence" / "benchmark"
+    out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
     for fmt in ("json", "csv", "html"):
         data = call(a.api, f"/api/v1/judge/runs/{run['runId']}/report?format={fmt}", headers=h, raw=True)
         assert demo["token"].encode() not in data
-        (out / f"benchmark-report.{fmt}").write_bytes(data)
+        (out / f"{a.name}.{fmt}").write_bytes(data)
     print(json.dumps(v["summary"], ensure_ascii=False))
-    print("saved evidence/benchmark/benchmark-report.{json,csv,html}  run", run["runId"], "demo", demo["id"])
+    print(f"saved {a.out}/{a.name}.{{json,csv,html}}  engine", a.engine, "run", run["runId"], "demo", demo["id"])
 
 
 if __name__ == "__main__":

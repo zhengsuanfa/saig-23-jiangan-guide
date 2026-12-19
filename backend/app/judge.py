@@ -99,7 +99,7 @@ def suite_cases(conn: sqlite3.Connection, demo_id: str, suite: str, case_ids: Op
 
 
 def create_run(conn: sqlite3.Connection, demo: sqlite3.Row, suite: str, case_ids: Optional[List[str]], custom: Optional[List[dict]],
-               idem: Optional[str]) -> dict:
+               idem: Optional[str], engine: str = "auto") -> dict:
     if idem:
         row = conn.execute("SELECT id, job_id FROM eval_run WHERE id IN (SELECT json_extract(payload_json,'$.run_id') FROM job WHERE idempotency_key=?)",
                            (f"{demo['id']}:{idem}",)).fetchone()
@@ -114,7 +114,10 @@ def create_run(conn: sqlite3.Connection, demo: sqlite3.Row, suite: str, case_ids
     s = get_settings()
     run_id = new_id("run")
     env = {"env": s.env, "version": s.version, "git": s.git_sha, "asr": s.asr_model_name, "tts": s.tts_engine,
-           "mode": "real-local (本机真实服务，非沙箱)"}
+           "mode": "real-local (本机真实服务，非沙箱)", "engine": engine}
+    if engine in ("auto", "saig"):
+        from . import llm
+        env["saig"] = {"state": llm.status()["state"], "model": llm.load_config().model or None}
     with tx(conn):
         conn.execute("INSERT INTO eval_run(id, demo_id, suite, case_ids_json, status, created_at, env_json) VALUES (?,?,?,?, 'queued', ?, ?)",
                      (run_id, demo["id"], suite, json.dumps([c["case_id"] for c in cases]), now_iso(), json.dumps(env, ensure_ascii=False)))
@@ -122,7 +125,7 @@ def create_run(conn: sqlite3.Connection, demo: sqlite3.Row, suite: str, case_ids
             conn.execute("INSERT INTO eval_item(run_id, case_id, seq, language, question, request_json) VALUES (?,?,?,?,?,?)",
                          (run_id, c["case_id"], i, c["language"], c["question"],
                           json.dumps({"question": c["question"], "lang": "auto", "input_mode": c.get("input_mode", "text"),
-                                      "transcript_id": c.get("transcript_id")}, ensure_ascii=False)))
+                                      "transcript_id": c.get("transcript_id"), "engine": engine}, ensure_ascii=False)))
         job_id = enqueue(conn, "eval.run", {"run_id": run_id}, demo_id=demo["id"], idempotency_key=(f"{demo['id']}:{idem}" if idem else None), total=len(cases))
         conn.execute("UPDATE eval_run SET job_id=? WHERE id=?", (job_id, run_id))
     return {"runId": run_id, "jobId": job_id, "cases": len(cases)}

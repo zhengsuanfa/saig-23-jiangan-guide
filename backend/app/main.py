@@ -137,6 +137,7 @@ class RunIn(BaseModel):
     suite: str = Field("benchmark", description="benchmark（questions.csv 盲测）| material:<id> | adhoc")
     case_ids: Optional[List[str]] = None
     questions: Optional[List[Dict[str, Any]]] = Field(None, description="adhoc 时的题目 [{question, language?, case_id?, input_mode?, transcript_id?}]")
+    engine: str = Field("auto", pattern="^(auto|rule|saig)$", description="回答路径：auto | rule（只用规则）| saig（要求 SAIG，失败回落并标明）")
 
 
 class ReviewIn(BaseModel):
@@ -632,7 +633,7 @@ def create_run(body: RunIn, request: Request, conn=Depends(get_conn), x_demo_tok
                idempotency_key: Optional[str] = Header(None, max_length=120)):
     d = judge.demo_from_token(conn, x_demo_token)
     rate_limit(request, "runs", 30)
-    return judge.create_run(conn, d, body.suite, body.case_ids, body.questions, idempotency_key)
+    return judge.create_run(conn, d, body.suite, body.case_ids, body.questions, idempotency_key, engine=body.engine)
 
 
 @app.get("/api/v1/judge/runs", tags=["judge"], responses=ERR)

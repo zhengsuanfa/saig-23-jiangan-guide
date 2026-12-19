@@ -28,23 +28,25 @@ def main():
     ap.add_argument("--api", default="http://127.0.0.1:8123")
     ap.add_argument("--questions", default=str(ROOT / "tests/blind/blind-questions.csv"))
     ap.add_argument("--out", default=str(ROOT / "evidence/blind"))
+    ap.add_argument("--name", default="", help="output prefix, e.g. run1-saig -> <out>/run1-saig-frozen.json")
+    ap.add_argument("--engine", default="auto", choices=["auto", "rule", "saig"], help="answer path to request (rule | saig)")
     a = ap.parse_args()
     with open(a.questions, encoding="utf-8-sig", newline="") as f:
         qs = list(csv.DictReader(f))
     ready = json.loads(urllib.request.urlopen(a.api + "/api/v1/ready", timeout=10).read())
     items = []
     for q in qs:
-        status, resp, ms = post(a.api, "/api/v1/questions", {"question": q["question"], "lang": "auto"})
+        status, resp, ms = post(a.api, "/api/v1/questions", {"question": q["question"], "lang": "auto", "engine": a.engine})
         resp.pop("conversationToken", None)
         items.append({"id": q["id"], "language": q["language"], "question": q["question"], "httpStatus": status, "latencyMs": ms,
                       "executedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "response": resp})
-        print(f"{q['id']} {status} {resp.get('status')} {ms}ms")
+        print(f"{q['id']} {status} {resp.get('status')} {(resp.get('generation') or {}).get('path', '-')} {ms}ms")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     frozen = {"frozenAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "api": a.api,
               "env": {k: ready.get(k) for k in ("env", "version", "git")}, "knowledge": ready["checks"]["knowledge"],
-              "mode": "real-local", "questionsFile": str(Path(a.questions).resolve().relative_to(ROOT)), "items": items}
-    path = out / "blind-frozen.json"
+              "mode": "real-local", "engine": a.engine, "questionsFile": str(Path(a.questions).resolve().relative_to(ROOT)), "items": items}
+    path = out / (a.name + "-frozen.json" if a.name else "blind-frozen.json")
     path.write_text(json.dumps(frozen, ensure_ascii=False, indent=1), encoding="utf-8")
     print("frozen ->", path.resolve().relative_to(ROOT))
 
