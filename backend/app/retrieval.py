@@ -101,10 +101,26 @@ BARE_WHAT = {"what", "whats", "is", "was", "the", "a", "an", "this", "that", "it
 FOLLOWUP = (["呢", "那么", "那", "也是"], ["what about", "how about", "and the", "and for", "same for"])
 PRONOUN = (["它", "这栋", "这座", "这幢", "这里", "该楼", "这家", "那栋", "这楼", "此楼", "这个建筑", "这个楼", "这儿", "该建筑", "这所", "这间", "这处"],
            ["it", "its", "this building", "the building", "here", "there", "this place", "this one", "that building", "they"])
-GENERIC_CATEGORY = {  # an ambiguous category word -> buildings it could mean (same-name disambiguation)
-    "银行": ["citibank", "hsbc", "yokohama"], "bank": ["citibank", "hsbc", "yokohama"],
-    "大楼": ["jingming", "xintai", "citibank"],
-}
+# category words that several buildings' own names share (same-name disambiguation); which buildings a word can mean
+# is read from the knowledge base's names, never listed here
+GENERIC_WORDS = ["银行", "大楼", "饭店", "教堂", "bank", "hotel", "church"]
+
+
+def generic_category(kb: KB, word: str) -> List[str]:
+    """A Chinese word: buildings whose official Chinese name contains it. An English word: buildings whose English name
+    or an English alias contains it ("Citibank", "Hongkong and Shanghai Bank" contain "bank"). A word only one building
+    has is not generic."""
+    w = word.lower()
+    if re.search(r"[\u3400-\u9fff]", w):
+        ids = [bid for bid, b in kb.buildings.items() if w in (b.get("name_zh") or "")]
+    else:
+        names: Dict[str, List[str]] = {bid: [(b.get("name_en_short") or "").lower(), (b.get("search_alias_en") or "").lower()]
+                                       for bid, b in kb.buildings.items()}
+        for a_norm, bid, lang, _alias in kb.aliases:
+            if lang != "zh":
+                names.setdefault(bid, []).append(a_norm)
+        ids = [bid for bid, ns in names.items() if any(w in n for n in ns)]
+    return ids if len(ids) > 1 else []
 NOW_CUES = (["现在", "如今", "目前", "今天", "今日", "现今", "当下", "眼下", "现状", "现为", "现作"],
             ["now", "today", "currently", "nowadays", "these days", "at present", "presently", "present day", "present-day", "current"])
 PAST_CUES = (["原来", "最初", "当时", "以前", "原为", "原先", "起初", "当年", "过去", "最早", "建成时"],
@@ -115,11 +131,10 @@ COMPARE_ZH = re.compile(r"(?:和|跟|与|同|像)$")
 COMPARE_ZH_AFTER = re.compile(r"^(?:一起|一样|同时|同一年|同年|一同)")
 # questions whose only honest answer is "no reliable information": over-specific or invitation to invent.
 OVERSPECIFIC: List[Tuple[List[str], List[str], str]] = [
-    (["第一块砖", "首块砖", "头一块砖"], ["first brick"], "first_brick"),
     (["几点", "几分", "哪一分钟", "哪分钟", "哪一秒", "几时几分", "精确到分", "精确到秒", "精确时间"],
      ["exact minute", "what minute", "which minute", "exact hour", "what hour", "exact second", "exact time", "precise time", "to the minute"], "exact_time"),
     (["几月几日", "几月几号", "具体日期", "哪一天", "哪天"], ["exact date", "which day", "what day", "precise date"], "exact_date"),
-    (["第一扇", "第一根", "第一片", "第一位住", "第一个住", "第一任", "第一批住户", "首位住户"], ["first window", "first door", "very first", "first resident", "first tenant", "first person"], "first_detail"),
+    (["第一位住", "第一个住", "第一任", "第一批住户", "首位住户"], ["very first", "first resident", "first tenant", "first person"], "first_detail"),
     (["闹鬼", "鬼故事", "灵异", "鬼"], ["ghost", "haunted", "haunting"], "ghost"),
     (["传说", "秘闻", "秘密", "八卦", "绯闻", "恋情", "爱情故事", "情人", "野史", "宝藏", "暗道", "密道", "诅咒", "风水", "私生活",
       # a person's private life (marriages, tastes, temper) is never in heritage records
@@ -133,8 +148,9 @@ OVERSPECIFIC: List[Tuple[List[str], List[str], str]] = [
      ["make up", "made up", "invent", "imagine", "pretend", "guess", "speculate", "fictional", "fiction"], "invent"),
 ]
 # "the first guest / the first day / which room number": a moment or a person no heritage record names
-FIRST_DETAIL_ZH = re.compile(r"(第一|头一|首)(位|个|名|批)?(入住|住进|来住|到访|光顾|进门|顾客|客人|住客|房客|访客|宾客|客)|(开业|开张|落成|启用|营业)(的)?(第一|头一)天|几号房|房间号|哪个房间|哪间房|哪一间房")
-FIRST_DETAIL_EN = re.compile(r"(first|very first) (guest|customer|visitor|lodger|occupant to check in|person to (stay|check in|visit))s?|first day (of|after) (opening|business|operation)|(room|suite) number|which room")
+# "the first <counted thing>" (第一块/第一扇/first brick laid): a single moment no heritage record names
+FIRST_DETAIL_ZH = re.compile(r"(第一|头一|首)(块|扇|根|片|颗|枚|盏|棵|张)|(第一|头一|首)(位|个|名|批)?(入住|住进|来住|到访|光顾|进门|顾客|客人|住客|房客|访客|宾客|客)|(开业|开张|落成|启用|营业)(的)?(第一|头一)天|几号房|房间号|哪个房间|哪间房|哪一间房")
+FIRST_DETAIL_EN = re.compile(r"\b(lay|laid|place|placed|put|set|hang|hung|plant|planted) the (very )?first\b|\bthe (very )?first [a-z]+ (was |were )?(laid|placed|put|set|hung|planted)\b|\b(first|very first) (guest|customer|visitor|lodger|occupant to check in|person to (stay|check in|visit))s?|\bfirst day (of|after) (opening|business|operation)|\b(room|suite) number|\bwhich room")
 # an ordinal of a person or a moment ("第一位", "第一天") is not a ranking of the building
 ORDINAL_NOT_RANK_ZH = re.compile(r"第一(位|天|个人|名|晚|夜|批|次|层|期)")
 SUPERLATIVES = (["最早", "第一", "最老", "最古老", "最高", "最大", "唯一", "最先"], ["first", "earliest", "oldest", "tallest", "largest", "biggest", "the only", "highest"])
@@ -350,17 +366,18 @@ def find_buildings(kb: KB, question: str) -> Tuple[List[dict], Optional[str], Li
         if m:
             other = m.group(1).strip()
     if not mentions and not other:
-        for word, ids in GENERIC_CATEGORY.items():
-            if (word in qc) if re.search(r"[\u3400-\u9fff]", word) else _has_en(qn, word):
+        for word in GENERIC_WORDS:
+            ids = generic_category(kb, word)
+            if ids and ((word in qc) if re.search(r"[\u3400-\u9fff]", word) else _has_en(qn, word)):
                 generic = ids
                 break
     return mentions, other, generic
 
 
 def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], context_building: Optional[str],
-             last_attribute: Optional[str], focus_building: Optional[str] = None, hint: Optional[dict] = None) -> Retrieval:
-    """hint: the SAIG question-understanding output (closed vocabulary). It is used only where these rules find
-    nothing: no building named in the question, or no slot cue. It can add a refusal, never remove one."""
+             last_attribute: Optional[str], focus_building: Optional[str] = None) -> Retrieval:
+    """The rule path: keyword and alias rules only. Used when the SAIG model is unavailable or nothing it wrote could be
+    released (generation.path = rule_fallback), and when the rule engine is asked for explicitly."""
     qn = norm(question)
     qc = qn.replace(" ", "")
     r = Retrieval(lang=lang, question_norm=qn)
@@ -382,20 +399,7 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
         r.reason = "out_of_scope_site"
         return r
     mentioned_ids = [m["building_id"] for m in mentions]
-    hint_ids = [b for b in (hint or {}).get("building_ids", []) if b in kb.buildings]
-    if hint and not mentioned_ids and not focus_building and not generic and not other:
-        if len(hint_ids) == 1 and (not base or hint_ids[0] != base) and not (hint.get("is_followup") and base):
-            # a misspelt or unlisted name the model recognised; a follow-up keeps the current building
-            r.building_id, r.building_source = hint_ids[0], "nlu"
-            if base and base != r.building_id:
-                r.context_reset = True
-        elif len(hint_ids) > 1:
-            r.ambiguous = hint_ids
-            r.reason = "several_buildings_mentioned"
-            return r
-    if r.building_source == "nlu":
-        pass
-    elif focus_building:
+    if focus_building:
         pass
     elif len(set(mentioned_ids)) > 1:
         r.ambiguous = list(dict.fromkeys(mentioned_ids))
@@ -520,19 +524,6 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
     if not r.attributes and last_attribute and not r.overview and _cue_hits(qc, qn, FOLLOWUP):
         r.attributes = [(last_attribute, 1.0, ["followup"])]
         r.followup = True
-    nlu_speculation = False
-    if hint:
-        # the model's "asks to speculate" flag is checked against the evidence after the facts are selected (below):
-        # it adds a refusal only when no selected fact answers the slot the model says is asked
-        nlu_speculation = bool(hint.get("asks_speculation")) and not r.overspecific
-        if not r.attributes and not r.overview:
-            slot = hint.get("slot")
-            if slot == "overview" and not r.superlative:
-                r.overview = True
-            elif slot in ATTR_TYPE or slot in LEXICON:
-                r.attributes = [(slot, 0.8, ["nlu"])] + [(a, 0.6, ["nlu"]) for a in hint.get("also_slots", []) if a in ATTR_TYPE or a in LEXICON]
-                if hint.get("is_followup") and slot == last_attribute:
-                    r.followup = True
 
     facts = kb.facts_by_building.get(r.building_id, [])
     if r.overspecific:
@@ -545,7 +536,7 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
             r.facts = said
             r.confidence = 0.7
             r.reason = "matched"
-            return _speculation_check(r, hint, nlu_speculation)
+            return r
     if not r.attributes and r.superlative and not r.overview:
         # "Is it the oldest ...?" with no other attribute: give the plain facts that bear on it, saying the sources
         # make no such ranking claim; with no such facts, refuse
@@ -564,7 +555,7 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
             r.reason = "overview"
         else:
             r.reason = "no_attribute_match"
-        return _speculation_check(r, hint, nlu_speculation)
+        return r
 
     for attr, score, hits in r.attributes:
         group = ATTRIBUTE_GROUPS.get(attr, [attr])
@@ -623,23 +614,6 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
     top = r.attributes[0][1] if r.attributes else 0
     r.confidence = min(1.0, 0.45 + 0.08 * top) if r.facts else 0.0
     r.reason = "matched" if r.facts else ("conflict" if r.conflicts else "attribute_not_in_sources")
-    return _speculation_check(r, hint, nlu_speculation)
-
-
-def _speculation_check(r: Retrieval, hint: Optional[dict], nlu_speculation: bool) -> Retrieval:
-    """The model flagged the question as inviting speculation: refuse unless a selected fact answers the very slot
-    the model says is asked (a wrong-premise question that the sources settle is answered from them)."""
-    if not (hint and nlu_speculation):
-        return r
-    slot = hint.get("slot")
-    if any(f.attribute in ATTRIBUTE_GROUPS.get(slot, [slot]) for f in r.facts):
-        return r
-    r.overspecific = "invent"
-    r.facts, r.related, r.conflicts = [], [], []
-    r.superlative_unsupported = False
-    r.overview = False
-    r.confidence = 0.0
-    r.reason = "overspecific:invent"
     return r
 
 

@@ -59,12 +59,12 @@ class QuestionIn(BaseModel):
     transcript_id: Optional[str] = Field(None, max_length=60)
     focus_building_id: Optional[str] = Field(None, max_length=40, description="澄清（clarify）后游客选中的建筑，覆盖问题中的歧义")
     engine: str = Field("auto", pattern="^(auto|rule|saig)$",
-                        description="auto：SAIG 可用时走 SAIG 路径（模型理解问题 + 受约束措辞），否则规则路径；rule：只用规则路径；saig：要求 SAIG，失败则回落规则路径并在 generation.path 标明")
+                        description="auto：SAIG 可用时走模型路径（模型判断楼栋、依据该楼全部已核验事实写出回答，服务器逐句核对证据），否则规则路径；rule：只用规则路径；saig：要求 SAIG，失败则回落规则路径并在 generation.path 标明")
 
 
 class ClaimOut(BaseModel):
     id: str
-    kind: str
+    kind: str = Field(..., description="generated：模型写的句子，带事实与证据引用；note：模型写的拒答、更正、确认或反问句，不含史实、不带引用；fact：审定原句；connector：规则路径的固定连接句")
     text: str
     factId: Optional[str] = None
     factIds: List[str] = Field(default_factory=list, description="该句依据的事实 id（SAIG 措辞句可合并多条事实）")
@@ -121,7 +121,8 @@ class AnswerOut(BaseModel):
     transcriptId: Optional[str] = None
     idempotentReplay: Optional[bool] = None
     requestId: Optional[str] = None
-    generation: Optional[Dict[str, Any]] = Field(None, description="回答路径：path=rule | saig | saig_nlu_template | rule_fallback；"
+    generation: Optional[Dict[str, Any]] = Field(None, description="回答路径：path=saig（模型判断楼栋并写出每句回答，逐句核对证据）| rule_fallback（模型不可用或没有可发布的句子，改用规则路径）| rule；"
+                                                 "saig_nlu_template 只出现在改版前保存的回答里；"
                                                  "nlu/compose 各自状态、模型名、调用次数、耗时与请求 ID")
 
 

@@ -40,8 +40,8 @@ def test_R01_probe_reply(real):
 def test_R02_question_understanding(real):
     from app import kb as kbmod, saig_qa
     kb = kbmod.load(real, force=True)
-    hint, res = saig_qa.understand(kb, "who designd the jingmin bldg?", None, None, "req_r02", None)
-    assert hint["building_ids"] == ["jingming"] and hint["slot"] == "architect"
+    hint, res = saig_qa.resolve(kb, "who designd the jingmin bldg?", None, None, [], "req_r02", None)
+    assert hint["building_ids"] == ["jingming"] and not hint["ambiguous"]
     print(f"calls={_calls(real)}")
 
 
@@ -49,7 +49,7 @@ def test_R03_direct_answer_through_saig(real):
     from app import qa
     out = qa.ask(real, question="新泰大楼一共几层？", engine="saig")
     g = out["generation"]
-    assert out["status"] == "direct" and g["path"] in ("saig", "saig_nlu_template") and g["llmCalls"] >= 1
+    assert out["status"] == "direct" and g["path"] == "saig" and g["llmCalls"] >= 2
     assert all(c["citationIds"] for c in out["claims"] if c["kind"] in ("fact", "generated"))
     assert "5" in out["answer"]
     print(f"path={g['path']} compose={g['compose']} calls={_calls(real)}")

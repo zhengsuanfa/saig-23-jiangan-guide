@@ -1,64 +1,67 @@
-"""SAIG path for question answering. The model never decides what is true or whether to refuse.
+"""SAIG path for question answering: the model reads the question and writes the answer; the server checks every
+sentence against the evidence before anything is released.
 
-1. Question understanding (`understand`): the model rewrites the question and returns a closed-vocabulary JSON
-   object (building ids from the knowledge base, one slot name from a fixed list, follow-up / speculation flags).
-   Retrieval uses these hints only where its own rules found nothing (no building named, no slot cue); refusal
-   signals read from the original question (over-specific details, private life, invention, ranking words, false
-   premises) are never removed by the model, and the model's speculation flag can only add a refusal.
-2. Constrained wording (`rephrase`): for a direct answer only, the model gets the retrieved facts (fact id, reviewed
-   statement, verbatim excerpt) and returns sentences that each cite fact ids. Each sentence is checked against the
-   cited facts (`check_sentence`): known fact ids only, no number, quoted span or proper noun that is not in the
-   cited statements/excerpts, and nearly all of its wording drawn from them. Failing sentences are dropped; if what
-   is left no longer covers every fact, the whole answer falls back to the reviewed template sentences.
+1. Which building (`resolve`): the model reads the question with the conversation so far and returns building ids
+   from the knowledge base (or says the question is ambiguous, or names a site this guide does not cover).
+2. The answer (`write_answer`): the model gets every reviewed fact of that building (fact id + reviewed statement,
+   which names its source) and decides itself whether they answer the question. It writes each sentence, including
+   refusals ("暂无确切资料…"), premise corrections and clarifying questions.
+3. Release checks, the same whatever the model wrote:
+   - a sentence that cites fact ids must be supported by those facts (`check_sentence`: known ids, no number, quote
+     or name that is not in the cited facts, nearly all wording drawn from them) and must still say what each cited
+     fact says (`_keeps_content`); a citation whose content the sentence does not carry is removed;
+   - a sentence that cites nothing (`check_note`) may not carry history: no number, quotation, name, hedge
+     ("据说", "probably") or wording that is in neither the question nor the knowledge base's building names; it must
+     be a refusal, a correction, a confirmation or a question, and a confirmation or correction of a number in the
+     question must agree with the cited evidence;
+   - a refusal starts with the required "暂无确切资料。" / "No reliable information is currently available.";
+   - where the sources disagree on a single-valued attribute (the facts are marked as disagreeing in the prompt), an
+     answer may not cite one of them without the others.
+   The model gets one chance to repair the sentences that fail; what still fails is dropped. If no supported
+   sentence is left for a direct answer, or the gateway fails, the rule path answers and says so.
 Whatever happens, the response says which path produced it (`generation.path`).
 """
 from __future__ import annotations
 
 import re
+import time
+from concurrent.futures import Future, ThreadPoolExecutor
+from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
 from . import llm
-from .compose import Claim, Composed
+from .compose import T, Citer, Claim, Composed, suggestions
 from .kb import KB, Fact
 from .textnorm import numbers_in
 
-SLOTS = {
-    "address": "地址、在哪条街 / address", "protection_level": "文物保护级别 / heritage protection level",
-    "listed_year": "公布为文物保护单位的年份 / year listed", "completion_year": "建成/竣工年份 / completion year",
-    "start_year": "始建/开工年份 / construction start year", "floors": "层数 / number of floors",
-    "height": "高度（米） / height", "structure": "结构与材料 / structure or materials", "style": "建筑风格 / architectural style",
-    "builder": "建造者、业主、出资人、承建营造厂 / who built or owned it", "architect": "设计者、设计洋行 / architect",
-    "original_use": "原来/最初的用途、经营什么 / original use or business", "current_use": "现在的用途 / current use",
-    "later_use": "后来（如1949年后）的用途 / later uses", "name": "曾用名、别名、改名 / former or other names",
-    "renovation": "修缮、改造 / restoration", "residents": "谁住过、入住过 / residents or guests",
-    "heritage_titles": "其他保护身份 / other heritage titles", "national_listing": "全国重点文物保护单位公布情况 / national listing",
-    "collections": "收藏 / collections", "layout": "内部布局 / interior layout", "shape": "形制、外形 / shape",
-}
-EXTRA = {"overview": "请介绍这栋楼（概览） / overview", "other": "以上都不是 / none of the above"}
+REFUSAL = {"zh": "暂无确切资料。", "en": "No reliable information is currently available."}
+_REFUSAL_HEAD = {"zh": re.compile(r"^\s*暂无确切资料[。.，,；;:：!！]*\s*"),
+                 "en": re.compile(r"^\s*no reliable information( is (currently )?available)?[.,;:!]*\s*", re.I)}
 
-NLU_SYSTEM = """你是“江岸听街”老建筑导览的问题解析器。你只做结构化解析，绝不回答问题，绝不补充任何史实、年份、人名或出处。
-已知建筑（id：中文名 / 英文名 / 常见别名）：
+NLU_SYSTEM = """你是“江岸听街”老建筑导览的问题解析器。你只判断游客问的是哪栋楼，绝不回答问题，绝不补充任何史实。
+本导览收录的建筑（id：中文名 / 英文名 / 常见别名）：
 {buildings}
-可选槽位（slot：含义）：
-{slots}
-规则：
-- building_ids：问题明确指向的建筑 id（可识别错别字、拼音、英文旧称、简称、代词指向上文建筑）；无法确定就给空数组；同时提到多栋就都列出。只能用上面的 id。
-- slot：问题在问哪个槽位，只能从上面选；问的内容不在列表里就给 "other"；只是让介绍一下就给 "overview"。
-- also_slots：问题同时问到的其他槽位（可为空）。
-- is_followup：问题依赖上文（如“那它后来呢”“它是谁设计的”）为 true。
-- asks_speculation：要求编故事、猜测、传说、闹鬼、人物私生活或精确到时分的细节时为 true。
-- rewritten：把问题改写成一句规范的中文问句，用上面的中文楼名，不得加入问题里没有的信息。
-只输出 JSON 对象：{{"building_ids": [], "slot": "", "also_slots": [], "is_followup": false, "asks_speculation": false, "rewritten": ""}}"""
+输出字段：
+- building_ids：问题所指的建筑 id。可识别错别字、拼音、英文旧称和简称。问题里没有点名、用了“它、这里、这栋楼、this building”等指代，或明显是接着上文追问时，指上文在讲的楼；没有上文时指游客当前所在的楼。问题点名了别的楼，就用点名的楼。同时问到几栋（比较、并列）就都列出。只能用上面的 id。
+- ambiguous：问题里的说法可能指上面好几栋（例如只说“那家银行”“那栋大楼”），上文和当前所在的楼又定不下来时为 true，此时 building_ids 列出所有候选。
+- other_site：问题问的是上面没有收录的某个具体地点时，填它的名字；否则为空字符串。
+- clarify：ambiguous 为 true，或无法判断问的是哪栋楼时，用游客的语言写一句简短的反问，请游客说明是哪一栋；反问里不得包含任何史实、年份或数字。其他情况为空字符串。
+- rewritten：把问题改写成一句意思完整的中文问句（指代换成楼名），不得加入问题里没有的信息。
+只输出 JSON 对象：{{"building_ids": [], "ambiguous": false, "other_site": "", "clarify": "", "rewritten": ""}}"""
 
-GEN_SYSTEM = """你是“江岸听街”导览的讲解员。你只能用下面给出的“事实”来组织回答，把它们改写成自然、简洁、适合朗读的{lang_name}。
-硬性规则：
-1. 每句话只能复述所引事实里已有的内容；不得增加任何新的年份、数字、人名、机构、地名、评价或推测。
-2. 每句话必须保留出处说法（如“据……记载/报道称”），并在 fact_ids 里列出它依据的事实 id（可以合并多条）。
-3. 每条事实都必须被至少一句话引用；不要回答事实以外的内容，不要寒暄，不要提问。
-4. 引号里的原文必须一字不差。
-5. 每句话都必须能单独读懂：句中写出楼名和出处名称；不要用“该文、该报道、该介绍、此楼、该楼、其、它、同时称、还称、The same report、It”这类指代上一句的说法。
-6. 用{lang_name}输出。
-只输出 JSON 对象：{{"sentences": [{{"text": "...", "fact_ids": ["..."]}}]}}"""
+ANSWER_SYSTEM = """你是“江岸听街”老建筑导览的讲解员，回答站在老房子前的游客。你只能依据下面列出的“事实”回答。每条事实都摘自公开的地方志、文物保护公告、政府或媒体资料，已经人工核验；事实以外的任何内容，你都当作不知道。
+
+先判断这些事实能不能回答游客的问题，再写回答：
+1. 能回答：status 为 "direct"。只挑回答这个问题真正需要的事实（通常 1–3 条），不要把无关的事实搬上来。问的是几栋楼的比较，就分别给出各楼的记载。
+2. 问题带着错误前提（年份、层数、级别、地址、人物等说错了），而事实能说明实际情况：status 仍为 "direct"。第一句用一句话指出这个说法与资料记载不符（这一句 fact_ids 为空，不得含任何数字或史实），后面的句子给出资料记载。问题里的说法与资料一致时，可以先用一句简短的话确认（fact_ids 为空）。
+3. 不能回答：事实里没有这项内容；或问题要求猜测、编故事、讲传说或灵异、谈人物私生活、给出精确到日或时分的细节；或几条事实对所问内容说法不一、无法判断哪个对。这时 status 为 "unknown"。第一句必须是“{refusal}”；第二句用问题里的原词说明现有资料没有记载什么，例如“现有公开资料没有记载<问题所问的内容>，本导览不作推测。”（fact_ids 为空，不得含任何年份、数字、人名、地名或史实）。如果有与问题直接相关、带出处的事实（例如说法不一的几条记载），可以再补充 1–3 句，并列出 fact_ids。
+写作规则：
+- 有 fact_ids 的句子只能复述所引事实已有的内容：不得增加任何新的年份、数字、人名、机构、地名、评价或推测，不用“据说、可能、也许、大概”这类说法；引号里的原文必须一字不差；尽量沿用事实的原话。
+- 有 fact_ids 的句子要写出楼名，并保留出处说法（如“据……记载”“……报道称”）。
+- 每句话都必须能单独读懂：不要用“该文、该报道、此楼、该楼、其、它、还称、同时称”这类指代上一句的说法。
+- 标有“记载不一致”的事实，要引用就把不一致的几条都引上，分别说明各自出处，不能只挑其中一条。
+- 不寒暄、不反问、不加总结；全部用{lang_name}。
+只输出 JSON 对象：{{"status": "direct", "sentences": [{{"text": "...", "fact_ids": ["..."]}}]}}"""
 
 
 def _buildings_block(kb: KB) -> str:
@@ -79,33 +82,36 @@ def _validate_nlu(kb: KB):
             raise ValueError("not an object")
         ids = obj.get("building_ids", [])
         if not isinstance(ids, list) or any(not isinstance(i, str) or i not in kb.buildings for i in ids):
-            raise ValueError("building_ids must be a list of known ids")
-        slot = obj.get("slot", "other")
-        if slot not in SLOTS and slot not in EXTRA:
-            raise ValueError(f"unknown slot {slot!r}")
-        also = obj.get("also_slots", []) or []
-        if not isinstance(also, list) or any(a not in SLOTS for a in also):
-            raise ValueError("also_slots must be slots from the list")
-        for k in ("is_followup", "asks_speculation"):
-            if not isinstance(obj.get(k, False), bool):
-                raise ValueError(f"{k} must be boolean")
-        rw = obj.get("rewritten", "")
-        if not isinstance(rw, str) or len(rw) > 200:
-            raise ValueError("rewritten must be a short string")
-        return {"building_ids": list(dict.fromkeys(ids)), "slot": slot, "also_slots": [a for a in also if a != slot][:2],
-                "is_followup": bool(obj.get("is_followup", False)), "asks_speculation": bool(obj.get("asks_speculation", False)),
-                "rewritten": rw}
+            raise ValueError(f"building_ids must be a list of known ids: {list(kb.buildings)}")
+        if not isinstance(obj.get("ambiguous", False), bool):
+            raise ValueError("ambiguous must be boolean")
+        out = {"building_ids": list(dict.fromkeys(ids)), "ambiguous": bool(obj.get("ambiguous", False))}
+        for k, cap in (("other_site", 60), ("clarify", 200), ("rewritten", 200)):
+            val = obj.get(k, "") or ""
+            if not isinstance(val, str) or len(val) > cap:
+                raise ValueError(f"{k} must be a short string")
+            out[k] = val.strip()
+        return out
     return v
 
 
-def understand(kb: KB, question: str, context_building: Optional[str], last_attribute: Optional[str],
-               request_id: str, conversation_id: Optional[str], deadline: Optional[float] = None) -> Tuple[dict, List[llm.ChatResult]]:
-    system = NLU_SYSTEM.format(buildings=_buildings_block(kb),
-                               slots="\n".join(f"- {k}：{v}" for k, v in {**SLOTS, **EXTRA}.items()))
-    ctx = "无"
-    if context_building:
-        ctx = f"上文在讲 {context_building}（{kb.buildings[context_building]['name_zh']}）" + (f"，上一问的槽位是 {last_attribute}" if last_attribute else "")
-    msgs = [{"role": "user", "content": f"上文：{ctx}\n问题：{question}"}]
+def _history_lines(kb: KB, history: List[dict]) -> str:
+    lines = []
+    for h in history:
+        b = kb.buildings.get(h.get("building_id") or "") or {}
+        lines.append(f"游客问：{h['question'][:120]}\n导览答（关于{b.get('name_zh', '未定')}）：{(h.get('answer') or '')[:160]}")
+    return "\n".join(lines)
+
+
+def resolve(kb: KB, question: str, request_building: Optional[str], context_building: Optional[str], history: List[dict],
+            request_id: str, conversation_id: Optional[str], deadline: Optional[float] = None) -> Tuple[dict, List[llm.ChatResult]]:
+    """Which building(s) the question is about, as the model reads it with the conversation so far."""
+    system = NLU_SYSTEM.format(buildings=_buildings_block(kb))
+    here = kb.buildings[request_building]["name_zh"] + f"（{request_building}）" if request_building else "无"
+    ctx = _history_lines(kb, history) if history else "无"
+    if context_building and not history:
+        ctx = f"上文在讲 {kb.buildings[context_building]['name_zh']}（{context_building}）"
+    msgs = [{"role": "user", "content": f"游客当前所在的楼：{here}\n上文：\n{ctx}\n问题：{question}"}]
     return llm.chat_json(msgs, system=system, validate=_validate_nlu(kb), purpose="nlu", request_id=request_id,
                          max_tokens=300, conversation_id=conversation_id, deadline=deadline)
 
@@ -251,71 +257,363 @@ def _support_names(kb: KB, fact: Fact) -> str:
     return " ".join(parts)
 
 
-def _validate_gen(allowed: List[str]):
-    def v(obj: Any) -> List[dict]:
-        if not isinstance(obj, dict) or not isinstance(obj.get("sentences"), list) or not obj["sentences"]:
+# --------------------------------------------------------------------------- sentences that cite nothing
+
+HEDGE_ZH = re.compile(r"据说|传说|相传|传闻|可能是|可能会|也许|大概|或许|估计|应该是|想必|似乎|恐怕")
+HEDGE_EN = re.compile(r"\b(probably|perhaps|maybe|possibly|likely|reportedly|rumou?red|rumou?rs?|legends?|legendary|allegedly|"
+                      r"supposedly|said to|might have|may have|must have)\b", re.I)
+# a sentence without a source must refuse, correct, confirm or ask; it never asserts
+NOTE_MARK_ZH = re.compile(r"没有|未|无法|无从|暂无|不作|不予|不符|不一致|不对|不是|并非|只收录|仅收录|一致|相符|符合|是的|哪|吗|？|\?")
+NOTE_MARK_EN = re.compile(r"\b(no|not|none|nothing|cannot|unable|only|yes|correct|matches|match|consistent|which)\b|n't\b|\?", re.I)
+CONFIRM_ZH = re.compile(r"一致|相符|符合|是的|没错|正确")
+CONFIRM_EN = re.compile(r"\b(yes|correct|matches|consistent|right)\b", re.I)
+DENY_ZH = re.compile(r"不符|不一致|不对|有误|不正确|并非|不是")
+DENY_EN = re.compile(r"\b(does not match|doesn't match|do not match|don't match|incorrect|inaccurate|not correct|not right|is not|was not|isn't|wasn't)\b", re.I)
+ZH_NUMERAL = re.compile(r"[〇零一二三四五六七八九十百千两]+[年层米岁月日号]|[〇零一二三四五六七八九十百千]{3,}")
+# the vocabulary of talking about sources (not about history): what a refusal, correction or question is made of
+META_ZH = set("暂无确切资料现有公开已收录记载来源出处依据可靠可查找到提及说明本导览不作推测猜测编造虚构无法确定判断说法与不符符合"
+              "一致相符同相关信息内容细节问题方面关于没有未尚能可以请您你换问了解查询提供以下包括确认目前回答具体记录文献史料档案准确"
+              "属实正确错误误哪栋座楼名字告诉只覆盖范围之内外地点建筑处想知道选择其中些清楚讲述涉及给出明确肯定说法情况")
+META_EN = set("""reliable information currently available public collected record recorded records mention mentions mentioned detail details
+guide speculate speculation guess invent answer answers question questions known document documented documents confirm confirmed
+cover covers covered include includes included only claim claims statement match matches consistent correct incorrect premise
+say says anything something sure certain material materials list lists none nothing cannot unable does do did specific exact precise
+particular we you your please name tell ask mean choose pick among ten one which reliably settle settled disagree differ give gives
+evidence sourced here our this that sources source building buildings site sites""".split())
+
+
+def _all_names(kb: KB) -> str:
+    parts = []
+    for b in kb.buildings.values():
+        parts += [b.get("name_zh", ""), b.get("name_en_short", ""), b.get("search_alias_en", "")]
+    parts += [alias for _n, _bid, _l, alias in kb.aliases]
+    return " ".join(parts)
+
+
+def check_note(kb: KB, text: str, question: str, lang: str) -> Optional[str]:
+    """None when a sentence that cites no fact says nothing about history (a refusal, a correction, a confirmation or a
+    clarifying question built from the question's own words and the guide's building names), else why it may not stand."""
+    t = text.strip()
+    if not t:
+        return "empty"
+    if len(t) > (90 if lang == "zh" else 260):
+        return "too long for a sentence that cites no source"
+    extra = numbers_in(t) - numbers_in(question) - {len(kb.buildings)}
+    if extra:
+        return f"numbers without a source: {sorted(extra)}"
+    for m in ZH_NUMERAL.finditer(t):
+        if m.group(0) not in question:
+            return f"numbers without a source: {m.group(0)}"
+    if re.search(r"[“”「」『』\"]", t):
+        return "a quotation without a source"
+    hm = (HEDGE_ZH if lang == "zh" else HEDGE_EN).search(t)
+    if hm and hm.group(0).lower() not in question.lower():
+        return f"speculative wording: {hm.group(0)}"
+    if not (NOTE_MARK_ZH if lang == "zh" else NOTE_MARK_EN).search(t):
+        return "states something without citing a fact; cite fact_ids or only refuse / correct / ask"
+    names = _all_names(kb)
+    if lang == "zh":
+        allowed = set(_cjk(question + names)) | META_ZH | ZH_FUNCTION
+        novel = list(dict.fromkeys(c for c in _cjk(t) if c not in allowed))
+        if len(novel) > 2:
+            return f"says what neither the question nor the cited facts say: {''.join(novel)[:12]}"
+    else:
+        known = {_stem(w) for w in _words(question + " " + names)}
+        novel = []
+        for i, w in enumerate(_words(t)):
+            s = _stem(w)
+            if s in known or w.lower() in EN_STOP or s in EN_STOP or w.lower() in META_EN or s in META_EN:
+                continue
+            if w[0].isupper() and i > 0 and w != "I":
+                return f"a name without a source: {w}"
+            novel.append(w)
+        if len(novel) > 3:
+            return f"says what neither the question nor the cited facts say: {', '.join(novel[:5])}"
+    return None
+
+
+def _premise_check(kb: KB, note: str, question: str, cited: List[Fact], lang: str) -> Optional[str]:
+    """A confirmation or correction of a number in the question must agree with the cited evidence."""
+    asked = numbers_in(question)
+    if not asked or not cited:
+        return None
+    have = numbers_in(_support_text(kb, cited))
+    deny = (DENY_ZH if lang == "zh" else DENY_EN).search(note)
+    confirm = (CONFIRM_ZH if lang == "zh" else CONFIRM_EN).search(note)
+    if confirm and not deny and not asked <= have:
+        return "confirms a number the cited sources do not give"
+    if deny and asked <= have:
+        return "calls the question wrong although the cited sources give the same number"
+    return None
+
+
+# --------------------------------------------------------------------------- writing and checking the answer
+
+def _validate_answer_shape(allowed: List[str]):
+    def v(obj: Any) -> dict:
+        if not isinstance(obj, dict) or obj.get("status") not in ("direct", "unknown"):
+            raise ValueError('status must be "direct" or "unknown"')
+        if not isinstance(obj.get("sentences"), list) or not obj["sentences"]:
             raise ValueError("need a non-empty sentences list")
         out = []
-        for s in obj["sentences"][:12]:
-            if not isinstance(s, dict) or not isinstance(s.get("text"), str) or not isinstance(s.get("fact_ids"), list):
+        for s in obj["sentences"][:10]:
+            if not isinstance(s, dict) or not isinstance(s.get("text"), str) or not isinstance(s.get("fact_ids", []), list):
                 raise ValueError("each sentence needs text and fact_ids")
-            ids = [i for i in s["fact_ids"] if isinstance(i, str)]
+            ids = list(dict.fromkeys(i for i in s.get("fact_ids", []) if isinstance(i, str)))
             unknown = [i for i in ids if i not in allowed]
             if unknown:
-                raise ValueError(f"unknown fact ids {unknown[:3]}; use only {allowed}")
-            out.append({"text": s["text"].strip(), "fact_ids": ids})
-        return out
+                raise ValueError(f"unknown fact ids {unknown[:3]}; use only the ids listed")
+            if s["text"].strip():
+                out.append({"text": s["text"].strip(), "fact_ids": ids})
+        if not out:
+            raise ValueError("need a non-empty sentences list")
+        return {"status": obj["status"], "sentences": out}
     return v
 
 
-def rephrase(kb: KB, composed: Composed, question: str, request_id: str, conversation_id: Optional[str],
-             deadline: Optional[float] = None) -> Tuple[Composed, dict]:
-    """Return (composed, info). composed is the original when the model output cannot be used."""
-    info: Dict[str, Any] = {"status": "not_needed", "dropped": [], "calls": []}
-    if composed.status != "direct":
-        return composed, info
-    # the leading run of fact sentences is reworded; template connectors before it and anything after it stay as they are
-    i = 0
-    while i < len(composed.claims) and composed.claims[i].kind != "fact":
-        i += 1
-    j = i
-    while j < len(composed.claims) and composed.claims[j].kind == "fact":
-        j += 1
-    block = composed.claims[i:j]
-    if not block:
-        return composed, info
-    facts = [kb.facts[c.fact_id] for c in block if c.fact_id in kb.facts]
-    lang = composed.language
-    fact_lines = []
-    for f in facts:
-        ex = " / ".join((kb.evidence.get(e) or {}).get("excerpt", "") for e in f.evidence_ids)
-        fact_lines.append(f"- id: {f.id}\n  陈述: {f.statement_zh if lang == 'zh' else f.statement_en}\n  原文摘录: {ex}")
-    system = GEN_SYSTEM.format(lang_name="中文" if lang == "zh" else "英文（English）")
-    msgs = [{"role": "user", "content": f"游客的问题：{question}\n事实：\n" + "\n".join(fact_lines)}]
-    try:
-        sentences, results = llm.chat_json(msgs, system=system, validate=_validate_gen([f.id for f in facts]), purpose="compose",
-                                           request_id=request_id, max_tokens=700, conversation_id=conversation_id, deadline=deadline)
-    except llm.LLMError as e:
-        info["status"] = f"fallback:{e.category}"
-        return composed, info
-    info["calls"] = results
-    markers_of = {c.fact_id: c.markers for c in block}
-    kept: List[Claim] = []
+@dataclass
+class _Checked:
+    status: str
+    sentences: List[dict]                     # {"text", "fact_ids", "problem"}
+    problems: List[str] = field(default_factory=list)
+
+
+def _split_refusal(sentences: List[dict], lang: str) -> List[dict]:
+    """'暂无确切资料，现有资料未记载……' -> the required refusal sentence + the rest as its own sentence."""
+    out = []
     for s in sentences:
-        cited = [kb.facts[x] for x in s["fact_ids"]]
-        why = check_sentence(kb, s["text"], cited, lang)
-        if why:
-            info["dropped"].append({"text": s["text"][:200], "reason": why})
+        m = _REFUSAL_HEAD[lang].match(s["text"]) if not s["fact_ids"] else None
+        if m:
+            out.append({"text": REFUSAL[lang], "fact_ids": [], "refusal": True})
+            rest = s["text"][m.end():].strip()
+            if rest and len(rest.strip("，。,.；;:： ")) > 1:
+                out.append({"text": rest[0].upper() + rest[1:] if lang == "en" else rest, "fact_ids": []})
+        else:
+            out.append(dict(s))
+    return out
+
+
+def _check(kb: KB, raw: dict, question: str, lang: str, candidates: Optional[List[Fact]] = None) -> _Checked:
+    sentences = _split_refusal(raw["sentences"], lang)
+    status = raw["status"]
+    if any(s.get("refusal") for s in sentences):
+        status = "unknown"
+    cited_all = [kb.facts[x] for s in sentences for x in s["fact_ids"]]
+    for s in sentences:
+        s["problem"] = None
+        if s.get("refusal"):
             continue
-        ms = sorted({m for x in s["fact_ids"] for m in markers_of.get(x, [])})
-        kept.append(Claim("generated", s["text"], s["fact_ids"][0], ms, fact_ids=list(s["fact_ids"])))
-    covered = {x for c in kept for x in c.fact_ids if _keeps_content(kb, kb.facts[x], [k.text for k in kept if x in k.fact_ids], lang)}
-    if not kept or not {f.id for f in facts} <= covered:
-        lost = sorted({f.id for f in facts} - covered)
+        if not s["fact_ids"]:
+            s["problem"] = check_note(kb, s["text"], question, lang) or _premise_check(kb, s["text"], question, cited_all, lang)
+            continue
+        facts = [kb.facts[x] for x in s["fact_ids"]]
+        why = check_sentence(kb, s["text"], facts, lang)
+        if why:
+            s["problem"] = why
+            continue
+        # a citation whose content the sentence does not carry does not support it
+        kept = [f for f in facts if _keeps_content(kb, f, [s["text"]], lang)]
+        if not kept:
+            s["problem"] = "cites facts but does not say what they say"
+        elif len(kept) < len(facts):
+            why = check_sentence(kb, s["text"], kept, lang)
+            if why:
+                s["problem"] = "cites facts but does not say what they say"
+            else:
+                s["fact_ids"] = [f.id for f in kept]
+    # where the sources disagree, citing one of them alone would hide the others
+    dis = disagreements(candidates or [])
+    cited_ok = {x for s in sentences if not s["problem"] for x in s["fact_ids"]}
+    for s in sentences:
+        if s["problem"] or not s["fact_ids"]:
+            continue
+        missing = sorted({o for x in s["fact_ids"] for o in dis.get(x, []) if o not in cited_ok})
+        if missing:
+            s["problem"] = f"cites one of several sources that disagree; also cite {', '.join(missing)} or refuse"
+    problems = [f"第{i}句“{s['text'][:40]}”：{s['problem']}" for i, s in enumerate(sentences, 1) if s["problem"]]
+    return _Checked(status, sentences, problems)
+
+
+def disagreements(facts: List[Fact]) -> Dict[str, List[str]]:
+    """fact id -> ids of facts on the same building and single-valued attribute that give a different value."""
+    from .retrieval import SINGLE_VALUED
+    out: Dict[str, List[str]] = {}
+    for f in facts:
+        if f.attribute not in SINGLE_VALUED:
+            continue
+        v = re.sub(r"\s", "", f.value)
+        others = [g.id for g in facts if g.building_id == f.building_id and g.attribute == f.attribute and re.sub(r"\s", "", g.value) != v]
+        if others:
+            out[f.id] = others
+    return out
+
+
+def _facts_block(kb: KB, facts: List[Fact], lang: str) -> str:
+    dis = disagreements(facts)
+    lines = []
+    for f in facts:
+        b = kb.buildings[f.building_id]
+        line = (f"- id: {f.id}\n  楼: {b['name_zh'] if lang == 'zh' else b['name_en_short']}\n"
+                f"  陈述: {f.statement_zh if lang == 'zh' else f.statement_en}")
+        if f.id in dis:
+            line += f"\n  注意：与 {', '.join(dis[f.id])} 的记载不一致"
+        lines.append(line)
+    return "\n".join(lines) if lines else "（没有任何事实）"
+
+
+def write_answer(kb: KB, question: str, rewritten: str, lang: str, facts: List[Fact], note: str, history: List[dict],
+                 request_id: str, conversation_id: Optional[str], deadline: Optional[float]) -> Tuple[_Checked, dict, List[llm.ChatResult]]:
+    """The model's answer, checked sentence by sentence (one repair round for the sentences that fail)."""
+    system = ANSWER_SYSTEM.format(refusal=REFUSAL[lang], lang_name="中文" if lang == "zh" else "英文（English）")
+    parts = [f"游客的问题：{question}"]
+    if rewritten and rewritten != question:
+        parts.append(f"（理解为：{rewritten}）")
+    if history:
+        parts.append("上文：\n" + _history_lines(kb, history))
+    if note:
+        parts.append(note)
+    parts.append("事实（只能用这些）：\n" + _facts_block(kb, facts, lang))
+    msgs = [{"role": "user", "content": "\n".join(parts)}]
+    validate = _validate_answer_shape([f.id for f in facts])
+    raw, calls = llm.chat_json(msgs, system=system, validate=validate, purpose="answer", request_id=request_id,
+                               max_tokens=900, conversation_id=conversation_id, deadline=deadline)
+    checked = _check(kb, raw, question, lang, facts)
+    info: Dict[str, Any] = {"status": "ok", "modelStatus": raw["status"], "repaired": False, "dropped": []}
+    if checked.problems and (deadline is None or deadline - time.monotonic() > 6):
+        feedback = ("下面这些句子没有通过出处核对：\n" + "\n".join(checked.problems) +
+                    "\n有 fact_ids 的句子请沿用所引事实的原话，并写出楼名和出处；不带 fact_ids 的句子只能拒答、指出说法与资料不符或确认，"
+                    "只用问题里的原词和“现有资料没有记载……，本导览不作推测”这类说法，不能含任何数字、引号、人名或史实。"
+                    "改不好的句子直接删掉。请输出修改后的完整 JSON。")
+        try:
+            raw2, calls2 = llm.chat_json(msgs + [{"role": "assistant", "content": calls[-1].text[:3000]}, {"role": "user", "content": feedback}],
+                                         system=system, validate=validate, purpose="answer:recheck", request_id=request_id,
+                                         max_tokens=900, conversation_id=conversation_id, deadline=deadline)
+            calls += calls2
+            info["repaired"] = True
+            info["firstProblems"] = checked.problems[:6]
+            checked = _check(kb, raw2, question, lang, facts)
+            info["modelStatus"] = raw2["status"]
+        except llm.LLMError as e:
+            info["repairFailed"] = e.category
+    info["dropped"] = [{"text": s["text"][:200], "reason": s["problem"]} for s in checked.sentences if s["problem"]]
+    return checked, info, calls
+
+
+def _assemble(kb: KB, checked: _Checked, lang: str, question: str, building_id: Optional[str]) -> Optional[Composed]:
+    """Claims from the sentences that passed; None when a direct answer has no supported sentence left."""
+    good = [s for s in checked.sentences if not s["problem"]]
+    status = checked.status
+    cited = [kb.facts[x] for s in good for x in s["fact_ids"]]
+    if status == "direct" and not any(s["fact_ids"] for s in good):
+        return None
+    if status == "unknown":
+        good = [s for s in good if not s.get("refusal")]
+        good.insert(0, {"text": REFUSAL[lang], "fact_ids": [], "refusal": True})
+    citer = Citer(kb)
+    claims: List[Claim] = []
+    for s in good:
+        if s["fact_ids"]:
+            ms = sorted({m for x in s["fact_ids"] for m in citer.cite(kb.facts[x])})
+            claims.append(Claim("generated", s["text"], s["fact_ids"][0], ms, fact_ids=list(s["fact_ids"])))
+        else:
+            claims.append(Claim("note", s["text"]))
+    sugg = suggestions(kb, building_id, lang, exclude=[f.id for f in cited]) if building_id else []
+    return Composed(status, lang, claims, citer.citations, suggestions=sugg, reason=f"model:{status}", question=question)
+
+
+@dataclass
+class ModelAnswer:
+    composed: Optional[Composed]          # None: nothing releasable; the rule path answers instead
+    retrieval: dict
+    building_id: Optional[str]            # the building the conversation is about after this turn
+    context_reset: bool
+    nlu: dict
+    compose: Optional[dict]
+    calls: List[llm.ChatResult]
+
+
+def _clarify(kb: KB, text: str, question: str, lang: str, options: List[str], key: str) -> Composed:
+    t = (text or "").strip()
+    if not t or check_note(kb, t, question, lang) or not t.endswith(("？", "?")):
+        t = T[key][lang]          # the model gave no usable question: the fixed wording asks instead
+    opts = [{"building_id": b, "name": kb.buildings[b]["name_zh"] if lang == "zh" else kb.buildings[b]["name_en_short"]} for b in options]
+    return Composed("clarify", lang, [Claim("note", t)], [], clarify_options=opts, reason="model:clarify", question=question)
+
+
+# the answer for the building the visitor is standing at is written while the model reads the question; it is used only
+# when that reading names the same building (otherwise it is discarded and the answer is written for the right one)
+_POOL = ThreadPoolExecutor(max_workers=8, thread_name_prefix="saig-answer")
+
+
+def answer_question(kb: KB, *, question: str, lang: str, request_building: Optional[str], context_building: Optional[str],
+                    focus_building: Optional[str], history: List[dict], request_id: str, conversation_id: Optional[str],
+                    t_start: float, budget: float) -> ModelAnswer:
+    """The model path. composed is None when the gateway failed or nothing could be released (see nlu / compose status)."""
+    calls: List[llm.ChatResult] = []
+    base = request_building or context_building
+    reset = bool(request_building and context_building and request_building != context_building)
+    retrieval: Dict[str, Any] = {"lang": lang, "engine": "saig", "building_id": None, "building_source": None, "buildings": [],
+                                 "ambiguous": [], "out_of_scope": None, "rewritten": "", "candidate_fact_ids": [], "fact_ids": [],
+                                 "related_fact_ids": [], "context_reset": False, "reason": "", "evidence_candidates": []}
+    early: Optional[Future] = None
+    discarded = None
+    if focus_building:
+        nlu: Dict[str, Any] = {"status": "skipped:clarified"}
+        buildings, source, other, rewritten = [focus_building], "clarified", "", ""
+    else:
+        if base:
+            early = _POOL.submit(write_answer, kb, question, "", lang, kb.facts_by_building.get(base, []), "",
+                                 [] if reset else history, request_id, conversation_id, t_start + budget)
+        try:
+            hint, res = resolve(kb, question, request_building, None if reset else context_building, [] if reset else history,
+                                request_id, conversation_id, deadline=t_start + min(14.0, budget * 0.6))
+        except llm.LLMError as e:
+            return ModelAnswer(None, retrieval, base, reset, {"status": f"fallback:{e.category}"}, None, calls)
+        calls += res
+        nlu = {"status": "ok", "hint": hint}
+        ids, other, rewritten = hint["building_ids"], hint["other_site"], hint["rewritten"]
+        retrieval["rewritten"] = rewritten
+        if hint["ambiguous"] and base in ids:
+            buildings, source = [base], ("request" if request_building else "context")
+        elif hint["ambiguous"] and len(ids) > 1:
+            retrieval.update(ambiguous=ids, reason="model:ambiguous")
+            return ModelAnswer(_clarify(kb, hint["clarify"], question, lang, ids, "clarify_many"), retrieval, base, reset, nlu, None, calls)
+        elif ids:
+            buildings, source = ids[:3], "nlu"
+        elif other:
+            buildings, source = [], None
+        elif base:
+            buildings, source = [base], ("request" if request_building else "context")
+        else:
+            retrieval["reason"] = "model:no_building"
+            return ModelAnswer(_clarify(kb, hint["clarify"], question, lang, list(kb.buildings), "clarify_none"), retrieval, None, reset,
+                               nlu, None, calls)
+        if early is not None and buildings != [base]:
+            # the question is about another building: that answer is not used (its gateway call is still logged in llm_calls)
+            early, discarded = None, base
+    single = buildings[0] if len(buildings) == 1 else None
+    if single and base and single != base:
+        reset = True
+    facts = [f for b in buildings for f in kb.facts_by_building.get(b, [])]
+    note = f"（本导览没有收录“{other}”，没有关于它的事实。）" if other and not buildings else ""
+    retrieval.update(building_id=single, building_source=source, buildings=buildings, out_of_scope=(other or None) if not buildings else None,
+                     candidate_fact_ids=[f.id for f in facts], context_reset=reset)
+    try:
+        if early is not None:
+            checked, info, res = early.result()
+            info["written"] = "while reading the question"
+        else:
+            checked, info, res = write_answer(kb, question, rewritten, lang, facts, note, [] if reset else history, request_id,
+                                              conversation_id, t_start + budget)
+    except llm.LLMError as e:
+        return ModelAnswer(None, retrieval, base, reset, nlu, {"status": f"fallback:{e.category}"}, calls)
+    calls += res
+    if discarded:
+        info["discardedEarlyAnswer"] = discarded
+    composed = _assemble(kb, checked, lang, question, single)
+    cited = sorted({x for s in checked.sentences if not s["problem"] for x in s["fact_ids"]})
+    retrieval.update(fact_ids=cited, reason=f"model:{composed.status}" if composed else "model:no_supported_sentence",
+                     evidence_candidates=sorted({e for x in cited for e in kb.facts[x].evidence_ids}))
+    if composed is None:
         info["status"] = "fallback:validation_failed"
-        info["lostContent"] = lost[:6]
-        return composed, info
-    info["status"] = "ok"
-    new = Composed(composed.status, lang, composed.claims[:i] + kept + composed.claims[j:], composed.citations,
-                   clarify_options=composed.clarify_options, suggestions=composed.suggestions, reason=composed.reason)
-    return new, info
+    return ModelAnswer(composed, retrieval, single or base, reset, nlu, info, calls)

@@ -95,64 +95,61 @@ def ask(conn: sqlite3.Connection, *, question: str, lang: str = "auto", building
     use_saig = engine == "saig" or (engine == "auto" and llm.available())
     gen: dict = {"requested": engine, "path": "rule", "nlu": None, "compose": None, "model": None, "llmCalls": 0,
                  "llmLatencyMs": 0, "llmRequestIds": [], "upstreamIds": []}
-    hint = None
     # a visitor is standing in the street: the SAIG path gets a bounded time budget, then the rule path answers
-    budget = float(os.environ.get("SAIG_QA_BUDGET_S", "24"))
+    budget = float(os.environ.get("SAIG_QA_BUDGET_S", "30"))
     t_start = time.monotonic()
+    composed: Optional[Composed] = None
     if use_saig:
         from . import saig_qa
         gen["model"] = llm.load_config().model or None
-        try:
-            hint, res = saig_qa.understand(kb, question, None if building_id and building_id != context_building else context_building,
-                                           last_attr, rid, conversation_id, deadline=t_start + min(10.0, budget / 2))
-            gen["nlu"] = {"status": "ok", "hint": hint}
-            _count(gen, res)
-        except llm.LLMError as e:
-            gen["nlu"] = {"status": f"fallback:{e.category}"}
-    r = retrieve(kb, question, q_lang, building_id, context_building, last_attr, focus_building_id, hint=hint)
-    composed = compose(kb, r)
-    try:
-        validate(kb, composed)
-    except ValidationError as exc:
-        # never release an unverifiable sentence: degrade to an explicit refusal
-        r.facts, r.related, r.conflicts, r.missing_attributes = [], [], [], []
-        r.reason = f"validation_failed: {exc}"
-        composed = compose(kb, r)
-        composed.status = "unknown"
-    if use_saig and composed.status == "direct":
-        from . import saig_qa
-        worded, info = saig_qa.rephrase(kb, composed, question, rid, conversation_id, deadline=t_start + budget)
-        _count(gen, info.pop("calls", []))
-        if info["status"] == "ok":
+        ma = saig_qa.answer_question(kb, question=question, lang=q_lang, request_building=building_id, context_building=context_building,
+                                     focus_building=focus_building_id, history=[] if new_token else _recent_turns(conn, conversation_id),
+                                     request_id=rid, conversation_id=conversation_id, t_start=t_start, budget=budget)
+        _count(gen, ma.calls)
+        gen["nlu"], gen["compose"] = ma.nlu, ma.compose
+        if ma.composed is not None:
             try:
-                validate(kb, worded)   # the same release check as every answer
-                composed = worded
+                validate(kb, ma.composed)   # the same release check as every answer
+                composed = ma.composed
             except ValidationError as exc:
-                info["status"] = f"fallback:release_check:{exc}"[:200]
-        gen["compose"] = info
-    if use_saig:
-        if (gen["compose"] or {}).get("status") == "ok":
-            gen["path"] = "saig"                 # model-understood question, model wording checked sentence by sentence
-        elif (gen["nlu"] or {}).get("status") == "ok":
-            gen["path"] = "saig_nlu_template"    # model understood the question; the wording is the reviewed template
+                gen["compose"] = {**(gen["compose"] or {}), "status": f"fallback:release_check:{exc}"[:200]}
+        if composed is not None:
+            gen["path"] = "saig"                 # the model read the question and wrote the answer; every sentence checked
+            retrieval = ma.retrieval
+            turn_building, context_reset = ma.retrieval["building_id"], ma.context_reset
+            new_building = ma.building_id or context_building
+            cited = ma.retrieval["fact_ids"]
+            new_attr = kb.facts[cited[0]].attribute if cited else (None if context_reset else last_attr)
         else:
-            gen["path"] = "rule_fallback"        # the model was unavailable or failed: rule path, marked as such
-    payload = answer_payload(kb, composed, r.building_id)
+            gen["path"] = "rule_fallback"        # the model was unavailable or nothing it wrote could be released: rule path
+    if composed is None:
+        r = retrieve(kb, question, q_lang, building_id, context_building, last_attr, focus_building_id)
+        composed = compose(kb, r)
+        try:
+            validate(kb, composed)
+        except ValidationError as exc:
+            # never release an unverifiable sentence: degrade to an explicit refusal
+            r.facts, r.related, r.conflicts, r.missing_attributes = [], [], [], []
+            r.reason = f"validation_failed: {exc}"
+            composed = compose(kb, r)
+            composed.status = "unknown"
+        retrieval = r.as_dict()
+        turn_building, context_reset = r.building_id, r.context_reset
+        new_building = r.building_id or context_building
+        new_attr = r.attributes[0][0] if r.attributes else (None if r.context_reset else last_attr)
+    payload = answer_payload(kb, composed, turn_building)
     latency = int((time.perf_counter() - t0) * 1000)
     turn_id = new_id("turn")
-    retrieval = r.as_dict()
     payload.update({"turnId": turn_id, "conversationId": conversation_id, "kbVersion": kb.version, "latencyMs": latency,
                     "generation": gen, "requestId": rid,
-                    "retrieval": retrieval, "contextReset": r.context_reset, "inputMode": input_mode, "transcriptId": transcript_id})
-    new_building = r.building_id or context_building
-    new_attr = r.attributes[0][0] if r.attributes else (None if r.context_reset else last_attr)
+                    "retrieval": retrieval, "contextReset": context_reset, "inputMode": input_mode, "transcriptId": transcript_id})
     try:
         with tx(conn):
             seq = conn.execute("SELECT coalesce(max(seq),0)+1 FROM turn WHERE conversation_id=?", (conversation_id,)).fetchone()[0]
             conn.execute(
                 "INSERT INTO turn(id, conversation_id, seq, question, question_lang, input_mode, transcript_id, building_id, status, answer, answer_lang,"
                 " response_json, retrieval_json, latency_ms, idempotency_key, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                (turn_id, conversation_id, seq, question, q_lang, input_mode, transcript_id, r.building_id, composed.status, payload["answer"],
+                (turn_id, conversation_id, seq, question, q_lang, input_mode, transcript_id, turn_building, composed.status, payload["answer"],
                  composed.language, json.dumps(payload, ensure_ascii=False), json.dumps(retrieval, ensure_ascii=False), latency, idempotency_key, now_iso()))
             for ci in composed.citations:
                 conn.execute("INSERT INTO citation(turn_id, marker, fact_id, evidence_id, source_id) VALUES (?,?,?,?,?)",
@@ -172,6 +169,13 @@ def ask(conn: sqlite3.Connection, *, question: str, lang: str = "auto", building
     if new_token:
         payload["conversationToken"] = new_token
     return payload
+
+
+def _recent_turns(conn: sqlite3.Connection, conversation_id: str, n: int = 2) -> list:
+    """The last turns of this conversation, oldest first: what the model needs to read a follow-up question."""
+    rows = conn.execute("SELECT question, answer, building_id FROM turn WHERE conversation_id=? ORDER BY seq DESC LIMIT ?",
+                        (conversation_id, n)).fetchall()
+    return [{"question": r["question"], "answer": r["answer"], "building_id": r["building_id"]} for r in reversed(rows)]
 
 
 def _count(gen: dict, results) -> None:

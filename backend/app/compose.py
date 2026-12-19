@@ -49,7 +49,6 @@ LABELS = {
     "height": ("高度", "the height"), "later_use": ("后来的用途", "later uses"), "residents": ("入住或居住过的人物", "any residents or guests"), "concession": ("所在租界", "which concession it stood in"),
 }
 TOPICS = {
-    "first_brick": ("铺下第一块砖的人", "who laid the first brick"),
     "exact_time": ("精确到时、分的时间", "times precise to the hour or minute"),
     "exact_date": ("精确到日的日期", "an exact day-level date"),
     "first_detail": ("“第一扇窗、第一位住户”这类细节", "“first window / first resident” details like this"),
@@ -78,6 +77,7 @@ class Composed:
     clarify_options: List[dict] = field(default_factory=list)
     suggestions: List[str] = field(default_factory=list)
     reason: str = ""
+    question: str = ""        # the visitor's question: sentences that cite nothing are checked against it
 
     @property
     def answer(self) -> str:
@@ -103,6 +103,29 @@ def _covered(f: Fact, kept: List[Fact], lang: str) -> bool:
         if set(f.evidence_ids) <= set(k.evidence_ids) and f.value and f.value in k.statement_zh:
             return True
     return False
+
+
+class Citer:
+    """Numbers citations [1], [2] … by evidence item, in the order the answer first cites them."""
+
+    def __init__(self, kb: KB):
+        self.kb = kb
+        self.citations: List[dict] = []
+        self.marker_of: Dict[str, int] = {}
+
+    def cite(self, f: Fact) -> List[int]:
+        ms = []
+        for eid in f.evidence_ids:
+            if eid not in self.marker_of:
+                ev = self.kb.evidence[eid]
+                self.marker_of[eid] = len(self.marker_of) + 1
+                src = self.kb.sources[ev["source_id"]]
+                self.citations.append({"id": self.marker_of[eid], "fact_id": f.id, "evidence_id": eid, "source_id": src["id"],
+                                       "title": src["title"], "org": src["org"], "platform": src["platform"], "url": src["url"],
+                                       "published_at": src["published_at"], "locator": ev["locator"], "excerpt": ev["excerpt"],
+                                       "verified_at": ev["verified_at"], "verify_ok": ev["verify_ok"]})
+            ms.append(self.marker_of[eid])
+        return ms
 
 
 def compose(kb: KB, r: Retrieval) -> Composed:
@@ -275,6 +298,13 @@ def validate(kb: KB, c: Composed) -> None:
     connector_texts = {v[c.language] for v in T.values()}
     by_marker = {ci["id"]: ci for ci in c.citations}
     for cl in c.claims:
+        if cl.kind == "note":
+            # written by the model and citing nothing: it may refuse, correct, confirm or ask, never state history
+            from .saig_qa import check_note
+            why = check_note(kb, cl.text, c.question, c.language)
+            if why or cl.markers:
+                raise ValidationError(f"sentence without a source is not allowed: {why or 'carries citation markers'}")
+            continue
         if cl.kind == "generated":
             from .saig_qa import check_sentence
             facts = [kb.facts[x] for x in cl.fact_ids if x in kb.facts]

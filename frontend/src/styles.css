@@ -967,7 +967,8 @@ a {
   margin: 2px 0 6px;
   overflow-wrap: anywhere;
 }
-.atext .connector {
+.atext .connector,
+.atext .note {
   color: var(--ink2);
 }
 .ctxnote {

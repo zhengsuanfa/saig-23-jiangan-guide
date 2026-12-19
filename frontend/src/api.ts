@@ -131,7 +131,7 @@ export interface Citation {
 }
 export interface Claim {
   id: string
-  kind: 'fact' | 'connector' | 'generated'
+  kind: 'fact' | 'connector' | 'generated' | 'note'
   text: string
   factId: string | null
   factIds?: string[]

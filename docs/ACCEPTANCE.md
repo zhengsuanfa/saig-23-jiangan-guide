@@ -31,9 +31,10 @@
 | 05 暂无确切资料 · 你可以问 | POST `/api/v1/questions` | → unknown，无引用；建议问题可直接再问 | turn | 诱导编造、精确到时分、鬼故事、原因臆测 | U11, U27, E04 |
 | 05 暂无确切资料 · 拒答说明点名的槽位 | POST `/api/v1/questions` | 说明里点名的槽位必须与所问一致（现状用途/原始用途、高度/层数、入住人物…），识别不出或多个槽位时用通用拒答 | — | 楼名中的词（Hotel、药房）不作为槽位线索 | U30–U33 |
 | 03 问答 · 游客常问项 | POST `/api/v1/questions` | 建成年份、设计者、原/现用途、风格、层数/高度、曾用名、后来用途按资料直答；报道年份与名录“时代”栏不同时并列给出 | knowledge.json（supplement-visitor.json） | 英文别名（Panoff Mansion、Jianghan Hotel、St. Joseph's）、“X 是什么？”概览、询问人物私生活一律拒答 | U35–U42 |
-| 03 问答 · 回答路径标注 | POST `/api/v1/questions` {engine: auto/rule/saig} | → generation{path, nlu, model, llmCalls, llmLatencyMs, llmRequestIds}，requestId | turn（generation 随轮次保存）；llm_calls | SAIG 不可用/超时/校验不过 → rule_fallback 并标明 | L09–L13, R02–R05 |
+| 03 问答 · 回答路径标注 | POST `/api/v1/questions` {engine: auto/rule/saig} | → generation{path, nlu, compose, model, llmCalls, llmLatencyMs, llmRequestIds}，requestId；path=saig 为模型判断楼栋并写出回答，rule_fallback 为改用规则路径 | turn（generation 随轮次保存）；llm_calls | SAIG 不可用/超时，或没有能通过核对的句子 → rule_fallback 并标明 | L09–L19, R02–R05 |
+| 03 问答 · 模型主导回答 | 同上 | 模型先判断问哪栋楼（可澄清、可识别未收录地点），再拿到该楼全部已核验事实，自己判断能否回答并写出每一句，包括拒答、前提更正和反问；当前所在楼的回答与判断楼栋同时写，楼栋不同则作废重写 | turn.retrieval（candidate_fact_ids、fact_ids、rewritten） | 不带引用的句子只能拒答/更正/确认/反问：不得含数字、引号、人名、“据说”类说法或问题与楼名以外的内容；确认/更正问题里的数字必须与所引证据一致；几份资料说法不一时不得只引其一；不合格句先让模型重写一次，仍不合格即删除 | L10, L11, L15–L19 |
 | 03 问答 · 最高级问法（最早/第一/最大） | 同上 | 资料有明确年份/事实时直答，并说明资料没有作出该排名判断 | — | 资料本身有“最早…”时照资料说 | U43 |
-| 03 问答 · 句句可独立阅读 | 同上 | 不出现“该文同时称/此楼/The same report…” | knowledge.json 构建检查 | SAIG 写出回指句即删除 | U44, L13 |
+| 03 问答 · 句句可独立阅读 | 同上 | 不出现“该文同时称/此楼/The same report…” | knowledge.json 构建检查 | SAIG 写出回指句：先让模型重写，仍不合格即删除 | U44, L13 |
 | 03 问答 · “什么时候”只用带日期的事实；同一摘录不重复 | 同上 | — | — | — | U46, U47 |
 | 02 讲解 · 声场动效（three.js） | 前端按需 `import('./three-lite')` | — | — | 减少动态效果 / 无 WebGL / 加载失败 / 上下文丢失 → 静态图；页面隐藏、暂停、关闭动效即停；卸载释放 WebGL 上下文；不挡点击与焦点 | M01–M05 |
 | 02 讲解 · 动效 开/关 | 本地 `localStorage jg.motion` | — | — | aria-pressed | M01 |
@@ -69,7 +70,7 @@
 | 任务恢复 / 退避 | SQLite 任务表；超时心跳重排；指数退避 | U16 |
 | 重启后可查 | 对话与音频在重启后仍可读取 | F05 |
 | 上游故障 ≠ 证据不足 | QA 崩溃 → 503 + status=unavailable；前端“网络故障，这不是暂无确切资料” | F01, E08 |
-| 校验每句事实可追溯 | `compose.validate`：事实句必须是复核过的陈述，数字必须出现在证据中，否则降级为 unknown；SAIG 生成句另经 `check_sentence` 逐句核对（数字、引号、专名、字词覆盖、无回指、点名建筑），且每条被引用事实的数字与主要内容必须保留在引用它的句子里，否则整段退回复核陈述 | U15, L09, L10, L13, L14 |
+| 校验每句事实可追溯 | `compose.validate`：事实句必须是复核过的陈述，数字必须出现在证据中，否则降级为 unknown；SAIG 写的带引用句另经 `check_sentence` 逐句核对（数字、引号、专名、字词覆盖、无回指、点名建筑），句子没有说出其内容的引用会被去掉；不带引用的句子经 `check_note` 核对；没有一句带引用的句子通过时，改用规则路径作答 | U15, L09–L11, L13–L16 |
 | 豆包 TTS 适配 | 请求体（model_id、PCM 24 kHz、enable_inline_tag=false、语速≠1 才带 voice_settings）、中英音色、JSON 行解析、拼接 WAV 且分句时间连续 | V02, V03 |
 | 豆包 TTS 容错 | 401/403 不重试并回落；429 / rate_limit_error、5xx、超时有限重试；参数错误不重试；无 final 或流中报错判为异常；本地限流与并发上限；不留半写缓存 | V05–V08 |
 | 豆包 TTS 计费控制 | 按“模型+音色+语速+采样率+文本”缓存，同句不重复请求；回落录音不冒充豆包，下次仍先试豆包；测试环境未显式开启时不发请求 | V01, V04, V10 |
@@ -77,7 +78,7 @@
 | 豆包 TTS 真实调用 | `test-real.sh`：中文一句、英文一句，经真实接口合成，记录请求数 | VR01, VR02 |
 | 豆包 ASR | 同一 Key 调用录音文件识别极速版返回 403 资源未开通（`evidence/volc/probe.json`），未接入；识别用本机 faster-whisper | 人工记录（探测 1 次） |
 | 外部模型容错 | 超时、每题预算、并发上限、每分钟限流；401/403 不重试，429/5xx/超时有限退避；requestId 贯通；日志脱敏 | L01–L08, L12 |
-| 模型不能决定拒答方向 | 模型的“要求推测”标记只在所问槽位没有事实时才导致拒答；资料能回答的错误前提题照常用资料作答 | L11, L15 |
+| 拒答由模型判断，但不能夹带史实 | 模型判断事实能否回答；拒答必须以“暂无确切资料。/No reliable information is currently available.”开头（缺了由服务端补上），说明句不得含史实；“据说……”这类夹带一律删除 | L11, L15 |
 | 序数不是排名；过细细节拒答 | “第一位客人 / 开业第一天 / 几号房”拒答且不带出处；“第一层”等序数不当作最高级 | U49 |
 | 级别+年份、租界、年代问法 | 同时问级别和公布年份两项都答；“在哪个租界”只用写明租界的资料，否则说明缺“所在租界”；“多少年了 / date back”在无建成记录时用名录时代栏并保留说明 | U50 |
 | 评分程序计入 SAIG 句 | 评委评分与盲测评分把 `generated` 句当作事实句，必须逐句带引用 | U48 |
