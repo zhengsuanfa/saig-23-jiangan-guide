@@ -99,7 +99,8 @@ def score_item(case_id: str, question_lang: str, response: Optional[dict], http_
         verified = bool(cits) and all(c.get("verify_ok") == 1 for c in cits)
         add("citation_verified_online", verified, "引用摘录均已在线逐字核验")
         claims = response.get("claims") or []
-        fact_claims = [c for c in claims if c.get("kind") == "fact"]
+        # fact sentences: reviewed statements ("fact") and SAIG wording checked against the same evidence ("generated")
+        fact_claims = [c for c in claims if c.get("kind") in ("fact", "generated")]
         add("every_fact_cited", bool(fact_claims) and all(c.get("citationIds") for c in fact_claims), "每条事实句都带引用编号")
     if question_lang.lower().startswith("english"):
         add("language", response.get("language") == "en", f"英文题需英文作答（实际 {response.get('language')}）")

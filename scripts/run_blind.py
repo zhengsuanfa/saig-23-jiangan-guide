@@ -13,14 +13,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def post(api, path, body):
-    req = urllib.request.Request(api + path, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="POST")
-    t0 = time.perf_counter()
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return r.status, json.loads(r.read()), int((time.perf_counter() - t0) * 1000)
-    except urllib.error.HTTPError as e:
-        return e.code, json.loads(e.read() or b"{}"), int((time.perf_counter() - t0) * 1000)
+def post(api, path, body, max_waits=3):
+    """POST once; on our own service's 429 wait for Retry-After (capped at 65 s) and resend, at most max_waits times.
+    The latency reported is that of the request that was answered."""
+    for attempt in range(max_waits + 1):
+        req = urllib.request.Request(api + path, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="POST")
+        t0 = time.perf_counter()
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.status, json.loads(r.read()), int((time.perf_counter() - t0) * 1000)
+        except urllib.error.HTTPError as e:
+            data = json.loads(e.read() or b"{}")
+            if e.code == 429 and attempt < max_waits:
+                wait = min(65, int(e.headers.get("Retry-After") or 30))
+                print(f"  429 from the service, waiting {wait}s", flush=True)
+                time.sleep(wait)
+                continue
+            return e.code, data, int((time.perf_counter() - t0) * 1000)
 
 
 def main():

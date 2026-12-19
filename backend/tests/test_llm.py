@@ -221,3 +221,19 @@ def test_L13_model_sentences_must_read_on_their_own(gw):
     g = out["generation"]["compose"]
     assert out["generation"]["path"] == "saig" and len(g["dropped"]) == 1 and "previous sentence" in g["dropped"][0]["reason"]
     assert "此楼" not in out["answer"]
+
+
+def test_L14_citing_a_fact_but_dropping_its_content_falls_back(gw):
+    install, _ = gw
+    from app import kb as kbmod
+    with db.db() as conn:
+        kb = kbmod.load(conn)
+    f = next(x for x in kb.facts_by_building["citibank"] if x.attribute == "style")
+    # a faithful-looking sentence that names building and source but leaves out what the fact says (its style)
+    install(_router({**NLU0, "building_ids": ["citibank"], "slot": "style"},
+                    lambda ids: [{"text": "The 2019 report reprinted by China.com.cn describes the former Citibank building.", "fact_ids": ids}]))
+    with db.db() as conn:
+        out = _qa(conn, "What style is the Citibank building?")
+    g = out["generation"]
+    assert out["status"] == "direct" and g["compose"]["status"] == "fallback:validation_failed" and f.id in g["compose"]["lostContent"]
+    assert all(c["kind"] != "generated" for c in out["claims"]) and "Greek" in out["answer"]

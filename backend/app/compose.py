@@ -46,7 +46,7 @@ LABELS = {
     "listed_year": ("公布时间", "an announcement year"), "national_listing": ("全国重点文物保护单位公布情况", "a national-level listing"),
     "provincial_listing": ("省级文物保护单位批次", "a provincial listing batch"), "collections": ("收藏情况", "collections"), "era_column": ("名录时代栏", "a period entry"), "superlative": ("这类判断", "such a claim"),
     "reason": ("相关原因", "the reason behind this"),
-    "height": ("高度", "the height"), "later_use": ("后来的用途", "later uses"), "residents": ("入住或居住过的人物", "any residents or guests"),
+    "height": ("高度", "the height"), "later_use": ("后来的用途", "later uses"), "residents": ("入住或居住过的人物", "any residents or guests"), "concession": ("所在租界", "which concession it stood in"),
 }
 TOPICS = {
     "first_brick": ("铺下第一块砖的人", "who laid the first brick"),

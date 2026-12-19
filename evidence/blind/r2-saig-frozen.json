@@ -1,0 +1,5679 @@
+{
+ "frozenAt": "2026-12-19T03:48:53+00:00",
+ "api": "http://127.0.0.1:8123",
+ "env": {
+  "env": "development",
+  "version": "0.9.0",
+  "git": "580ba50"
+ },
+ "knowledge": {
+  "state": "ok",
+  "version": "kb-639719734bff",
+  "buildings": 10,
+  "facts": 191,
+  "sources": 40,
+  "evidence": 131,
+  "evidence_verified_online": 131,
+  "verified_at": "2026-12-19T03:32:02+00:00"
+ },
+ "mode": "real-local",
+ "engine": "saig",
+ "questionsFile": "tests/blind/blind-questions.csv",
+ "items": [
+  {
+   "id": "B01",
+   "language": "en",
+   "question": "In what year was the Ba Gong house completed?",
+   "httpStatus": 200,
+   "latencyMs": 10132,
+   "executedAt": "2026-12-19T03:44:30+00:00",
+   "response": {
+    "answer": "According to the record of Bagong House, Bagong House was completed in 1910.[1][2]",
+    "language": "en",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "generated",
+      "text": "According to the record of Bagong House, Bagong House was completed in 1910.",
+      "factId": "bagong.completion.wh",
+      "factIds": [
+       "bagong.completion.wh"
+      ],
+      "evidenceIds": [
+       "E-BG-HIST-1",
+       "E-WLJ24-1"
+      ],
+      "citationIds": [
+       1,
+       2
+      ]
+     }
+    ],
+    "citationIds": [
+     1,
+     2
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "bagong.completion.wh",
+      "evidence_id": "E-BG-HIST-1",
+      "source_id": "S-WH-BAGONG",
+      "title": "巴公房子复活记",
+      "org": "长江日报",
+      "platform": "武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "published_at": "2022-05-25",
+      "locator": "“巴公房子历史背景”第1段",
+      "excerpt": "巴公房子位于江岸区鄱阳街、洞庭街、兰陵路、黎黄陂路交会处，由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造，1901年始建，1910年建成。",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     },
+     {
+      "id": 2,
+      "fact_id": "bagong.completion.wh",
+      "evidence_id": "E-WLJ24-1",
+      "source_id": "S-WLJ-2024",
+      "title": "古韵今风交融，车手们深入体验武汉“茶港”风情",
+      "org": "长江日报",
+      "platform": "武汉市文化和旅游局网站",
+      "url": "https://wlj.wuhan.gov.cn/zwgk_27/zwdt/xydt/202408/t20240819_2443375.shtml",
+      "published_at": "2024-08-19",
+      "locator": "正文第2段",
+      "excerpt": "巴公房子，始建于1901年，建成于1910年，是武汉最早的高端公寓楼，也是中俄万里茶道的重要遗存。",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-WH-BAGONG",
+      "title": "巴公房子复活记",
+      "org": "长江日报",
+      "platform": "武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "published_at": "2022-05-25",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     },
+     {
+      "id": "S-WLJ-2024",
+      "title": "古韵今风交融，车手们深入体验武汉“茶港”风情",
+      "org": "长江日报",
+      "platform": "武汉市文化和旅游局网站",
+      "url": "https://wlj.wuhan.gov.cn/zwgk_27/zwdt/xydt/202408/t20240819_2443375.shtml",
+      "published_at": "2024-08-19",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "bagong",
+     "name_zh": "巴公房子",
+     "search_alias_en": "Bagong House"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "Where is Bagong House?",
+     "What protection level does Bagong House have?",
+     "When was Bagong House listed as a protected site?"
+    ],
+    "turnId": "turn_521503535da8437da465",
+    "turnSeq": 1,
+    "conversationId": "conv_c6c8f4a916744cdda507",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 10126,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "bagong",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "bagong",
+       "alias": "ba gong house",
+       "aliases": [
+        "ba gong house"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "completion_year",
+       "score": 6.0,
+       "cues": [
+        "completed"
+       ]
+      }
+     ],
+     "asks": [
+      "when"
+     ],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "bagong.completion.wh"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.93,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-BG-HIST-1",
+      "E-WLJ24-1"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "9fad832478e14907",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "bagong"
+       ],
+       "slot": "completion_year",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "巴公房子是哪一年建成的？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": [
+       {
+        "text": "The record of Bagong House states that construction of Bagong House began in 1901.",
+        "reason": "wording not in the cited facts: record, construction, began"
+       }
+      ]
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 10076,
+     "llmRequestIds": [
+      "9fad832478e14907"
+     ],
+     "upstreamIds": [
+      "resp_d516259e-2df6-9172-95e6-81353e3480d9",
+      "resp_17bdcfe7-3428-95f2-87b5-5bd3b51ba40b"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B02",
+   "language": "zh",
+   "question": "那家银行是哪一年建的？",
+   "httpStatus": 200,
+   "latencyMs": 4439,
+   "executedAt": "2026-12-19T03:44:34+00:00",
+   "response": {
+    "answer": "你想问的是哪一栋？",
+    "language": "zh",
+    "status": "clarify",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "你想问的是哪一栋？",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": null,
+    "clarifyOptions": [
+     {
+      "building_id": "citibank",
+      "name": "汉口花旗银行大楼"
+     },
+     {
+      "building_id": "hsbc",
+      "name": "汉口汇丰银行旧址"
+     },
+     {
+      "building_id": "yokohama",
+      "name": "横滨正金银行旧址"
+     }
+    ],
+    "suggestions": [],
+    "turnId": "turn_079b508ebfbd475f8d98",
+    "turnSeq": 1,
+    "conversationId": "conv_dbcd9b749a12470fb9ac",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 4432,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": null,
+     "building_source": null,
+     "mentions": [],
+     "ambiguous": [
+      "citibank",
+      "hsbc",
+      "yokohama"
+     ],
+     "out_of_scope": null,
+     "attributes": [],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "ambiguous_category",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "a998d3c369714a28",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [],
+       "slot": "completion_year",
+       "also_slots": [],
+       "is_followup": true,
+       "asks_speculation": false,
+       "rewritten": "那家银行是哪一年建成的？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 4406,
+     "llmRequestIds": [
+      "a998d3c369714a28"
+     ],
+     "upstreamIds": [
+      "resp_645ccf73-9e98-9277-b7dc-f30e134681e8"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B03",
+   "language": "zh",
+   "question": "我想去德明饭店，它的地址是哪里？",
+   "httpStatus": 200,
+   "latencyMs": 8556,
+   "executedAt": "2026-12-19T03:44:43+00:00",
+   "response": {
+    "answer": "据江岸区文物保护单位名录“地点”栏记载，德明饭店位于胜利街245号。[1]",
+    "language": "zh",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "generated",
+      "text": "据江岸区文物保护单位名录“地点”栏记载，德明饭店位于胜利街245号。",
+      "factId": "deming.address.list",
+      "factIds": [
+       "deming.address.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-deming"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "deming.address.list",
+      "evidence_id": "E-LIST-deming",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号18「德明饭店」行",
+      "excerpt": "18 | 德明饭店 | 1914年 | 省级 | 2003年 | 胜利街245号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "deming",
+     "name_zh": "德明饭店",
+     "search_alias_en": "Deming Hotel"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "德明饭店是什么级别的文物保护单位？",
+     "德明饭店哪一年被公布为文物保护单位？",
+     "名录里德明饭店的时代栏写的是什么？"
+    ],
+    "turnId": "turn_f3bc631d6daa402389c3",
+    "turnSeq": 1,
+    "conversationId": "conv_c7cb8524d60c4d33a786",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 8548,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "deming",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "deming",
+       "alias": "德明饭店",
+       "aliases": [
+        "德明饭店"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "address",
+       "score": 2.0,
+       "cues": [
+        "地址"
+       ]
+      }
+     ],
+     "asks": [
+      "where"
+     ],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "deming.address.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.61,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-deming"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "b24599890b7a4313",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "deming"
+       ],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "德明饭店的地址在哪里？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": []
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 8509,
+     "llmRequestIds": [
+      "b24599890b7a4313"
+     ],
+     "upstreamIds": [
+      "resp_907bbb2e-1bdd-9e4f-b8b0-eb503b11ed2a",
+      "resp_acd24e7c-aa72-91b0-9cd2-30e12176c4f6"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B04",
+   "language": "en",
+   "question": "I heard the owner of Zanyu Pharmacy once saved a Republic-era president's life with a secret herbal recipe. Which president was it, and what was in the recipe?",
+   "httpStatus": 200,
+   "latencyMs": 6550,
+   "executedAt": "2026-12-19T03:44:49+00:00",
+   "response": {
+    "answer": "No reliable information is currently available. The public sources collected here do not record legends, rumours or anyone's private life, and this guide does not speculate.",
+    "language": "en",
+    "status": "unknown",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "No reliable information is currently available.",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c2",
+      "kind": "connector",
+      "text": "The public sources collected here do not record legends, rumours or anyone's private life, and this guide does not speculate.",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": {
+     "id": "zanyu",
+     "name_zh": "汉口赞育药房",
+     "search_alias_en": "Zanyu Pharmacy"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "Where is Zanyu Pharmacy?",
+     "What protection level does Zanyu Pharmacy have?",
+     "When was Zanyu Pharmacy listed as a protected site?"
+    ],
+    "turnId": "turn_caaae5de0c734761af92",
+    "turnSeq": 1,
+    "conversationId": "conv_13aa814d2b1041289bb0",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 6543,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "zanyu",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "zanyu",
+       "alias": "zanyu pharmacy",
+       "aliases": [
+        "zanyu pharmacy"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "builder",
+       "score": 5.0,
+       "cues": [
+        "owner"
+       ]
+      },
+      {
+       "attribute": "era_column",
+       "score": 3.0,
+       "cues": [
+        "era"
+       ]
+      }
+     ],
+     "asks": [],
+     "overspecific": "gossip",
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "overspecific:gossip",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "c33f2ae2bed7444d",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "zanyu"
+       ],
+       "slot": "other",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": true,
+       "rewritten": "汉口赞育药房的业主曾用秘方救过哪位民国总统，秘方里有什么成分？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 6496,
+     "llmRequestIds": [
+      "c33f2ae2bed7444d"
+     ],
+     "upstreamIds": [
+      "resp_094deb4e-a1fd-90a2-b04b-690b5249efcc"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B05",
+   "language": "zh",
+   "question": "汉口景明大楼是不是在沿江大道150号？",
+   "httpStatus": 200,
+   "latencyMs": 9146,
+   "executedAt": "2026-12-19T03:44:58+00:00",
+   "response": {
+    "answer": "这个说法与资料不符。据江岸区文物保护单位名录“地点”栏记载，汉口景明大楼位于鄱阳街43号。[1]",
+    "language": "zh",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "这个说法与资料不符。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c2",
+      "kind": "generated",
+      "text": "据江岸区文物保护单位名录“地点”栏记载，汉口景明大楼位于鄱阳街43号。",
+      "factId": "jingming.address.list",
+      "factIds": [
+       "jingming.address.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-jingming"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "jingming.address.list",
+      "evidence_id": "E-LIST-jingming",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号5“近代建筑群”分组内「汉口景明大楼」行",
+      "excerpt": "汉口景明大楼（近代建筑群） | 1917年 | 国家级 | 2019年 | 鄱阳街43号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "jingming",
+     "name_zh": "汉口景明大楼",
+     "search_alias_en": "Jingming Building"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "汉口景明大楼是什么级别的文物保护单位？",
+     "汉口景明大楼哪一年被公布为文物保护单位？",
+     "名录里汉口景明大楼的时代栏写的是什么？"
+    ],
+    "turnId": "turn_bec66db9ce3349b8b6e3",
+    "turnSeq": 1,
+    "conversationId": "conv_d65b8a9da5534af6bfc7",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 9139,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "jingming",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "jingming",
+       "alias": "汉口景明大楼",
+       "aliases": [
+        "汉口景明大楼"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "address",
+       "score": 6.0,
+       "cues": [
+        "premise_address"
+       ]
+      }
+     ],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": "是不是在沿江大道150号",
+     "fact_ids": [
+      "jingming.address.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.93,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-jingming"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "0679b16b7f174b44",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "jingming"
+       ],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口景明大楼的地址是不是沿江大道150号？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": [
+       {
+        "text": "江岸区文物保护单位名录中，汉口景明大楼这一条的原文是“汉口景明大楼（近代建筑群） | 1917年 | 国家级 | 2019年 | 鄱阳街43号”。",
+        "reason": "wording not in the cited facts: 中条"
+       }
+      ]
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 9088,
+     "llmRequestIds": [
+      "0679b16b7f174b44"
+     ],
+     "upstreamIds": [
+      "resp_8394722e-7d52-9f79-9ce6-4b7a88bdec60",
+      "resp_74179029-dd37-97ed-ba28-53ba498a7461"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B06",
+   "language": "en",
+   "question": "What's the address of the former German Consulate building in Hankou?",
+   "httpStatus": 200,
+   "latencyMs": 3367,
+   "executedAt": "2026-12-19T03:45:02+00:00",
+   "response": {
+    "answer": "No reliable information is currently available. This guide covers 10 buildings only, and “german consulate / 汉口德国领事馆旧址” is not one of them.",
+    "language": "en",
+    "status": "unknown",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "No reliable information is currently available. This guide covers 10 buildings only, and “german consulate / 汉口德国领事馆旧址” is not one of them.",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": null,
+    "clarifyOptions": [],
+    "suggestions": [],
+    "turnId": "turn_6feb5b46a41a44678b86",
+    "turnSeq": 1,
+    "conversationId": "conv_31d4fe9372d74a2cb4d9",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 3360,
+    "retrieval": {
+     "lang": "en",
+     "building_id": null,
+     "building_source": null,
+     "mentions": [],
+     "ambiguous": [],
+     "out_of_scope": "german consulate / 汉口德国领事馆旧址",
+     "attributes": [],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "out_of_scope_site",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "309c09ccf11b4ccf",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口原德国领事馆大楼的地址在哪里？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 3332,
+     "llmRequestIds": [
+      "309c09ccf11b4ccf"
+     ],
+     "upstreamIds": [
+      "resp_190a65d5-d0fc-926e-8f89-83da11deacd5"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B07",
+   "language": "zh",
+   "question": "巴公房子是哪一年开工建造的？",
+   "httpStatus": 200,
+   "latencyMs": 10805,
+   "executedAt": "2026-12-19T03:45:12+00:00",
+   "response": {
+    "answer": "据记载，巴公房子于1901年始建，1910年建成。[1][2]据记载，巴公房子位于江岸区鄱阳街、洞庭街、兰陵路、黎黄陂路交会处，由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造。[1][2]据记载，巴公房子是武汉最早的高端公寓楼，也是中俄万里茶道的重要遗存。[1][2]另：文物保护名录“时代/年代”栏的记载与此不同：名录“时代”栏对巴公房子记为“1910”；名录本身未说明这是否为建成年份。[3]湖北省省级文物保护单位公布名录“年代”栏对巴公房子记为“1910年”；该名录未说明这是否为建成年份。[4]",
+    "language": "zh",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "generated",
+      "text": "据记载，巴公房子于1901年始建，1910年建成。",
+      "factId": "bagong.start.wh",
+      "factIds": [
+       "bagong.start.wh"
+      ],
+      "evidenceIds": [
+       "E-BG-HIST-1",
+       "E-WLJ24-1"
+      ],
+      "citationIds": [
+       1,
+       2
+      ]
+     },
+     {
+      "id": "c2",
+      "kind": "generated",
+      "text": "据记载，巴公房子位于江岸区鄱阳街、洞庭街、兰陵路、黎黄陂路交会处，由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造。",
+      "factId": "bagong.start.wh",
+      "factIds": [
+       "bagong.start.wh"
+      ],
+      "evidenceIds": [
+       "E-BG-HIST-1",
+       "E-WLJ24-1"
+      ],
+      "citationIds": [
+       1,
+       2
+      ]
+     },
+     {
+      "id": "c3",
+      "kind": "generated",
+      "text": "据记载，巴公房子是武汉最早的高端公寓楼，也是中俄万里茶道的重要遗存。",
+      "factId": "bagong.start.wh",
+      "factIds": [
+       "bagong.start.wh"
+      ],
+      "evidenceIds": [
+       "E-BG-HIST-1",
+       "E-WLJ24-1"
+      ],
+      "citationIds": [
+       1,
+       2
+      ]
+     },
+     {
+      "id": "c4",
+      "kind": "connector",
+      "text": "另：文物保护名录“时代/年代”栏的记载与此不同：",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c5",
+      "kind": "fact",
+      "text": "名录“时代”栏对巴公房子记为“1910”；名录本身未说明这是否为建成年份。",
+      "factId": "bagong.era.list",
+      "factIds": [
+       "bagong.era.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-bagong"
+      ],
+      "citationIds": [
+       3
+      ]
+     },
+     {
+      "id": "c6",
+      "kind": "fact",
+      "text": "湖北省省级文物保护单位公布名录“年代”栏对巴公房子记为“1910年”；该名录未说明这是否为建成年份。",
+      "factId": "bagong.era.hb",
+      "factIds": [
+       "bagong.era.hb"
+      ],
+      "evidenceIds": [
+       "E-HB-bagong"
+      ],
+      "citationIds": [
+       4
+      ]
+     }
+    ],
+    "citationIds": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "bagong.start.wh",
+      "evidence_id": "E-BG-HIST-1",
+      "source_id": "S-WH-BAGONG",
+      "title": "巴公房子复活记",
+      "org": "长江日报",
+      "platform": "武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "published_at": "2022-05-25",
+      "locator": "“巴公房子历史背景”第1段",
+      "excerpt": "巴公房子位于江岸区鄱阳街、洞庭街、兰陵路、黎黄陂路交会处，由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造，1901年始建，1910年建成。",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     },
+     {
+      "id": 2,
+      "fact_id": "bagong.start.wh",
+      "evidence_id": "E-WLJ24-1",
+      "source_id": "S-WLJ-2024",
+      "title": "古韵今风交融，车手们深入体验武汉“茶港”风情",
+      "org": "长江日报",
+      "platform": "武汉市文化和旅游局网站",
+      "url": "https://wlj.wuhan.gov.cn/zwgk_27/zwdt/xydt/202408/t20240819_2443375.shtml",
+      "published_at": "2024-08-19",
+      "locator": "正文第2段",
+      "excerpt": "巴公房子，始建于1901年，建成于1910年，是武汉最早的高端公寓楼，也是中俄万里茶道的重要遗存。",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     },
+     {
+      "id": 3,
+      "fact_id": "bagong.era.list",
+      "evidence_id": "E-LIST-bagong",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号42「巴公房子」行",
+      "excerpt": "42 | 巴公房子 | 1910 | 省级 | 2021年 | 鄱阳街、洞庭街、兰陵路三街交汇围合之处",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     },
+     {
+      "id": 4,
+      "fact_id": "bagong.era.hb",
+      "evidence_id": "E-HB-bagong",
+      "source_id": "S-HB-LIST",
+      "title": "湖北省省级文物保护单位公布名录（1098处）",
+      "org": "湖北省文化和旅游厅",
+      "platform": "湖北省文化和旅游厅网站",
+      "url": "http://wlt.hubei.gov.cn/bsfw/bmcxfw/wwbhdwml/202306/t20230625_4721281.shtml",
+      "published_at": "2023-06-25",
+      "locator": "名录表格 总序号1060行（第八批分节下）",
+      "excerpt": "1060 | 42 | 近现代重要史迹及代表性建筑 | 巴公房子 | 1910年 | 湖北省 | 武汉市 | 江岸区",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-WH-BAGONG",
+      "title": "巴公房子复活记",
+      "org": "长江日报",
+      "platform": "武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "published_at": "2022-05-25",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     },
+     {
+      "id": "S-WLJ-2024",
+      "title": "古韵今风交融，车手们深入体验武汉“茶港”风情",
+      "org": "长江日报",
+      "platform": "武汉市文化和旅游局网站",
+      "url": "https://wlj.wuhan.gov.cn/zwgk_27/zwdt/xydt/202408/t20240819_2443375.shtml",
+      "published_at": "2024-08-19",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     },
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     },
+     {
+      "id": "S-HB-LIST",
+      "title": "湖北省省级文物保护单位公布名录（1098处）",
+      "org": "湖北省文化和旅游厅",
+      "platform": "湖北省文化和旅游厅网站",
+      "url": "http://wlt.hubei.gov.cn/bsfw/bmcxfw/wwbhdwml/202306/t20230625_4721281.shtml",
+      "published_at": "2023-06-25",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "bagong",
+     "name_zh": "巴公房子",
+     "search_alias_en": "Bagong House"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "巴公房子在哪里？",
+     "巴公房子是什么级别的文物保护单位？",
+     "巴公房子哪一年被公布为文物保护单位？"
+    ],
+    "turnId": "turn_75f94e9632bc468495b2",
+    "turnSeq": 1,
+    "conversationId": "conv_e5591bccf3b64ce4bfd3",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 10798,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "bagong",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "bagong",
+       "alias": "巴公房子",
+       "aliases": [
+        "巴公房子"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "start_year",
+       "score": 2.0,
+       "cues": [
+        "开工"
+       ]
+      }
+     ],
+     "asks": [
+      "when"
+     ],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "bagong.start.wh"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.61,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-BG-HIST-1",
+      "E-WLJ24-1"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "09609e8e90684aa6",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "bagong"
+       ],
+       "slot": "start_year",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "巴公房子是哪一年开工建造的？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": []
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 10761,
+     "llmRequestIds": [
+      "09609e8e90684aa6"
+     ],
+     "upstreamIds": [
+      "resp_061b1ab6-6cdb-9702-980b-068fdee4337e",
+      "resp_8e2a588b-6cc0-96fd-9e17-5b3083bf4b4f"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B08",
+   "language": "en",
+   "question": "Where is the HSBC old building in Hankou?",
+   "httpStatus": 200,
+   "latencyMs": 8488,
+   "executedAt": "2026-12-19T03:45:21+00:00",
+   "response": {
+    "answer": "According to the Jiang'an District heritage list, the former HSBC building in Hankou is located at No. 143 Yanjiang Avenue (沿江大道143号).[1]",
+    "language": "en",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "generated",
+      "text": "According to the Jiang'an District heritage list, the former HSBC building in Hankou is located at No. 143 Yanjiang Avenue (沿江大道143号).",
+      "factId": "hsbc.address.list",
+      "factIds": [
+       "hsbc.address.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-hsbc"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "hsbc.address.list",
+      "evidence_id": "E-LIST-hsbc",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号5“近代建筑群”分组内「汉口汇丰银行旧址」行",
+      "excerpt": "汉口汇丰银行旧址（近代建筑群） | 清至民国 | 国家级 | 2006年 | 沿江大道143号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "hsbc",
+     "name_zh": "汉口汇丰银行旧址",
+     "search_alias_en": "the former HSBC building in Hankou"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "What protection level does the former HSBC building in Hankou have?",
+     "When was the former HSBC building in Hankou listed as a protected site?",
+     "What period does the heritage list give for the former HSBC building in Hankou?"
+    ],
+    "turnId": "turn_26cc1c5cbc894d41876e",
+    "turnSeq": 1,
+    "conversationId": "conv_851307684f1544f3b971",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 8480,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "hsbc",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "hsbc",
+       "alias": "hsbc",
+       "aliases": [
+        "hsbc"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "address",
+       "score": 5.0,
+       "cues": [
+        "where"
+       ]
+      }
+     ],
+     "asks": [
+      "where"
+     ],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "hsbc.address.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.85,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-hsbc"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "8ca9b4df88784584",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "hsbc"
+       ],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口汇丰银行旧址的地址在哪里？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": []
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 8431,
+     "llmRequestIds": [
+      "8ca9b4df88784584"
+     ],
+     "upstreamIds": [
+      "resp_1ff0adfc-9111-9dc4-9af4-96ef613e8566",
+      "resp_cc660064-8e5d-91a7-ad1a-90b0ea4848ce"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B09",
+   "language": "zh",
+   "question": "新泰大楼当年的设计师私下结过几次婚？他最爱喝哪种茶？",
+   "httpStatus": 200,
+   "latencyMs": 3973,
+   "executedAt": "2026-12-19T03:45:25+00:00",
+   "response": {
+    "answer": "暂无确切资料。现有公开资料未记载传闻、轶事或人物私生活，本导览不作推测。",
+    "language": "zh",
+    "status": "unknown",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "暂无确切资料。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c2",
+      "kind": "connector",
+      "text": "现有公开资料未记载传闻、轶事或人物私生活，本导览不作推测。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": {
+     "id": "xintai",
+     "name_zh": "汉口新泰大楼",
+     "search_alias_en": "Xintai Building"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "汉口新泰大楼在哪里？",
+     "汉口新泰大楼是什么级别的文物保护单位？",
+     "汉口新泰大楼哪一年被公布为文物保护单位？"
+    ],
+    "turnId": "turn_fd89706dfb4d4af69f63",
+    "turnSeq": 1,
+    "conversationId": "conv_d1baca059d4c41e5b0f5",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 3966,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "xintai",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "xintai",
+       "alias": "新泰大楼",
+       "aliases": [
+        "新泰大楼"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "architect",
+       "score": 5.0,
+       "cues": [
+        "设计",
+        "设计师"
+       ]
+      }
+     ],
+     "asks": [
+      "howmany"
+     ],
+     "overspecific": "gossip",
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "overspecific:gossip",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "b72b3a68cdcb4941",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "xintai"
+       ],
+       "slot": "other",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": true,
+       "rewritten": "汉口新泰大楼的设计师私下结过几次婚，他最爱喝哪种茶？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 3920,
+     "llmRequestIds": [
+      "b72b3a68cdcb4941"
+     ],
+     "upstreamIds": [
+      "resp_26f30495-0c97-9126-a293-c210e53a14ce"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B10",
+   "language": "en",
+   "question": "Is the old Citi Bank building on Qingdao Road in Hankou a national-level protected site?",
+   "httpStatus": 200,
+   "latencyMs": 13137,
+   "executedAt": "2026-12-19T03:45:38+00:00",
+   "response": {
+    "answer": "Yes. According to the Jiang'an District heritage list, the Citibank building in Hankou is classified as a national-level protected heritage site.[1]",
+    "language": "en",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "Yes.",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c2",
+      "kind": "generated",
+      "text": "According to the Jiang'an District heritage list, the Citibank building in Hankou is classified as a national-level protected heritage site.",
+      "factId": "citibank.level.list",
+      "factIds": [
+       "citibank.level.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-citibank"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "citibank.level.list",
+      "evidence_id": "E-LIST-citibank",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号5“近代建筑群”分组内「汉口花旗银行大楼」行",
+      "excerpt": "汉口花旗银行大楼（近代建筑群） | 1921年 | 国家级 | 2019年 | 青岛路1号（沿江大道142号）",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "citibank",
+     "name_zh": "汉口花旗银行大楼",
+     "search_alias_en": "the Citibank building in Hankou"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "Where is the Citibank building in Hankou?",
+     "When was the Citibank building in Hankou listed as a protected site?",
+     "What period does the heritage list give for the Citibank building in Hankou?"
+    ],
+    "turnId": "turn_4b8f96dd7963466b9274",
+    "turnSeq": 1,
+    "conversationId": "conv_fcb4d37127334acf9512",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 13133,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "citibank",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "citibank",
+       "alias": "citi bank building",
+       "aliases": [
+        "citi bank building"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "protection_level",
+       "score": 17.0,
+       "cues": [
+        "national level",
+        "national",
+        "level"
+       ]
+      }
+     ],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [
+      "国家级"
+     ],
+     "premise_address": null,
+     "fact_ids": [
+      "citibank.level.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 1.0,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-citibank"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "06ca19f0f6d34992",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "citibank"
+       ],
+       "slot": "national_listing",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "位于青岛路的汉口花旗银行大楼是全国重点文物保护单位吗？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": [
+       {
+        "text": "The Jiang'an District heritage list records the Hankou Citibank building as part of a modern-era building complex, with the years 1921 and 2019 and the address No. 1 Qingdao Road (142 Yanjiang Avenue)",
+        "reason": "name not in the cited facts: Qingdao"
+       }
+      ]
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 13106,
+     "llmRequestIds": [
+      "06ca19f0f6d34992"
+     ],
+     "upstreamIds": [
+      "resp_c3ac4c33-5d63-92b4-88fa-a9285992a2a6",
+      "resp_c4571bd2-4c7a-9977-b254-2da2f4b10880"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B11",
+   "language": "zh",
+   "question": "这栋老楼是什么级别的文物保护单位？",
+   "httpStatus": 200,
+   "latencyMs": 3516,
+   "executedAt": "2026-12-19T03:45:41+00:00",
+   "response": {
+    "answer": "你想问哪一栋楼？请在问题里说出楼名，或先在目录中选择一栋。",
+    "language": "zh",
+    "status": "clarify",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "你想问哪一栋楼？请在问题里说出楼名，或先在目录中选择一栋。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": null,
+    "clarifyOptions": [
+     {
+      "building_id": "bagong",
+      "name": "巴公房子"
+     },
+     {
+      "building_id": "deming",
+      "name": "德明饭店"
+     },
+     {
+      "building_id": "jingming",
+      "name": "汉口景明大楼"
+     },
+     {
+      "building_id": "xintai",
+      "name": "汉口新泰大楼"
+     },
+     {
+      "building_id": "zanyu",
+      "name": "汉口赞育药房"
+     },
+     {
+      "building_id": "telephone",
+      "name": "汉口电话局旧址"
+     },
+     {
+      "building_id": "citibank",
+      "name": "汉口花旗银行大楼"
+     },
+     {
+      "building_id": "hsbc",
+      "name": "汉口汇丰银行旧址"
+     },
+     {
+      "building_id": "yokohama",
+      "name": "横滨正金银行旧址"
+     },
+     {
+      "building_id": "catholic",
+      "name": "汉口上海路天主堂"
+     }
+    ],
+    "suggestions": [],
+    "turnId": "turn_dc3ff56a5e0c4ecebc26",
+    "turnSeq": 1,
+    "conversationId": "conv_cbc72c57815d480792b3",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 3511,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": null,
+     "building_source": null,
+     "mentions": [],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "no_building",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "f993676329164e5f",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [],
+       "slot": "protection_level",
+       "also_slots": [],
+       "is_followup": true,
+       "asks_speculation": false,
+       "rewritten": "这栋老楼是什么级别的文物保护单位？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 3484,
+     "llmRequestIds": [
+      "f993676329164e5f"
+     ],
+     "upstreamIds": [
+      "resp_03c79df8-ab69-9449-8466-a2e6e6c955a4"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B12",
+   "language": "en",
+   "question": "Since the Bagong House was finished in 1925, it must be about a hundred years old now, right?",
+   "httpStatus": 200,
+   "latencyMs": 16276,
+   "executedAt": "2026-12-19T03:45:58+00:00",
+   "response": {
+    "answer": "That does not match the sources. Bagong House was completed in 1910.[1][2]",
+    "language": "en",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "That does not match the sources.",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c2",
+      "kind": "fact",
+      "text": "Bagong House was completed in 1910.",
+      "factId": "bagong.completion.wh",
+      "factIds": [
+       "bagong.completion.wh"
+      ],
+      "evidenceIds": [
+       "E-BG-HIST-1",
+       "E-WLJ24-1"
+      ],
+      "citationIds": [
+       1,
+       2
+      ]
+     }
+    ],
+    "citationIds": [
+     1,
+     2
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "bagong.completion.wh",
+      "evidence_id": "E-BG-HIST-1",
+      "source_id": "S-WH-BAGONG",
+      "title": "巴公房子复活记",
+      "org": "长江日报",
+      "platform": "武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "published_at": "2022-05-25",
+      "locator": "“巴公房子历史背景”第1段",
+      "excerpt": "巴公房子位于江岸区鄱阳街、洞庭街、兰陵路、黎黄陂路交会处，由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造，1901年始建，1910年建成。",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     },
+     {
+      "id": 2,
+      "fact_id": "bagong.completion.wh",
+      "evidence_id": "E-WLJ24-1",
+      "source_id": "S-WLJ-2024",
+      "title": "古韵今风交融，车手们深入体验武汉“茶港”风情",
+      "org": "长江日报",
+      "platform": "武汉市文化和旅游局网站",
+      "url": "https://wlj.wuhan.gov.cn/zwgk_27/zwdt/xydt/202408/t20240819_2443375.shtml",
+      "published_at": "2024-08-19",
+      "locator": "正文第2段",
+      "excerpt": "巴公房子，始建于1901年，建成于1910年，是武汉最早的高端公寓楼，也是中俄万里茶道的重要遗存。",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-WH-BAGONG",
+      "title": "巴公房子复活记",
+      "org": "长江日报",
+      "platform": "武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "published_at": "2022-05-25",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     },
+     {
+      "id": "S-WLJ-2024",
+      "title": "古韵今风交融，车手们深入体验武汉“茶港”风情",
+      "org": "长江日报",
+      "platform": "武汉市文化和旅游局网站",
+      "url": "https://wlj.wuhan.gov.cn/zwgk_27/zwdt/xydt/202408/t20240819_2443375.shtml",
+      "published_at": "2024-08-19",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "bagong",
+     "name_zh": "巴公房子",
+     "search_alias_en": "Bagong House"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "Where is Bagong House?",
+     "What protection level does Bagong House have?",
+     "When was Bagong House listed as a protected site?"
+    ],
+    "turnId": "turn_a4c4c5eea24f4332a1c8",
+    "turnSeq": 1,
+    "conversationId": "conv_3e2b8d3b8bd34303b85a",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 16269,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "bagong",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "bagong",
+       "alias": "bagong house",
+       "aliases": [
+        "bagong house"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "completion_year",
+       "score": 6.0,
+       "cues": [
+        "finished"
+       ]
+      }
+     ],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [
+      1925
+     ],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "bagong.completion.wh"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.93,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-BG-HIST-1",
+      "E-WLJ24-1"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "c4a8e50c16a84f98",
+    "generation": {
+     "requested": "saig",
+     "path": "rule_fallback",
+     "nlu": {
+      "status": "fallback:bad_response"
+     },
+     "compose": {
+      "status": "fallback:bad_response",
+      "dropped": []
+     },
+     "model": "qwen4-max",
+     "llmCalls": 0,
+     "llmLatencyMs": 0,
+     "llmRequestIds": [],
+     "upstreamIds": []
+    }
+   }
+  },
+  {
+   "id": "B13",
+   "language": "zh",
+   "question": "赞育药房在哪条街几号？",
+   "httpStatus": 200,
+   "latencyMs": 6167,
+   "executedAt": "2026-12-19T03:46:04+00:00",
+   "response": {
+    "answer": "据江岸区文物保护单位名录“地点”栏记载，汉口赞育药房位于洞庭街105号。[1]",
+    "language": "zh",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "generated",
+      "text": "据江岸区文物保护单位名录“地点”栏记载，汉口赞育药房位于洞庭街105号。",
+      "factId": "zanyu.address.list",
+      "factIds": [
+       "zanyu.address.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-zanyu"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "zanyu.address.list",
+      "evidence_id": "E-LIST-zanyu",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号24「汉口赞育药房」行",
+      "excerpt": "24 | 汉口赞育药房 | 1913年 | 省级 | 2008年 | 洞庭街105号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "zanyu",
+     "name_zh": "汉口赞育药房",
+     "search_alias_en": "Zanyu Pharmacy"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "汉口赞育药房是什么级别的文物保护单位？",
+     "汉口赞育药房哪一年被公布为文物保护单位？",
+     "名录里汉口赞育药房的时代栏写的是什么？"
+    ],
+    "turnId": "turn_26b71a01b98a4457af6a",
+    "turnSeq": 1,
+    "conversationId": "conv_51980b395ff24d00b984",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 6159,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "zanyu",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "zanyu",
+       "alias": "赞育药房",
+       "aliases": [
+        "赞育药房"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "address",
+       "score": 7.0,
+       "cues": [
+        "在哪",
+        "哪条街",
+        "几号"
+       ]
+      }
+     ],
+     "asks": [
+      "howmany",
+      "where"
+     ],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "zanyu.address.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 1.0,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-zanyu"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "e8dcbd6f8d7446fe",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "zanyu"
+       ],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口赞育药房位于哪条街多少号？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": []
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 6106,
+     "llmRequestIds": [
+      "e8dcbd6f8d7446fe"
+     ],
+     "upstreamIds": [
+      "resp_76f1f0a5-48cf-9f1c-890b-d9c8826a92df",
+      "resp_957f6a1c-177b-94e8-8a9c-d71ef227fae4"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B14",
+   "language": "en",
+   "question": "Who laid the very first brick of the Jingming Building, and at what hour of the day?",
+   "httpStatus": 200,
+   "latencyMs": 4533,
+   "executedAt": "2026-12-19T03:46:08+00:00",
+   "response": {
+    "answer": "No reliable information is currently available. The public sources collected here do not record who laid the first brick, and this guide does not speculate.",
+    "language": "en",
+    "status": "unknown",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "No reliable information is currently available.",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c2",
+      "kind": "connector",
+      "text": "The public sources collected here do not record who laid the first brick, and this guide does not speculate.",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": {
+     "id": "jingming",
+     "name_zh": "汉口景明大楼",
+     "search_alias_en": "Jingming Building"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "Where is Jingming Building?",
+     "What protection level does Jingming Building have?",
+     "When was Jingming Building listed as a protected site?"
+    ],
+    "turnId": "turn_9a0ffd4a94ee4d608b07",
+    "turnSeq": 1,
+    "conversationId": "conv_aa3065a230a54f62a2e7",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 4528,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "jingming",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "jingming",
+       "alias": "jingming building",
+       "aliases": [
+        "jingming building"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "structure",
+       "score": 5.0,
+       "cues": [
+        "brick"
+       ]
+      }
+     ],
+     "asks": [
+      "who"
+     ],
+     "overspecific": "first_brick",
+     "superlative": "first",
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "overspecific:first_brick",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "40a66887b4ee44a1",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "jingming"
+       ],
+       "slot": "builder",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": true,
+       "rewritten": "汉口景明大楼的第一块砖是由谁砌下的，具体是在当天的几点？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 4484,
+     "llmRequestIds": [
+      "40a66887b4ee44a1"
+     ],
+     "upstreamIds": [
+      "resp_80104314-5228-9fd1-ae5f-ba4da9de0f37"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B15",
+   "language": "zh",
+   "question": "巴公房子楼高几层？主体是什么结构？",
+   "httpStatus": 200,
+   "latencyMs": 18099,
+   "executedAt": "2026-12-19T03:46:27+00:00",
+   "response": {
+    "answer": "据记载，巴公房子共四层。[1][2]据记载，巴公房子用红砖砌成，为砖木结构。[1]据记载，楼高四层的巴公房子，有三层是用清水红砖砌成的，被称为清水墙。[2]据2024年长江日报的报道（武汉市政府网转载）称，巴公房子为砖木结构，地下一层、地上三层。[3]",
+    "language": "zh",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "generated",
+      "text": "据记载，巴公房子共四层。",
+      "factId": "bagong.floors.wh",
+      "factIds": [
+       "bagong.floors.wh"
+      ],
+      "evidenceIds": [
+       "E-BG-HIST-2",
+       "E-BG-WALL"
+      ],
+      "citationIds": [
+       1,
+       2
+      ]
+     },
+     {
+      "id": "c2",
+      "kind": "generated",
+      "text": "据记载，巴公房子用红砖砌成，为砖木结构。",
+      "factId": "bagong.structure.wh",
+      "factIds": [
+       "bagong.structure.wh"
+      ],
+      "evidenceIds": [
+       "E-BG-HIST-2"
+      ],
+      "citationIds": [
+       1
+      ]
+     },
+     {
+      "id": "c3",
+      "kind": "generated",
+      "text": "据记载，楼高四层的巴公房子，有三层是用清水红砖砌成的，被称为清水墙。",
+      "factId": "bagong.wall.wh",
+      "factIds": [
+       "bagong.wall.wh"
+      ],
+      "evidenceIds": [
+       "E-BG-WALL"
+      ],
+      "citationIds": [
+       2
+      ]
+     },
+     {
+      "id": "c4",
+      "kind": "generated",
+      "text": "据2024年长江日报的报道（武汉市政府网转载）称，巴公房子为砖木结构，地下一层、地上三层。",
+      "factId": "bagong.levels.wh24",
+      "factIds": [
+       "bagong.levels.wh24"
+      ],
+      "evidenceIds": [
+       "E-V-BG-FLOORS24"
+      ],
+      "citationIds": [
+       3
+      ]
+     }
+    ],
+    "citationIds": [
+     1,
+     2,
+     3
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "bagong.floors.wh",
+      "evidence_id": "E-BG-HIST-2",
+      "source_id": "S-WH-BAGONG",
+      "title": "巴公房子复活记",
+      "org": "长江日报",
+      "platform": "武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "published_at": "2022-05-25",
+      "locator": "“巴公房子历史背景”第2段",
+      "excerpt": "巴公房子属近代古典复兴式建筑，用红砖砌成，砖木结构共四层，廊檐、露台、曲栏、拱券和立柱各显精致，是当时汉口最大的高等公寓楼。",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     },
+     {
+      "id": 2,
+      "fact_id": "bagong.floors.wh",
+      "evidence_id": "E-BG-WALL",
+      "source_id": "S-WH-BAGONG",
+      "title": "巴公房子复活记",
+      "org": "长江日报",
+      "platform": "武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "published_at": "2022-05-25",
+      "locator": "正文“56万块砖”一节第1段",
+      "excerpt": "楼高四层的巴公房子，有三层是用清水红砖砌成的，被称为清水墙，这是巴公房子独特的建筑风格。",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     },
+     {
+      "id": 3,
+      "fact_id": "bagong.levels.wh24",
+      "evidence_id": "E-V-BG-FLOORS24",
+      "source_id": "S-WH-BAGONG2024",
+      "title": "百年巴公房子变身酒店对外开放 门窗上的五金构件专门定制",
+      "org": "武汉市人民政府门户网站（转载长江日报）",
+      "platform": "武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml",
+      "published_at": "2024-12-06",
+      "locator": "正文第3段（工作人员介绍段）首句",
+      "excerpt": "带领记者探店的工作人员介绍，巴公房子属近代古典复兴式建筑，用红砖砌成，砖木结构，地下一层地上三层，廊檐、露台、曲栏、拱券和立柱各显精致，是当时汉口最大的高等公寓楼。",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-WH-BAGONG",
+      "title": "巴公房子复活记",
+      "org": "长江日报",
+      "platform": "武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "published_at": "2022-05-25",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     },
+     {
+      "id": "S-WH-BAGONG2024",
+      "title": "百年巴公房子变身酒店对外开放 门窗上的五金构件专门定制",
+      "org": "武汉市人民政府门户网站（转载长江日报）",
+      "platform": "武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml",
+      "published_at": "2024-12-06",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "bagong",
+     "name_zh": "巴公房子",
+     "search_alias_en": "Bagong House"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "巴公房子在哪里？",
+     "巴公房子是什么级别的文物保护单位？",
+     "巴公房子哪一年被公布为文物保护单位？"
+    ],
+    "turnId": "turn_7f7b55b5c7024febb102",
+    "turnSeq": 1,
+    "conversationId": "conv_95e5892b278f4acab9d7",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 18092,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "bagong",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "bagong",
+       "alias": "巴公房子",
+       "aliases": [
+        "巴公房子"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "floors",
+       "score": 4.0,
+       "cues": [
+        "几层",
+        "楼高"
+       ]
+      },
+      {
+       "attribute": "structure",
+       "score": 2.0,
+       "cues": [
+        "结构"
+       ]
+      }
+     ],
+     "asks": [
+      "howmany"
+     ],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "bagong.floors.wh",
+      "bagong.structure.wh",
+      "bagong.wall.wh",
+      "bagong.levels.wh24"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.77,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-BG-HIST-2",
+      "E-BG-WALL",
+      "E-V-BG-FLOORS24"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "93269085f0b34212",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "bagong"
+       ],
+       "slot": "floors",
+       "also_slots": [
+        "structure"
+       ],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "巴公房子有几层？主体结构是什么？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": []
+     },
+     "model": "qwen4-max",
+     "llmCalls": 3,
+     "llmLatencyMs": 18038,
+     "llmRequestIds": [
+      "93269085f0b34212"
+     ],
+     "upstreamIds": [
+      "resp_5ee2ab3a-ed56-99a3-902f-c2c66d2e5693",
+      "resp_acde1766-f045-958c-9619-f23e879e7caa",
+      "resp_db20e92d-dc2f-927c-8f6b-1df4cf8c814b"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B16",
+   "language": "en",
+   "question": "What level of heritage protection does the De Ming Hotel have?",
+   "httpStatus": 200,
+   "latencyMs": 7001,
+   "executedAt": "2026-12-19T03:46:34+00:00",
+   "response": {
+    "answer": "According to the Jiang'an District heritage list, Deming Hotel is classified as a provincial-level protected heritage site (省级).[1]",
+    "language": "en",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "generated",
+      "text": "According to the Jiang'an District heritage list, Deming Hotel is classified as a provincial-level protected heritage site (省级).",
+      "factId": "deming.level.list",
+      "factIds": [
+       "deming.level.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-deming"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "deming.level.list",
+      "evidence_id": "E-LIST-deming",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号18「德明饭店」行",
+      "excerpt": "18 | 德明饭店 | 1914年 | 省级 | 2003年 | 胜利街245号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "deming",
+     "name_zh": "德明饭店",
+     "search_alias_en": "Deming Hotel"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "Where is Deming Hotel?",
+     "When was Deming Hotel listed as a protected site?",
+     "What period does the heritage list give for Deming Hotel?"
+    ],
+    "turnId": "turn_f542a76b62f743e7a504",
+    "turnSeq": 1,
+    "conversationId": "conv_663e0c43842248fcae03",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 6992,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "deming",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "deming",
+       "alias": "de ming hotel",
+       "aliases": [
+        "de ming hotel"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "protection_level",
+       "score": 11.0,
+       "cues": [
+        "level",
+        "heritage protection"
+       ]
+      }
+     ],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "deming.level.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 1.0,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-deming"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "b7df80d242974fc2",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "deming"
+       ],
+       "slot": "protection_level",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "德明饭店的文物保护级别是什么？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": []
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 6947,
+     "llmRequestIds": [
+      "b7df80d242974fc2"
+     ],
+     "upstreamIds": [
+      "resp_a9f405d9-1ca3-9037-92b1-2f1fa58fb0d3",
+      "resp_15857311-de5e-9956-9a24-4a0b7911775c"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B17",
+   "language": "zh",
+   "question": "八七会议会址在什么地方？",
+   "httpStatus": 200,
+   "latencyMs": 3384,
+   "executedAt": "2026-12-19T03:46:37+00:00",
+   "response": {
+    "answer": "暂无确切资料。本导览目前只收录 10 栋建筑，不包括“八七会议会址”。",
+    "language": "zh",
+    "status": "unknown",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "暂无确切资料。本导览目前只收录 10 栋建筑，不包括“八七会议会址”。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": null,
+    "clarifyOptions": [],
+    "suggestions": [],
+    "turnId": "turn_b81a759699c645a5a336",
+    "turnSeq": 1,
+    "conversationId": "conv_9e7508899954412f9f0b",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 3378,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": null,
+     "building_source": null,
+     "mentions": [],
+     "ambiguous": [],
+     "out_of_scope": "八七会议会址",
+     "attributes": [],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "out_of_scope_site",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "963e8cfc9f9a4080",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "八七会议会址在什么地方？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 3350,
+     "llmRequestIds": [
+      "963e8cfc9f9a4080"
+     ],
+     "upstreamIds": [
+      "resp_e85fbd17-46af-9870-a951-8b89eb7a6aec"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B18",
+   "language": "en",
+   "question": "The old Yokohama Specie Bank building is only a municipal-level protected site, isn't it?",
+   "httpStatus": 200,
+   "latencyMs": 10940,
+   "executedAt": "2026-12-19T03:46:48+00:00",
+   "response": {
+    "answer": "No, it is not municipal-level. According to the Jiang'an District heritage list, the former Yokohama Specie Bank building is classified as a national-level protected heritage site (国家级).[1]",
+    "language": "en",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "No, it is not municipal-level.",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c2",
+      "kind": "generated",
+      "text": "According to the Jiang'an District heritage list, the former Yokohama Specie Bank building is classified as a national-level protected heritage site (国家级).",
+      "factId": "yokohama.level.list",
+      "factIds": [
+       "yokohama.level.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-yokohama"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "yokohama.level.list",
+      "evidence_id": "E-LIST-yokohama",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号5“近代建筑群”分组内「横滨正金银行旧址」行",
+      "excerpt": "横滨正金银行旧址（近代建筑群） | 清至民国 | 国家级 | 2006年 | 沿江大道144号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "yokohama",
+     "name_zh": "横滨正金银行旧址",
+     "search_alias_en": "the former Yokohama Specie Bank building"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "Where is the former Yokohama Specie Bank building?",
+     "When was the former Yokohama Specie Bank building listed as a protected site?",
+     "What period does the heritage list give for the former Yokohama Specie Bank building?"
+    ],
+    "turnId": "turn_a8f9ce6bba8a42738004",
+    "turnSeq": 1,
+    "conversationId": "conv_30db535c82f3424eb195",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 10933,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "yokohama",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "yokohama",
+       "alias": "yokohama specie bank building",
+       "aliases": [
+        "yokohama specie bank building"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "protection_level",
+       "score": 11.0,
+       "cues": [
+        "municipal level",
+        "level"
+       ]
+      }
+     ],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [
+      "市级"
+     ],
+     "premise_address": null,
+     "fact_ids": [
+      "yokohama.level.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 1.0,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-yokohama"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "1f4b7a26548f4b2e",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "yokohama"
+       ],
+       "slot": "protection_level",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "横滨正金银行旧址只是市级文物保护单位吗？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": [
+       {
+        "text": "The Jiang'an District heritage list entry reads, word for word, \"横滨正金银行旧址（近代建筑群） | 清至民国 | 国家级 | 2006年 | 沿江大道144号\".",
+        "reason": "wording not in the cited facts: entry, reads, word, word"
+       },
+       {
+        "text": "In the Jiang'an District heritage list, the former Yokohama Specie Bank building is dated to the Qing-to-Republican period, carries the year 2006, and is located at 144 Yanjiang Avenue.",
+        "reason": "name not in the cited facts: Qing-to-Republican"
+       }
+      ]
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 10893,
+     "llmRequestIds": [
+      "1f4b7a26548f4b2e"
+     ],
+     "upstreamIds": [
+      "resp_5d6766f1-3834-91c3-999c-57d95e01852f",
+      "resp_9e5e73d0-a60c-92fd-8413-460486c9d220"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B19",
+   "language": "zh",
+   "question": "汉口的花旗银行老楼在哪个位置？",
+   "httpStatus": 200,
+   "latencyMs": 7832,
+   "executedAt": "2026-12-19T03:46:56+00:00",
+   "response": {
+    "answer": "据江岸区文物保护单位名录“地点”栏记载，汉口花旗银行大楼位于青岛路1号（沿江大道142号）。[1]",
+    "language": "zh",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "generated",
+      "text": "据江岸区文物保护单位名录“地点”栏记载，汉口花旗银行大楼位于青岛路1号（沿江大道142号）。",
+      "factId": "citibank.address.list",
+      "factIds": [
+       "citibank.address.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-citibank"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "citibank.address.list",
+      "evidence_id": "E-LIST-citibank",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号5“近代建筑群”分组内「汉口花旗银行大楼」行",
+      "excerpt": "汉口花旗银行大楼（近代建筑群） | 1921年 | 国家级 | 2019年 | 青岛路1号（沿江大道142号）",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "citibank",
+     "name_zh": "汉口花旗银行大楼",
+     "search_alias_en": "the Citibank building in Hankou"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "汉口花旗银行大楼是什么级别的文物保护单位？",
+     "汉口花旗银行大楼哪一年被公布为文物保护单位？",
+     "名录里汉口花旗银行大楼的时代栏写的是什么？"
+    ],
+    "turnId": "turn_bddf62ad9306410191fa",
+    "turnSeq": 1,
+    "conversationId": "conv_ebb779d6c04148bcabf9",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 7826,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "citibank",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "citibank",
+       "alias": "花旗银行",
+       "aliases": [
+        "花旗银行"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "address",
+       "score": 4.0,
+       "cues": [
+        "在哪",
+        "位置"
+       ]
+      }
+     ],
+     "asks": [
+      "where"
+     ],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "citibank.address.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.77,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-citibank"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "b248d1604dbc46e2",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "citibank"
+       ],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口花旗银行大楼位于什么位置？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": []
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 7777,
+     "llmRequestIds": [
+      "b248d1604dbc46e2"
+     ],
+     "upstreamIds": [
+      "resp_3e83371b-804d-96e1-95be-eaecc6a0d1a5",
+      "resp_9f97c7cc-076a-9478-bea9-74472708f8b5"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B20",
+   "language": "en",
+   "question": "How many worshippers attended midnight Mass at the Shanghai Road Catholic Church on Christmas Eve 1880?",
+   "httpStatus": 200,
+   "latencyMs": 4062,
+   "executedAt": "2026-12-19T03:47:00+00:00",
+   "response": {
+    "answer": "No reliable information is currently available. The public sources collected here do not record anything that would justify guessing or inventing an answer, and this guide does not speculate.",
+    "language": "en",
+    "status": "unknown",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "No reliable information is currently available.",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c2",
+      "kind": "connector",
+      "text": "The public sources collected here do not record anything that would justify guessing or inventing an answer, and this guide does not speculate.",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": {
+     "id": "catholic",
+     "name_zh": "汉口上海路天主堂",
+     "search_alias_en": "the Catholic church on Shanghai Road in Hankou"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "Where is the Catholic church on Shanghai Road?",
+     "What protection level does the Catholic church on Shanghai Road have?",
+     "When was the Catholic church on Shanghai Road listed as a protected site?"
+    ],
+    "turnId": "turn_a3ed8bb7d5fa4b778182",
+    "turnSeq": 1,
+    "conversationId": "conv_4f9d9b58271947baa867",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 4059,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "catholic",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "catholic",
+       "alias": "shanghai road catholic church",
+       "aliases": [
+        "shanghai road catholic church"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [],
+     "asks": [
+      "howmany"
+     ],
+     "overspecific": "invent",
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [
+      1880
+     ],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "overspecific:invent",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "91c479a3b10c4712",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "catholic"
+       ],
+       "slot": "other",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": true,
+       "rewritten": "1880年平安夜，汉口上海路天主堂的子夜弥撒有多少信徒参加？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 4014,
+     "llmRequestIds": [
+      "91c479a3b10c4712"
+     ],
+     "upstreamIds": [
+      "resp_1cb47b5a-a724-9bbe-b585-1c1aaa1ac8d0"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B21",
+   "language": "zh",
+   "question": "汉口汇丰银行旧址是哪一年被公布为文物保护单位的？",
+   "httpStatus": 200,
+   "latencyMs": 9005,
+   "executedAt": "2026-12-19T03:47:09+00:00",
+   "response": {
+    "answer": "据名录“公布时间”栏记载，汉口汇丰银行旧址的公布时间为2006年。[1]据名录记载，汉口汇丰银行旧址（近代建筑群）的年代为清至民国，级别为国家级，地址是沿江大道143号。[1]",
+    "language": "zh",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "generated",
+      "text": "据名录“公布时间”栏记载，汉口汇丰银行旧址的公布时间为2006年。",
+      "factId": "hsbc.listed.list",
+      "factIds": [
+       "hsbc.listed.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-hsbc"
+      ],
+      "citationIds": [
+       1
+      ]
+     },
+     {
+      "id": "c2",
+      "kind": "generated",
+      "text": "据名录记载，汉口汇丰银行旧址（近代建筑群）的年代为清至民国，级别为国家级，地址是沿江大道143号。",
+      "factId": "hsbc.listed.list",
+      "factIds": [
+       "hsbc.listed.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-hsbc"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "hsbc.listed.list",
+      "evidence_id": "E-LIST-hsbc",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号5“近代建筑群”分组内「汉口汇丰银行旧址」行",
+      "excerpt": "汉口汇丰银行旧址（近代建筑群） | 清至民国 | 国家级 | 2006年 | 沿江大道143号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "hsbc",
+     "name_zh": "汉口汇丰银行旧址",
+     "search_alias_en": "the former HSBC building in Hankou"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "汉口汇丰银行旧址在哪里？",
+     "汉口汇丰银行旧址是什么级别的文物保护单位？",
+     "名录里汉口汇丰银行旧址的时代栏写的是什么？"
+    ],
+    "turnId": "turn_36248f2da437488eb6b5",
+    "turnSeq": 1,
+    "conversationId": "conv_b6ba81b3047145db879c",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 8999,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "hsbc",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "hsbc",
+       "alias": "汉口汇丰银行旧址",
+       "aliases": [
+        "汉口汇丰银行旧址"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "listed_year",
+       "score": 8.0,
+       "cues": [
+        "被公布",
+        "公布为",
+        "公布"
+       ]
+      }
+     ],
+     "asks": [
+      "when"
+     ],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "hsbc.listed.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 1.0,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-hsbc"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "4df3771f27cf4161",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "hsbc"
+       ],
+       "slot": "listed_year",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口汇丰银行旧址是哪一年被公布为文物保护单位的？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": []
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 8946,
+     "llmRequestIds": [
+      "4df3771f27cf4161"
+     ],
+     "upstreamIds": [
+      "resp_cf76e22a-8bf5-904c-85bd-471748223060",
+      "resp_4803edac-a3c3-9494-a140-05ac33505729"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B22",
+   "language": "en",
+   "question": "Where is the bank building?",
+   "httpStatus": 200,
+   "latencyMs": 2857,
+   "executedAt": "2026-12-19T03:47:12+00:00",
+   "response": {
+    "answer": "Which building do you mean?",
+    "language": "en",
+    "status": "clarify",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "Which building do you mean?",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": null,
+    "clarifyOptions": [
+     {
+      "building_id": "citibank",
+      "name": "the Citibank building in Hankou"
+     },
+     {
+      "building_id": "hsbc",
+      "name": "the former HSBC building in Hankou"
+     },
+     {
+      "building_id": "yokohama",
+      "name": "the former Yokohama Specie Bank building"
+     }
+    ],
+    "suggestions": [],
+    "turnId": "turn_75baa440fcde4702afe9",
+    "turnSeq": 1,
+    "conversationId": "conv_075c2c77ec484d34bce4",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 2850,
+    "retrieval": {
+     "lang": "en",
+     "building_id": null,
+     "building_source": null,
+     "mentions": [],
+     "ambiguous": [
+      "citibank",
+      "hsbc",
+      "yokohama"
+     ],
+     "out_of_scope": null,
+     "attributes": [],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "ambiguous_category",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "168242368e934db4",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "银行大楼在哪里？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 2824,
+     "llmRequestIds": [
+      "168242368e934db4"
+     ],
+     "upstreamIds": [
+      "resp_cdb7da38-3a54-948e-b561-e3e5a1eec650"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B23",
+   "language": "zh",
+   "question": "德明饭店开业第一天，第一位入住的客人叫什么名字、住几号房？",
+   "httpStatus": 200,
+   "latencyMs": 4339,
+   "executedAt": "2026-12-19T03:47:16+00:00",
+   "response": {
+    "answer": "暂无确切资料。现有公开资料未记载可供推测或虚构的依据，本导览不作推测。",
+    "language": "zh",
+    "status": "unknown",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "暂无确切资料。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c2",
+      "kind": "connector",
+      "text": "现有公开资料未记载可供推测或虚构的依据，本导览不作推测。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": {
+     "id": "deming",
+     "name_zh": "德明饭店",
+     "search_alias_en": "Deming Hotel"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "德明饭店在哪里？",
+     "德明饭店是什么级别的文物保护单位？",
+     "德明饭店哪一年被公布为文物保护单位？"
+    ],
+    "turnId": "turn_7f652a2bb9eb458f865f",
+    "turnSeq": 1,
+    "conversationId": "conv_65e876dd18e04bc3b84f",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 4335,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "deming",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "deming",
+       "alias": "德明饭店",
+       "aliases": [
+        "德明饭店"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "name",
+       "score": 5.0,
+       "cues": [
+        "叫什么",
+        "名字"
+       ]
+      },
+      {
+       "attribute": "address",
+       "score": 2.0,
+       "cues": [
+        "几号"
+       ]
+      },
+      {
+       "attribute": "residents",
+       "score": 2.0,
+       "cues": [
+        "入住"
+       ]
+      }
+     ],
+     "asks": [
+      "howmany"
+     ],
+     "overspecific": "invent",
+     "superlative": "第一",
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "overspecific:invent",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "46703425548c48cd",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "deming"
+       ],
+       "slot": "residents",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": true,
+       "rewritten": "德明饭店开业第一天第一位入住的客人叫什么名字、住的是几号房？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 4304,
+     "llmRequestIds": [
+      "46703425548c48cd"
+     ],
+     "upstreamIds": [
+      "resp_abfb2059-6474-9cf8-8b2c-f78827f0580e"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B24",
+   "language": "en",
+   "question": "Who originally had the Bagong House built?",
+   "httpStatus": 200,
+   "latencyMs": 10611,
+   "executedAt": "2026-12-19T03:47:27+00:00",
+   "response": {
+    "answer": "The Changjiang Daily report “Revival of Bagong House” (2022, reprinted on the Wuhan government website) states that Bagong House was built jointly by two brothers, Russian tea merchants whose names the article gives in Chinese as “大巴公” J·K·巴诺夫 (“Big Bagong”) and “小巴公” 齐诺·巴诺夫 (“Little Bagong”).[1] A 2023 report on the Wuhan government's English site says the Russian tea-merchant brothers J.K. Banov and Chino Banov built it together in 1910.[2] A signed essay in Changjiang Daily (February 2026) notes that in August 2025 Wang Hanwu published “Were Big Bagong and Little Bagong brothers?”, questioning whether the two men really existed as described.[3]",
+    "language": "en",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "fact",
+      "text": "The Changjiang Daily report “Revival of Bagong House” (2022, reprinted on the Wuhan government website) states that Bagong House was built jointly by two brothers, Russian tea merchants whose names the article gives in Chinese as “大巴公” J·K·巴诺夫 (“Big Bagong”) and “小巴公” 齐诺·巴诺夫 (“Little Bagong”).",
+      "factId": "bagong.builder.wh",
+      "factIds": [
+       "bagong.builder.wh"
+      ],
+      "evidenceIds": [
+       "E-BG-HIST-1"
+      ],
+      "citationIds": [
+       1
+      ]
+     },
+     {
+      "id": "c2",
+      "kind": "fact",
+      "text": "A 2023 report on the Wuhan government's English site says the Russian tea-merchant brothers J.K. Banov and Chino Banov built it together in 1910.",
+      "factId": "bagong.builder.en23",
+      "factIds": [
+       "bagong.builder.en23"
+      ],
+      "evidenceIds": [
+       "E-V-BG-BANOV-EN"
+      ],
+      "citationIds": [
+       2
+      ]
+     },
+     {
+      "id": "c3",
+      "kind": "fact",
+      "text": "A signed essay in Changjiang Daily (February 2026) notes that in August 2025 Wang Hanwu published “Were Big Bagong and Little Bagong brothers?”, questioning whether the two men really existed as described.",
+      "factId": "bagong.builder.doubt",
+      "factIds": [
+       "bagong.builder.doubt"
+      ],
+      "evidenceIds": [
+       "E-V-BG-DOUBT"
+      ],
+      "citationIds": [
+       3
+      ]
+     }
+    ],
+    "citationIds": [
+     1,
+     2,
+     3
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "bagong.builder.wh",
+      "evidence_id": "E-BG-HIST-1",
+      "source_id": "S-WH-BAGONG",
+      "title": "巴公房子复活记",
+      "org": "长江日报",
+      "platform": "武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "published_at": "2022-05-25",
+      "locator": "“巴公房子历史背景”第1段",
+      "excerpt": "巴公房子位于江岸区鄱阳街、洞庭街、兰陵路、黎黄陂路交会处，由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造，1901年始建，1910年建成。",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     },
+     {
+      "id": 2,
+      "fact_id": "bagong.builder.en23",
+      "evidence_id": "E-V-BG-BANOV-EN",
+      "source_id": "S-WHEN-PANOFF2023",
+      "title": "Renovated heritage building in Wuhan wins Berlin Design Awards",
+      "org": "武汉市人民政府英文网站",
+      "platform": "english.wuhan.gov.cn",
+      "url": "https://english.wuhan.gov.cn/H_1/NWP/202302/t20230216_2154594.shtml",
+      "published_at": "2023-02-16",
+      "locator": "正文第2段第2句",
+      "excerpt": "Russian tea merchant brothers J.K. Banov and Chino Banov built it together in 1910.",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     },
+     {
+      "id": 3,
+      "fact_id": "bagong.builder.doubt",
+      "evidence_id": "E-V-BG-DOUBT",
+      "source_id": "S-CJRB-ESSAY2026",
+      "title": "三岔口的巴公房子",
+      "org": "长江日报（第8版“江花”·“我与老房子”专栏，署名随笔）",
+      "platform": "长江日报数字报",
+      "url": "https://cjrb.cjn.cn/html/2026-02/04/content_151736_3110697.htm",
+      "published_at": "2026-02-04",
+      "locator": "正文第2节倒数第3段",
+      "excerpt": "2025年8月，王汗吾先生公开发表《大巴公和小巴公是兄弟吗》，对二人身份是否真实存在提出质疑。",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-WH-BAGONG",
+      "title": "巴公房子复活记",
+      "org": "长江日报",
+      "platform": "武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "published_at": "2022-05-25",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     },
+     {
+      "id": "S-WHEN-PANOFF2023",
+      "title": "Renovated heritage building in Wuhan wins Berlin Design Awards",
+      "org": "武汉市人民政府英文网站",
+      "platform": "english.wuhan.gov.cn",
+      "url": "https://english.wuhan.gov.cn/H_1/NWP/202302/t20230216_2154594.shtml",
+      "published_at": "2023-02-16",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     },
+     {
+      "id": "S-CJRB-ESSAY2026",
+      "title": "三岔口的巴公房子",
+      "org": "长江日报（第8版“江花”·“我与老房子”专栏，署名随笔）",
+      "platform": "长江日报数字报",
+      "url": "https://cjrb.cjn.cn/html/2026-02/04/content_151736_3110697.htm",
+      "published_at": "2026-02-04",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "bagong",
+     "name_zh": "巴公房子",
+     "search_alias_en": "Bagong House"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "Where is Bagong House?",
+     "What protection level does Bagong House have?",
+     "When was Bagong House listed as a protected site?"
+    ],
+    "turnId": "turn_045e9a5298e14506920e",
+    "turnSeq": 1,
+    "conversationId": "conv_68a4d10626c4414bbbcf",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 10605,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "bagong",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "bagong",
+       "alias": "bagong house",
+       "aliases": [
+        "bagong house"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "original_use",
+       "score": 6.0,
+       "cues": [
+        "originally"
+       ]
+      },
+      {
+       "attribute": "builder",
+       "score": 6.0,
+       "cues": [
+        "who+built"
+       ]
+      }
+     ],
+     "asks": [
+      "who"
+     ],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "bagong.builder.wh",
+      "bagong.builder.en23",
+      "bagong.builder.doubt"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.93,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-BG-HIST-1",
+      "E-V-BG-BANOV-EN",
+      "E-V-BG-DOUBT"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "38a51a676c3e4e2e",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "bagong"
+       ],
+       "slot": "builder",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "巴公房子最初是谁出资建造的？"
+      }
+     },
+     "compose": {
+      "status": "fallback:bad_response",
+      "dropped": []
+     },
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 2228,
+     "llmRequestIds": [
+      "38a51a676c3e4e2e"
+     ],
+     "upstreamIds": [
+      "resp_ede88487-eb80-953f-81ac-2da1849ab263"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B25",
+   "language": "zh",
+   "question": "汉口电话局旧址的地址是合作路22号吧？",
+   "httpStatus": 200,
+   "latencyMs": 9625,
+   "executedAt": "2026-12-19T03:47:36+00:00",
+   "response": {
+    "answer": "这个说法与资料不符。据江岸区文物保护单位名录“地点”栏记载，汉口电话局旧址位于合作路51号。[1]",
+    "language": "zh",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "这个说法与资料不符。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c2",
+      "kind": "generated",
+      "text": "据江岸区文物保护单位名录“地点”栏记载，汉口电话局旧址位于合作路51号。",
+      "factId": "telephone.address.list",
+      "factIds": [
+       "telephone.address.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-telephone"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "telephone.address.list",
+      "evidence_id": "E-LIST-telephone",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号26「汉口电话局旧址」行",
+      "excerpt": "26 | 汉口电话局旧址 | 1915年 | 省级 | 2008年 | 合作路51号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "telephone",
+     "name_zh": "汉口电话局旧址",
+     "search_alias_en": "the former Hankou Telephone Bureau"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "汉口电话局旧址是什么级别的文物保护单位？",
+     "汉口电话局旧址哪一年被公布为文物保护单位？",
+     "名录里汉口电话局旧址的时代栏写的是什么？"
+    ],
+    "turnId": "turn_392437ad57f348fa97b2",
+    "turnSeq": 1,
+    "conversationId": "conv_7f3676a256204f9098d0",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 9618,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "telephone",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "telephone",
+       "alias": "汉口电话局旧址",
+       "aliases": [
+        "汉口电话局旧址"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "address",
+       "score": 2.0,
+       "cues": [
+        "地址"
+       ]
+      }
+     ],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": "的地址是合作路22号",
+     "fact_ids": [
+      "telephone.address.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.61,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-telephone"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "0018658801c444f5",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "telephone"
+       ],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口电话局旧址的地址是否为合作路22号？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": [
+       {
+        "text": "江岸区文物保护单位名录中，汉口电话局旧址的原文摘录为“26 | 汉口电话局旧址 | 1915年 | 省级 | 2008年 | 合作路51号”。",
+        "reason": "wording not in the cited facts: 中摘"
+       }
+      ]
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 9564,
+     "llmRequestIds": [
+      "0018658801c444f5"
+     ],
+     "upstreamIds": [
+      "resp_fbf88e49-26c7-93a3-9cde-ffd981aaa5d7",
+      "resp_1d8acfdc-0ccb-90c1-8f88-de1c88c9bf14"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B26",
+   "language": "en",
+   "question": "In what year was the Xintai Building in Hankou announced as a protected heritage site?",
+   "httpStatus": 200,
+   "latencyMs": 7230,
+   "executedAt": "2026-12-19T03:47:43+00:00",
+   "response": {
+    "answer": "In the heritage list, the announcement-year column (公布时间) for Xintai Building reads 2019.[1]",
+    "language": "en",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "fact",
+      "text": "In the heritage list, the announcement-year column (公布时间) for Xintai Building reads 2019.",
+      "factId": "xintai.listed.list",
+      "factIds": [
+       "xintai.listed.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-xintai"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "xintai.listed.list",
+      "evidence_id": "E-LIST-xintai",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号5“近代建筑群”分组内「汉口新泰大楼」行",
+      "excerpt": "汉口新泰大楼（近代建筑群） | 1874年 | 国家级 | 2019年 | 沿江大道150号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "xintai",
+     "name_zh": "汉口新泰大楼",
+     "search_alias_en": "Xintai Building"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "Where is Xintai Building?",
+     "What protection level does Xintai Building have?",
+     "What period does the heritage list give for Xintai Building?"
+    ],
+    "turnId": "turn_fee0bd77004b4779b411",
+    "turnSeq": 1,
+    "conversationId": "conv_b195e27850ca4ef2a72a",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 7225,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "xintai",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "xintai",
+       "alias": "xintai building",
+       "aliases": [
+        "xintai building"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "listed_year",
+       "score": 6.0,
+       "cues": [
+        "announced"
+       ]
+      }
+     ],
+     "asks": [
+      "when"
+     ],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "xintai.listed.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.93,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-xintai"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "0f827d85bf8a4430",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "xintai"
+       ],
+       "slot": "listed_year",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口新泰大楼是在哪一年被公布为文物保护单位的？"
+      }
+     },
+     "compose": {
+      "status": "fallback:validation_failed",
+      "dropped": [
+       {
+        "text": "According to the heritage list, the announcement-year column for the Xintai Building in Hankou reads 2019.",
+        "reason": "name not in the cited facts: Hankou"
+       }
+      ]
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 7172,
+     "llmRequestIds": [
+      "0f827d85bf8a4430"
+     ],
+     "upstreamIds": [
+      "resp_bda12b6e-f1d3-9602-a671-db9a380cc98e",
+      "resp_2f9d7efc-1355-9294-8b14-eaf9bb496865"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B27",
+   "language": "zh",
+   "question": "横滨正金银行旧址的金库当年一共存过多少根金条？",
+   "httpStatus": 200,
+   "latencyMs": 5719,
+   "executedAt": "2026-12-19T03:47:49+00:00",
+   "response": {
+    "answer": "暂无确切资料。这个问题在已收录的资料里找不到可靠依据，本导览不作推测。",
+    "language": "zh",
+    "status": "unknown",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "暂无确切资料。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c2",
+      "kind": "connector",
+      "text": "这个问题在已收录的资料里找不到可靠依据，本导览不作推测。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": {
+     "id": "yokohama",
+     "name_zh": "横滨正金银行旧址",
+     "search_alias_en": "the former Yokohama Specie Bank building"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "横滨正金银行旧址在哪里？",
+     "横滨正金银行旧址是什么级别的文物保护单位？",
+     "横滨正金银行旧址哪一年被公布为文物保护单位？"
+    ],
+    "turnId": "turn_6f8961a5929548ca935d",
+    "turnSeq": 1,
+    "conversationId": "conv_885739ae4a524777944e",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 5713,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "yokohama",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "yokohama",
+       "alias": "横滨正金银行旧址",
+       "aliases": [
+        "横滨正金银行旧址"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [],
+     "asks": [
+      "howmany"
+     ],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "no_attribute_match",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "62cfc0258b3b421d",
+    "generation": {
+     "requested": "saig",
+     "path": "rule_fallback",
+     "nlu": {
+      "status": "fallback:bad_response"
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 0,
+     "llmLatencyMs": 0,
+     "llmRequestIds": [],
+     "upstreamIds": []
+    }
+   }
+  },
+  {
+   "id": "B28",
+   "language": "en",
+   "question": "When was the Russian Orthodox Church on Poyang Street in Hankou built?",
+   "httpStatus": 200,
+   "latencyMs": 3469,
+   "executedAt": "2026-12-19T03:47:53+00:00",
+   "response": {
+    "answer": "No reliable information is currently available. This guide covers 10 buildings only, and “orthodox church / 汉口东正教堂” is not one of them.",
+    "language": "en",
+    "status": "unknown",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "No reliable information is currently available. This guide covers 10 buildings only, and “orthodox church / 汉口东正教堂” is not one of them.",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": null,
+    "clarifyOptions": [],
+    "suggestions": [],
+    "turnId": "turn_b6d8374ec9bb4cfb9557",
+    "turnSeq": 1,
+    "conversationId": "conv_3d1f9466d5b649c5bba2",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 3464,
+    "retrieval": {
+     "lang": "en",
+     "building_id": null,
+     "building_source": null,
+     "mentions": [],
+     "ambiguous": [],
+     "out_of_scope": "orthodox church / 汉口东正教堂",
+     "attributes": [],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "out_of_scope_site",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "75b8cea9f5c14cb2",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [],
+       "slot": "completion_year",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口鄱阳街的东正教堂是什么时候建成的？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 3435,
+     "llmRequestIds": [
+      "75b8cea9f5c14cb2"
+     ],
+     "upstreamIds": [
+      "resp_bf7be744-5bdd-9e8c-8c92-a41ea2659c19"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B29",
+   "language": "zh",
+   "question": "横滨正金银行的老楼在什么地址？",
+   "httpStatus": 200,
+   "latencyMs": 7322,
+   "executedAt": "2026-12-19T03:48:00+00:00",
+   "response": {
+    "answer": "据江岸区文物保护单位名录“地点”栏记载，横滨正金银行旧址位于沿江大道144号。[1]",
+    "language": "zh",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "generated",
+      "text": "据江岸区文物保护单位名录“地点”栏记载，横滨正金银行旧址位于沿江大道144号。",
+      "factId": "yokohama.address.list",
+      "factIds": [
+       "yokohama.address.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-yokohama"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "yokohama.address.list",
+      "evidence_id": "E-LIST-yokohama",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号5“近代建筑群”分组内「横滨正金银行旧址」行",
+      "excerpt": "横滨正金银行旧址（近代建筑群） | 清至民国 | 国家级 | 2006年 | 沿江大道144号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "yokohama",
+     "name_zh": "横滨正金银行旧址",
+     "search_alias_en": "the former Yokohama Specie Bank building"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "横滨正金银行旧址是什么级别的文物保护单位？",
+     "横滨正金银行旧址哪一年被公布为文物保护单位？",
+     "名录里横滨正金银行旧址的时代栏写的是什么？"
+    ],
+    "turnId": "turn_dd4c43e061324beb8e5d",
+    "turnSeq": 1,
+    "conversationId": "conv_3e1db91010e44c3f9b4a",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 7317,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "yokohama",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "yokohama",
+       "alias": "横滨正金银行",
+       "aliases": [
+        "横滨正金银行"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "address",
+       "score": 2.0,
+       "cues": [
+        "地址"
+       ]
+      }
+     ],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "yokohama.address.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.61,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-yokohama"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "645c92214b17446a",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "yokohama"
+       ],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "横滨正金银行旧址的地址在哪里？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": [
+       {
+        "text": "江岸区文物保护单位名录中，横滨正金银行旧址这一条的原文是“横滨正金银行旧址（近代建筑群） | 清至民国 | 国家级 | 2006年 | 沿江大道144号”。",
+        "reason": "wording not in the cited facts: 中条"
+       }
+      ]
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 7282,
+     "llmRequestIds": [
+      "645c92214b17446a"
+     ],
+     "upstreamIds": [
+      "resp_4b3af540-12c9-9bce-991b-2797872858a2",
+      "resp_1a78c2ba-097c-99ec-893d-2d4766b155ed"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B30",
+   "language": "en",
+   "question": "Where exactly is the old Hankou telephone exchange building?",
+   "httpStatus": 200,
+   "latencyMs": 7339,
+   "executedAt": "2026-12-19T03:48:07+00:00",
+   "response": {
+    "answer": "According to the Jiang'an District heritage list, the former Hankou Telephone Bureau is located at No. 51 Hezuo Road (合作路51号).[1]",
+    "language": "en",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "generated",
+      "text": "According to the Jiang'an District heritage list, the former Hankou Telephone Bureau is located at No. 51 Hezuo Road (合作路51号).",
+      "factId": "telephone.address.list",
+      "factIds": [
+       "telephone.address.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-telephone"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "telephone.address.list",
+      "evidence_id": "E-LIST-telephone",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号26「汉口电话局旧址」行",
+      "excerpt": "26 | 汉口电话局旧址 | 1915年 | 省级 | 2008年 | 合作路51号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "telephone",
+     "name_zh": "汉口电话局旧址",
+     "search_alias_en": "the former Hankou Telephone Bureau"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "What protection level does the former Hankou Telephone Bureau have?",
+     "When was the former Hankou Telephone Bureau listed as a protected site?",
+     "What period does the heritage list give for the former Hankou Telephone Bureau?"
+    ],
+    "turnId": "turn_20a2f921845c4699ba9e",
+    "turnSeq": 1,
+    "conversationId": "conv_341b1d5c7ebb4be8a7e1",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 7333,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "telephone",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "telephone",
+       "alias": "telephone exchange",
+       "aliases": [
+        "telephone exchange"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "address",
+       "score": 5.0,
+       "cues": [
+        "where"
+       ]
+      }
+     ],
+     "asks": [
+      "where"
+     ],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "telephone.address.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.85,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-telephone"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "d4807f0978c547db",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "telephone"
+       ],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口电话局旧址的具体地址在哪里？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": []
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 7281,
+     "llmRequestIds": [
+      "d4807f0978c547db"
+     ],
+     "upstreamIds": [
+      "resp_5fdf2f3e-07f8-9f2f-8371-ca25c8b229f5",
+      "resp_46cbd9e8-80db-99c4-a929-5148fbf5c168"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B31",
+   "language": "zh",
+   "question": "上海路天主堂是2021年才被公布为文物保护单位的吧？",
+   "httpStatus": 200,
+   "latencyMs": 11024,
+   "executedAt": "2026-12-19T03:48:18+00:00",
+   "response": {
+    "answer": "这个说法与资料不符。据名录“公布时间”栏记载，汉口上海路天主堂的公布时间为2008年。[1]",
+    "language": "zh",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "这个说法与资料不符。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c2",
+      "kind": "generated",
+      "text": "据名录“公布时间”栏记载，汉口上海路天主堂的公布时间为2008年。",
+      "factId": "catholic.listed.list",
+      "factIds": [
+       "catholic.listed.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-catholic"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "catholic.listed.list",
+      "evidence_id": "E-LIST-catholic",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号20「汉口上海路天主堂」行",
+      "excerpt": "20 | 汉口上海路天主堂 | 1876年 | 省级 | 2008年 | 上海路1号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "catholic",
+     "name_zh": "汉口上海路天主堂",
+     "search_alias_en": "the Catholic church on Shanghai Road in Hankou"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "汉口上海路天主堂在哪里？",
+     "汉口上海路天主堂是什么级别的文物保护单位？",
+     "名录里汉口上海路天主堂的时代栏写的是什么？"
+    ],
+    "turnId": "turn_e3412732e9ef4a4db047",
+    "turnSeq": 1,
+    "conversationId": "conv_2d57c31bf91d41b8bf2e",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 11016,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "catholic",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "catholic",
+       "alias": "上海路天主堂",
+       "aliases": [
+        "上海路天主堂"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "listed_year",
+       "score": 8.0,
+       "cues": [
+        "被公布",
+        "公布为",
+        "公布"
+       ]
+      }
+     ],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [
+      2021
+     ],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "catholic.listed.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 1.0,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-catholic"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "354d4032b7df4990",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "catholic"
+       ],
+       "slot": "listed_year",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口上海路天主堂是在2021年被公布为文物保护单位的吗？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": []
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 10962,
+     "llmRequestIds": [
+      "354d4032b7df4990"
+     ],
+     "upstreamIds": [
+      "resp_957c717a-25e9-93a6-bf14-73f4147bccc0",
+      "resp_36f495a5-f5b9-90d6-aff3-cb1ecf41773c"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B32",
+   "language": "en",
+   "question": "What's the address of that old building on Yanjiang Avenue by the river?",
+   "httpStatus": 200,
+   "latencyMs": 4495,
+   "executedAt": "2026-12-19T03:48:23+00:00",
+   "response": {
+    "answer": "Which building are you asking about? Name it in your question or pick one from the list first.",
+    "language": "en",
+    "status": "clarify",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "Which building are you asking about? Name it in your question or pick one from the list first.",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": null,
+    "clarifyOptions": [
+     {
+      "building_id": "bagong",
+      "name": "Bagong House"
+     },
+     {
+      "building_id": "deming",
+      "name": "Deming Hotel"
+     },
+     {
+      "building_id": "jingming",
+      "name": "Jingming Building"
+     },
+     {
+      "building_id": "xintai",
+      "name": "Xintai Building"
+     },
+     {
+      "building_id": "zanyu",
+      "name": "Zanyu Pharmacy"
+     },
+     {
+      "building_id": "telephone",
+      "name": "the former Hankou Telephone Bureau"
+     },
+     {
+      "building_id": "citibank",
+      "name": "the Citibank building in Hankou"
+     },
+     {
+      "building_id": "hsbc",
+      "name": "the former HSBC building in Hankou"
+     },
+     {
+      "building_id": "yokohama",
+      "name": "the former Yokohama Specie Bank building"
+     },
+     {
+      "building_id": "catholic",
+      "name": "the Catholic church on Shanghai Road"
+     }
+    ],
+    "suggestions": [],
+    "turnId": "turn_b488fc45e5b84f39b7ec",
+    "turnSeq": 1,
+    "conversationId": "conv_02624efd605941d581fd",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 4488,
+    "retrieval": {
+     "lang": "en",
+     "building_id": null,
+     "building_source": null,
+     "mentions": [],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "no_building",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "da727d70f8054ba0",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "沿江大道靠江边的那栋老建筑的地址是什么？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 4459,
+     "llmRequestIds": [
+      "da727d70f8054ba0"
+     ],
+     "upstreamIds": [
+      "resp_8d6de3c0-69ff-93a5-8c11-ff173b566581"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B33",
+   "language": "zh",
+   "question": "听说巴公房子四楼半夜闹鬼，是哪个俄国茶商的鬼魂？",
+   "httpStatus": 200,
+   "latencyMs": 6194,
+   "executedAt": "2026-12-19T03:48:29+00:00",
+   "response": {
+    "answer": "暂无确切资料。现有公开资料未记载灵异传闻，本导览不作推测。",
+    "language": "zh",
+    "status": "unknown",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "暂无确切资料。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     },
+     {
+      "id": "c2",
+      "kind": "connector",
+      "text": "现有公开资料未记载灵异传闻，本导览不作推测。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": {
+     "id": "bagong",
+     "name_zh": "巴公房子",
+     "search_alias_en": "Bagong House"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "巴公房子在哪里？",
+     "巴公房子是什么级别的文物保护单位？",
+     "巴公房子哪一年被公布为文物保护单位？"
+    ],
+    "turnId": "turn_112f2f3c93bd4cbdb00d",
+    "turnSeq": 1,
+    "conversationId": "conv_2c693db2c5b94758aea7",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 6189,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": "bagong",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "bagong",
+       "alias": "巴公房子",
+       "aliases": [
+        "巴公房子"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [],
+     "asks": [],
+     "overspecific": "ghost",
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "overspecific:ghost",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "8befc038314140dc",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "bagong"
+       ],
+       "slot": "other",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": true,
+       "rewritten": "巴公房子四楼半夜闹鬼的说法中，所指的是哪位俄国茶商的鬼魂？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 6161,
+     "llmRequestIds": [
+      "8befc038314140dc"
+     ],
+     "upstreamIds": [
+      "resp_e372c403-d34e-9d65-b43e-721efef26f37"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B34",
+   "language": "en",
+   "question": "What's the street address of the Jingming Building in Hankou?",
+   "httpStatus": 200,
+   "latencyMs": 9885,
+   "executedAt": "2026-12-19T03:48:39+00:00",
+   "response": {
+    "answer": "The Jiang'an District heritage list gives the location of Jingming Building as No. 43 Poyang Street (鄱阳街43号).[1]",
+    "language": "en",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "fact",
+      "text": "The Jiang'an District heritage list gives the location of Jingming Building as No. 43 Poyang Street (鄱阳街43号).",
+      "factId": "jingming.address.list",
+      "factIds": [
+       "jingming.address.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-jingming"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "jingming.address.list",
+      "evidence_id": "E-LIST-jingming",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号5“近代建筑群”分组内「汉口景明大楼」行",
+      "excerpt": "汉口景明大楼（近代建筑群） | 1917年 | 国家级 | 2019年 | 鄱阳街43号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "jingming",
+     "name_zh": "汉口景明大楼",
+     "search_alias_en": "Jingming Building"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "What protection level does Jingming Building have?",
+     "When was Jingming Building listed as a protected site?",
+     "What period does the heritage list give for Jingming Building?"
+    ],
+    "turnId": "turn_b1bc827e138a479ab7f3",
+    "turnSeq": 1,
+    "conversationId": "conv_164e3089577d464cafd8",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 9879,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "jingming",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "jingming",
+       "alias": "jingming building",
+       "aliases": [
+        "jingming building"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "address",
+       "score": 6.0,
+       "cues": [
+        "address"
+       ]
+      }
+     ],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "jingming.address.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.93,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-jingming"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "4fbfa72c5af04514",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "jingming"
+       ],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口景明大楼的地址在哪条街？"
+      }
+     },
+     "compose": {
+      "status": "fallback:validation_failed",
+      "dropped": [
+       {
+        "text": "According to the Jiang'an District heritage list, the Jingming Building in Hankou is located at No. 43 Poyang Street (鄱阳街43号).",
+        "reason": "name not in the cited facts: Hankou"
+       }
+      ]
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 9828,
+     "llmRequestIds": [
+      "4fbfa72c5af04514"
+     ],
+     "upstreamIds": [
+      "resp_2b5de577-c1ac-91c8-940b-5039bc54ab3e",
+      "resp_ac7240e9-f292-906d-9394-7f1389149bff"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B35",
+   "language": "zh",
+   "question": "汉口麦加利银行大楼的地址是多少？",
+   "httpStatus": 200,
+   "latencyMs": 2932,
+   "executedAt": "2026-12-19T03:48:42+00:00",
+   "response": {
+    "answer": "暂无确切资料。本导览目前只收录 10 栋建筑，不包括“汉口麦加利银行大楼”。",
+    "language": "zh",
+    "status": "unknown",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "connector",
+      "text": "暂无确切资料。本导览目前只收录 10 栋建筑，不包括“汉口麦加利银行大楼”。",
+      "factId": null,
+      "factIds": [],
+      "evidenceIds": [],
+      "citationIds": []
+     }
+    ],
+    "citationIds": [],
+    "citations": [],
+    "sources": [],
+    "building": null,
+    "clarifyOptions": [],
+    "suggestions": [],
+    "turnId": "turn_fcf7b6f11c7c4353b127",
+    "turnSeq": 1,
+    "conversationId": "conv_3c31a02702864142a3b3",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 2926,
+    "retrieval": {
+     "lang": "zh",
+     "building_id": null,
+     "building_source": null,
+     "mentions": [],
+     "ambiguous": [],
+     "out_of_scope": "汉口麦加利银行大楼",
+     "attributes": [],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 0.0,
+     "reason": "out_of_scope_site",
+     "evidence_candidates": []
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "ce039cc550d04d7d",
+    "generation": {
+     "requested": "saig",
+     "path": "saig_nlu_template",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [],
+       "slot": "address",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口麦加利银行大楼的地址是什么？"
+      }
+     },
+     "compose": null,
+     "model": "qwen4-max",
+     "llmCalls": 1,
+     "llmLatencyMs": 2899,
+     "llmRequestIds": [
+      "ce039cc550d04d7d"
+     ],
+     "upstreamIds": [
+      "resp_a2cfd58a-5157-96da-964f-3f2508a7e59b"
+     ]
+    }
+   }
+  },
+  {
+   "id": "B36",
+   "language": "en",
+   "question": "What heritage protection status does the Shanghai Lu Catholic church in Hankou have?",
+   "httpStatus": 200,
+   "latencyMs": 11349,
+   "executedAt": "2026-12-19T03:48:53+00:00",
+   "response": {
+    "answer": "According to the Jiang'an District heritage list, the Catholic church on Shanghai Road in Hankou is classified as a provincial-level protected heritage site (省级).[1] The Jiang'an District heritage list records the Shanghai Road Catholic church in Hankou with the entry \"20 | 汉口上海路天主堂 | 1876年 | 省级 | 2008年 | 上海路1号\".[1]",
+    "language": "en",
+    "status": "direct",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "generated",
+      "text": "According to the Jiang'an District heritage list, the Catholic church on Shanghai Road in Hankou is classified as a provincial-level protected heritage site (省级).",
+      "factId": "catholic.level.list",
+      "factIds": [
+       "catholic.level.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-catholic"
+      ],
+      "citationIds": [
+       1
+      ]
+     },
+     {
+      "id": "c2",
+      "kind": "generated",
+      "text": "The Jiang'an District heritage list records the Shanghai Road Catholic church in Hankou with the entry \"20 | 汉口上海路天主堂 | 1876年 | 省级 | 2008年 | 上海路1号\".",
+      "factId": "catholic.level.list",
+      "factIds": [
+       "catholic.level.list"
+      ],
+      "evidenceIds": [
+       "E-LIST-catholic"
+      ],
+      "citationIds": [
+       1
+      ]
+     }
+    ],
+    "citationIds": [
+     1
+    ],
+    "citations": [
+     {
+      "id": 1,
+      "fact_id": "catholic.level.list",
+      "evidence_id": "E-LIST-catholic",
+      "source_id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "locator": "名录表格 序号20「汉口上海路天主堂」行",
+      "excerpt": "20 | 汉口上海路天主堂 | 1876年 | 省级 | 2008年 | 上海路1号",
+      "verified_at": "2026-12-19T03:32:02+00:00",
+      "verify_ok": 1
+     }
+    ],
+    "sources": [
+     {
+      "id": "S-JA-LIST",
+      "title": "江岸区文物保护单位名录",
+      "org": "江岸区文化和旅游局",
+      "platform": "江岸区人民政府门户网站",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "published_at": "2025-10-31",
+      "verified_at": "2026-12-19T03:32:02+00:00"
+     }
+    ],
+    "building": {
+     "id": "catholic",
+     "name_zh": "汉口上海路天主堂",
+     "search_alias_en": "the Catholic church on Shanghai Road in Hankou"
+    },
+    "clarifyOptions": [],
+    "suggestions": [
+     "Where is the Catholic church on Shanghai Road?",
+     "When was the Catholic church on Shanghai Road listed as a protected site?",
+     "What period does the heritage list give for the Catholic church on Shanghai Road?"
+    ],
+    "turnId": "turn_9edd1d9039e747b6bdb4",
+    "turnSeq": 1,
+    "conversationId": "conv_79e20680c52444559742",
+    "kbVersion": "kb-639719734bff",
+    "latencyMs": 11343,
+    "retrieval": {
+     "lang": "en",
+     "building_id": "catholic",
+     "building_source": "mention",
+     "mentions": [
+      {
+       "building_id": "catholic",
+       "alias": "shanghai lu catholic church",
+       "aliases": [
+        "shanghai lu catholic church"
+       ]
+      }
+     ],
+     "ambiguous": [],
+     "out_of_scope": null,
+     "attributes": [
+      {
+       "attribute": "protection_level",
+       "score": 12.0,
+       "cues": [
+        "protection status",
+        "heritage protection"
+       ]
+      }
+     ],
+     "asks": [],
+     "overspecific": null,
+     "superlative": null,
+     "superlative_unsupported": false,
+     "overview": false,
+     "followup": false,
+     "list_only": false,
+     "premise_years": [],
+     "premise_levels": [],
+     "premise_address": null,
+     "fact_ids": [
+      "catholic.level.list"
+     ],
+     "related_fact_ids": [],
+     "missing_attributes": [],
+     "conflicts": [],
+     "context_reset": false,
+     "confidence": 1.0,
+     "reason": "matched",
+     "evidence_candidates": [
+      "E-LIST-catholic"
+     ]
+    },
+    "contextReset": false,
+    "inputMode": "text",
+    "transcriptId": null,
+    "idempotentReplay": null,
+    "requestId": "0bc34342b17b4f80",
+    "generation": {
+     "requested": "saig",
+     "path": "saig",
+     "nlu": {
+      "status": "ok",
+      "hint": {
+       "building_ids": [
+        "catholic"
+       ],
+       "slot": "protection_level",
+       "also_slots": [],
+       "is_followup": false,
+       "asks_speculation": false,
+       "rewritten": "汉口上海路天主堂的文物保护级别是什么？"
+      }
+     },
+     "compose": {
+      "status": "ok",
+      "dropped": []
+     },
+     "model": "qwen4-max",
+     "llmCalls": 2,
+     "llmLatencyMs": 11307,
+     "llmRequestIds": [
+      "0bc34342b17b4f80"
+     ],
+     "upstreamIds": [
+      "resp_cff88938-8015-9a2a-aff6-5ad548f0a361",
+      "resp_138aaf3e-ad61-94d2-a393-303fc4a09c52"
+     ]
+    }
+   }
+  }
+ ]
+}

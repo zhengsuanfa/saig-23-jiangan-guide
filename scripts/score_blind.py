@@ -41,7 +41,8 @@ def score(item, key):
         add("refusal_text", any(m in ans for m in REFUSAL), "says 暂无确切资料 / No reliable information…")
     cits = r.get("citations") or []
     if st == "direct":
-        facts = [c for c in r.get("claims", []) if c.get("kind") == "fact"]
+        # fact sentences: reviewed statements ("fact") and SAIG wording checked against the same evidence ("generated")
+        facts = [c for c in r.get("claims", []) if c.get("kind") in ("fact", "generated")]
         add("every_fact_cited", bool(facts) and all(c.get("citationIds") for c in facts), "every fact sentence carries a citation")
         add("citations_verified", bool(cits) and all(c.get("verify_ok") == 1 and c.get("excerpt") and c.get("url") for c in cits),
             "citations have verified excerpt + URL")

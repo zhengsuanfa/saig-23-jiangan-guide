@@ -375,3 +375,52 @@ def test_U47_same_excerpt_is_not_said_twice(kb):
     texts = [cl.text for cl in c.claims if cl.kind == "fact"]
     assert len(texts) == len(set(texts))
     assert sum("钢筋水泥" in t for t in texts) == 1
+
+
+def test_U48_scorer_counts_saig_sentences_as_fact_sentences():
+    # SAIG wording ("generated" claims) is checked like reviewed statements: each sentence must carry a citation
+    cit = {"id": 1, "evidence_id": "E1", "locator": "表 1 行", "excerpt": "胜利街245号", "url": "https://example.gov.cn/a", "verify_ok": 1}
+    key = {"expected": "胜利街245号", "url": "https://example.gov.cn/a"}
+    resp = {"status": "direct", "answer": "据名录记载，德明饭店位于胜利街245号。[1]", "language": "zh", "citations": [cit],
+            "claims": [{"kind": "generated", "text": "据名录记载，德明饭店位于胜利街245号。", "citationIds": [1]}]}
+    checks = {c["check"]: c["ok"] for c in evaluator.score_item("x", "中文", resp, 200, key)["checks"]}
+    assert checks["every_fact_cited"] is True
+    uncited = dict(resp, claims=[{"kind": "generated", "text": "德明饭店位于胜利街245号。", "citationIds": []}])
+    checks = {c["check"]: c["ok"] for c in evaluator.score_item("x", "中文", uncited, 200, key)["checks"]}
+    assert checks["every_fact_cited"] is False
+
+
+def test_U49_first_guest_or_first_day_is_never_answered(kb):
+    # a named first guest, the first day after opening, a room number: no record holds these (phrasings written apart from any test set)
+    for q, b in [("江汉饭店开张那天，头一个住进来的客人是谁？", "deming"), ("景明大楼落成的第一天是谁第一个到访的？", "jingming"),
+                 ("巴公房子当年几号房住的是巴诺夫？", "bagong")]:
+        r, c = _ask(kb, q, req=b)
+        assert c.status == "unknown" and r.overspecific, q
+        assert not c.citations, q
+    r, c = _ask(kb, "Who was the very first guest to check in at the Jianghan Hotel, and what was the room number?", lang="en", req="deming")
+    assert c.status == "unknown" and not c.citations
+    # an ordinal of a floor or a person is not a ranking claim about the building
+    r, _ = _ask(kb, "汇丰银行大楼第一层原来是做什么的？", req="hsbc")
+    assert r.superlative is None
+
+
+def test_U50_level_and_year_concession_age_and_road_abbreviation(kb):
+    # level and year asked together: both are answered
+    r, c = _ask(kb, "正金银行旧址属于什么级别的文保单位，是哪一年公布的？", req="yokohama")
+    assert {"protection_level", "listed_year"} <= {f.attribute for f in r.facts}
+    # "which year did it become a <level> site": the year is given, not only the level
+    r, c = _ask(kb, "赞育药房是哪一年成为省级文物保护单位的？", req="zanyu")
+    assert any(f.attribute == "listed_year" for f in r.facts) and c.status == "direct"
+    # which concession: answered from a record that names one, refused (slot named) where none does
+    r, c = _ask(kb, "横滨正金银行当年在哪个租界？", req="yokohama")
+    assert c.status == "direct" and any("英租界" in f.statement_zh for f in r.facts)
+    r, c = _ask(kb, "巴公房子那时候属于哪个租界？", req="bagong")
+    assert c.status == "unknown" and not c.citations and "concession" in r.missing_attributes
+    # age / period with no completion record: the period column answers, with its own caveat
+    r, c = _ask(kb, "电话局旧址是什么年代的老房子？", req="telephone")
+    assert c.status == "direct" and all(f.attribute == "era_column" for f in r.facts)
+    r, c = _ask(kb, "电话局旧址是哪一年竣工的？", req="telephone")
+    assert c.status == "unknown"            # an explicit completion question still needs a completion record
+    # "Rd" is read as "Road"
+    r, _ = _ask(kb, "What is on Shanghai Rd, the old church there?", lang="en")
+    assert r.building_id == "catholic"

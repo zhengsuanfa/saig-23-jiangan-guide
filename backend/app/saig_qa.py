@@ -215,6 +215,42 @@ def check_sentence(kb: KB, text: str, facts: List[Fact], lang: str) -> Optional[
     return None
 
 
+def _keeps_content(kb: KB, fact: Fact, texts: List[str], lang: str) -> bool:
+    """The rewording must still say what the fact says: its numbers, and most of its distinctive content
+    (Chinese: the characters of its value; English: the content words of its reviewed statement, leaving out
+    the names of the source and the building). A sentence that cites a fact but drops its content does not cover it."""
+    joined = " ".join(texts)
+    if not numbers_in(fact.value) <= numbers_in(joined):
+        return False
+    if lang == "zh":
+        core = [c for c in _cjk(fact.value) if c not in ZH_FUNCTION]
+        if not core:
+            return True
+        have = set(_cjk(joined))
+        return sum(1 for c in core if c in have) / len(core) >= 0.6
+    names = _support_names(kb, fact)
+    core = {_stem(w) for w in _words(fact.statement_en)} - {_stem(w) for w in _words(names)}
+    core = {w for w in core if w not in EN_STOP and not w.isdigit() and len(w) > 2}
+    if not core:
+        return True
+    have = {_stem(w) for w in _words(joined)}
+    return len(core & have) / len(core) >= 0.5
+
+
+def _support_names(kb: KB, fact: Fact) -> str:
+    parts = []
+    for eid in fact.evidence_ids:
+        ev = kb.evidence.get(eid) or {}
+        src = kb.sources.get(ev.get("source_id", "")) or {}
+        if src:
+            parts += [src.get("title") or "", src.get("title_en") or "", src.get("org") or "", src.get("platform") or ""]
+    b = kb.buildings.get(fact.building_id) or {}
+    parts += [b.get("name_zh", ""), b.get("name_en_short", ""), b.get("search_alias_en", ""), b.get("name_en", "") or ""]
+    parts += ["report", "reports", "says", "say", "said", "records", "record", "describes", "calls", "feature", "according",
+              "news", "daily", "net", "china", "changjiang", "wuhan", "hankou", "jiang'an", "jiangan", "list", "heritage"]
+    return " ".join(parts)
+
+
 def _validate_gen(allowed: List[str]):
     def v(obj: Any) -> List[dict]:
         if not isinstance(obj, dict) or not isinstance(obj.get("sentences"), list) or not obj["sentences"]:
@@ -273,9 +309,11 @@ def rephrase(kb: KB, composed: Composed, question: str, request_id: str, convers
             continue
         ms = sorted({m for x in s["fact_ids"] for m in markers_of.get(x, [])})
         kept.append(Claim("generated", s["text"], s["fact_ids"][0], ms, fact_ids=list(s["fact_ids"])))
-    covered = {x for c in kept for x in c.fact_ids}
+    covered = {x for c in kept for x in c.fact_ids if _keeps_content(kb, kb.facts[x], [k.text for k in kept if x in k.fact_ids], lang)}
     if not kept or not {f.id for f in facts} <= covered:
+        lost = sorted({f.id for f in facts} - covered)
         info["status"] = "fallback:validation_failed"
+        info["lostContent"] = lost[:6]
         return composed, info
     info["status"] = "ok"
     new = Composed(composed.status, lang, composed.claims[:i] + kept + composed.claims[j:], composed.citations,

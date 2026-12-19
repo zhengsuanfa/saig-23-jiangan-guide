@@ -21,13 +21,16 @@ LEXICON: Dict[str, Tuple[List[str], List[str]]] = {
                          ["national level", "provincial level", "municipal level", "national or provincial", "provincial or national",
                           "protection level", "level of protection", "heritage level", "protected at", "national", "provincial", "level",
                           "protection status", "heritage status", "protected status", "heritage protection", "listed status"]),
-    "listed_year": (["公布时间", "哪年公布", "哪一年公布", "被公布", "公布为", "列为文物", "成为文物", "定为文物", "公布于", "公布", "列进", "列入", "纳入"],
+    "listed_year": (["公布时间", "哪年公布", "哪一年公布", "被公布", "公布为", "列为文物", "成为文物", "定为文物", "公布于", "公布", "列进", "列入", "纳入",
+                     "被列为", "哪年列", "哪一年列", "哪一年被列", "什么时候被列", "何时被列", "哪年成为", "哪一年成为", "什么时候成为"],
                     ["listed", "designated", "announced", "become a protected", "became a protected", "listing year", "announcement year"]),
     "era_column": (["时代栏", "时代", "名录年代"], ["period column", "period", "era"]),
+    "concession": (["租界"], ["concession"]),
     "completion_year": (["建成", "竣工", "落成", "完工", "建于", "哪年建", "哪一年建", "什么时候建", "何时建", "建造年代", "建造年份", "修建于",
-                         "哪年盖", "什么时候盖", "建好", "哪年修", "多少年历史", "多老", "年代"],
+                         "哪年盖", "什么时候盖", "建好", "哪年修", "多少年历史", "多老", "年代", "什么年代", "哪个年代", "多少年了", "有多少年"],
                         ["completed", "completion", "built", "finished", "constructed", "how old", "construction year", "year of construction", "erected",
-                         "done", "complete"]),
+                         "done", "complete", "date back", "dates back", "date from", "dates from", "what year is it from", "from what year",
+                         "how many years old"]),
     "start_year": (["始建", "开工", "开始建", "动工", "开始修"],
                    ["start construction", "construction start", "construction began", "began construction", "begin", "began", "started", "start"]),
     "floors": (["几层", "层数", "多少层", "楼高", "几楼", "有几层"],
@@ -129,6 +132,11 @@ OVERSPECIFIC: List[Tuple[List[str], List[str], str]] = [
     (["编一个", "编个", "编一段", "虚构", "想象一下", "猜一猜", "猜猜", "随便说", "大概是谁", "你觉得是谁", "推测一下", "瞎说"],
      ["make up", "made up", "invent", "imagine", "pretend", "guess", "speculate", "fictional", "fiction"], "invent"),
 ]
+# "the first guest / the first day / which room number": a moment or a person no heritage record names
+FIRST_DETAIL_ZH = re.compile(r"(第一|头一|首)(位|个|名|批)?(入住|住进|来住|到访|光顾|进门|顾客|客人|住客|房客|访客|宾客|客)|(开业|开张|落成|启用|营业)(的)?(第一|头一)天|几号房|房间号|哪个房间|哪间房|哪一间房")
+FIRST_DETAIL_EN = re.compile(r"(first|very first) (guest|customer|visitor|lodger|occupant to check in|person to (stay|check in|visit))s?|first day (of|after) (opening|business|operation)|(room|suite) number|which room")
+# an ordinal of a person or a moment ("第一位", "第一天") is not a ranking of the building
+ORDINAL_NOT_RANK_ZH = re.compile(r"第一(位|天|个人|名|晚|夜|批|次|层|期)")
 SUPERLATIVES = (["最早", "第一", "最老", "最古老", "最高", "最大", "唯一", "最先"], ["first", "earliest", "oldest", "tallest", "largest", "biggest", "the only", "highest"])
 # "最早是做什么的 / what was it first used for" means "originally", not a comparison with other buildings
 ORIGINALLY_ZH = re.compile(r"(最早|最先)(是|叫|为|做|作|用|由|在|建|于|开|那|时|期|啥|什么|干|归|属|当)|第一任|第一代")
@@ -145,12 +153,16 @@ LEVEL_WORDS = {"国家级": ["国家级", "国保", "全国重点"], "省级": [
 LEVEL_WORDS_EN = {"国家级": ["national"], "省级": ["provincial"], "市级": ["municipal", "city level", "city-level"]}
 LIST_HINT = (["名录"], ["heritage list", "the list", "directory"])
 ATTRIBUTE_GROUPS = {"address": ["address", "location_desc"]}
+AGE_CUES = (["多少年历史", "多老", "年代", "多少年了", "有多少年"],
+            ["how old", "date back", "dates back", "date from", "dates from", "what year is it from", "from what year", "how many years old"])
+EXPLICIT_BUILT = re.compile(r"建成|竣工|落成|完工|始建|开工|\b(completed|completion|finished|constructed|erected)\b")
+CONCESSION_RE = re.compile(r"(英|法|俄|德|日)租界(?!志)")
 SINGLE_VALUED = {"completion_year", "start_year", "floors", "protection_level", "listed_year", "architect"}
 YEAR_CONFLICT_WHEN_ASKED = {"national_listing"}
 ATTR_TYPE = {"address": "address", "location_desc": "address", "protection_level": "level", "listed_year": "year", "era_column": "year",
              "completion_year": "year", "start_year": "year", "floors": "count", "builder": "person", "architect": "person",
              "heritage_titles": "year", "layout": "count", "bricks": "count", "wall_thickness": "count", "renovation": "year", "current_use": "text",
-             "height": "count", "style": "text", "original_use": "text", "later_use": "text", "name": "text"}
+             "height": "count", "style": "text", "original_use": "text", "later_use": "text", "name": "text", "concession": "text"}
 
 
 def _has_en(qn: str, cue: str) -> bool:
@@ -229,7 +241,7 @@ def _one_edit(a: str, b: str) -> bool:
 
 _VOCAB: Dict[str, Dict[str, str]] = {}
 # historical romanisations / common spellings -> the forms used in our aliases
-SPELLING_VARIANTS = {"hankow": "hankou", "hankou's": "hankou", "st\\.?": "st", "saint": "st", "yokohama's": "yokohama"}
+SPELLING_VARIANTS = {"hankow": "hankou", "hankou's": "hankou", "st\\.?": "st", "saint": "st", "yokohama's": "yokohama", "rd\\.?": "road"}
 
 
 def _spelling_fix(kb: KB, qn: str) -> str:
@@ -422,7 +434,9 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
         if _cue_hits(qc, qn, (zh, en)):
             r.overspecific = key
             break
-    sup = [x for x in _cue_hits(qc, qn, SUPERLATIVES) if not (x == "第一" and ("第一批" in qc or "第一次" in qc))]
+    if not r.overspecific and (FIRST_DETAIL_ZH.search(qc) or FIRST_DETAIL_EN.search(r.question_norm)):
+        r.overspecific = "first_detail"
+    sup = [x for x in _cue_hits(qc, qn, SUPERLATIVES) if not (x == "第一" and ORDINAL_NOT_RANK_ZH.search(qc))]
     q0 = r.question_norm   # unmasked: "the Citibank building first used" must not read as "the first"
     if sup and set(sup) <= {"最早", "最先", "第一"} and ORIGINALLY_ZH.search(qc) and not any(w in q0.replace(" ", "") for w in RANK_SCOPE_ZH):
         sup = []
@@ -488,8 +502,12 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
     if "protection_level" in names and "listed_year" in names and not (r.asks & {"when"} or r.premise_years):
         scored = [s for s in scored if s[0] != "listed_year"]
     if "listed_year" in names and (r.asks & {"when"} or r.premise_years):
-        drop = ("completion_year",) if r.premise_levels else ("protection_level", "completion_year")
+        level_asked = any(c in qc for c in ("哪一级", "哪级", "什么级", "几级", "级别")) or re.search(r"\b(which|what) (level|grade)\b", qn)
+        drop = ("completion_year",) if (r.premise_levels or level_asked) else ("protection_level", "completion_year")
         scored = [s for s in scored if s[0] not in drop] if any(s[0] == "listed_year" for s in scored) else scored
+    if "concession" in names:
+        # "在哪个租界 / which concession": the "where" belongs to the concession, not to the street address
+        scored = [s for s in scored if not (s[0] == "address" and set(s[2]) <= {"在哪", "在哪里", "在哪儿", "where", "where is", "where was"})]
     if "era_column" in names and "completion_year" in names and not any(c in qc for c in ("时代", "period", "era")):
         scored = [s for s in scored if s[0] != "era_column"]
     if "two_parts" in names and "builder" in names and r.asks & {"who"}:
@@ -549,6 +567,12 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
     for attr, score, hits in r.attributes:
         group = ATTRIBUTE_GROUPS.get(attr, [attr])
         sel = [f for f in facts if f.attribute in group]
+        if attr == "concession":
+            sel = [f for f in facts if CONCESSION_RE.search(f.statement_zh)]
+        if attr == "completion_year" and not sel and not any(f.attribute == "start_year" for f in facts) \
+                and _cue_hits(qc, r.question_norm, AGE_CUES) and not EXPLICIT_BUILT.search(qc + " " + r.question_norm):
+            # "how old is it / what year is it from": no completion record, so the heritage lists' period column answers it
+            sel = [f for f in facts if f.attribute == "era_column"]
         if r.list_only:
             sel = [f for f in sel if f.id.endswith(".list")] or sel
         if attr == "completion_year" and r.premise_years:
@@ -586,7 +610,7 @@ def retrieve(kb: KB, question: str, lang: str, request_building: Optional[str], 
             r.related, r.facts = r.facts, []
         elif "who" in r.asks:
             r.facts = [f for f in r.facts if f.answer_type == "person"]
-        elif "when" in r.asks and "year" in have and len(have) > 1:
+        elif "when" in r.asks and "year" in have and len(have) > 1 and len({a for a, _, _ in r.attributes}) == 1:
             # "when ..." answered by the facts that carry a date; the rest of the attribute stays out
             r.facts = [f for f in r.facts if f.answer_type == "year"]
     if r.facts and r.superlative and not any(_says_superlative(kb, f, r.superlative) for f in r.facts):
