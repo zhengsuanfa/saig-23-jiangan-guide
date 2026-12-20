@@ -49,7 +49,7 @@ A street guide to ten historic buildings in Jiang'an, Wuhan: listen to a narrati
 | 评审入口 | 地址 |
 |---|---|
 | 在线演示 | https://saig-23-jiangan-guide.netlify.app （只读回放，见「线上演示版」） |
-| 代码仓库 | https://github.com/zhengsuanfa/saig-23-jiangan-guide/tree/feat/saig-23 |
+| 代码仓库 | https://github.com/zhengsuanfa/saig-23-jiangan-guide （默认分支 main；飞书表单里的 feat/saig-23 分支链接内容相同） |
 | 演示视频 | 见下方「赛题对应」 |
 | 评委页面 | 线上 https://saig-23-jiangan-guide.netlify.app/judge （导出时的快照）· 本地 http://127.0.0.1:5123/judge · 评委手册 [JUDGE.md](JUDGE.md) |
 
