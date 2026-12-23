@@ -6,6 +6,7 @@ Run:  backend/.venv/bin/python scripts/verify_sources.py [--out path]   (default
 """
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,10 +20,23 @@ bad = 0
 by_source = {}
 for e in kb["evidence"]:
     by_source.setdefault(e["source_id"], []).append(e)
-for s in kb["sources"]:
+
+
+def get(s):
+    try:
+        return fetch(s["url"])
+    except Exception as exc:
+        return exc
+
+
+with ThreadPoolExecutor(6) as pool:      # pages are fetched together; the checks below stay in order
+    pages = list(pool.map(get, kb["sources"]))
+for s, got in zip(kb["sources"], pages):
     rec = {"id": s["id"], "url": s["url"]}
     try:
-        status, page, digest = fetch(s["url"])
+        if isinstance(got, Exception):
+            raise got
+        status, page, digest = got
         text, rows = parse(page)
         rec.update(http_status=status, page_sha256=digest, ok=True)
     except Exception as exc:  # network/HTTP failure is reported, never hidden

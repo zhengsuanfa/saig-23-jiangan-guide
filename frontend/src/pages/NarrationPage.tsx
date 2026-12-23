@@ -114,6 +114,17 @@ export default function NarrationPage() {
         </div>
         {err && <ErrorCard en={en} message={err} onRetry={loadScript} />}
         {!script && !err && <p className="muted">{t('loading', lang)}</p>}
+        {script?.generation && (
+          <p className={`voice-src ${script.generation.source === 'model' ? '' : 'warn'}`} data-testid="script-source">
+            {script.generation.source === 'model'
+              ? en
+                ? `Script written by the model (${script.generation.model}) from the reviewed facts · every sentence checked against its sources`
+                : `大模型（${script.generation.model}）依据已核验事实写的讲稿 · 每句已核对出处`
+              : en
+                ? 'Prewritten script (reviewed statements in a fixed order): the model was not available'
+                : '预写讲稿（审定陈述按固定顺序）：大模型未能生成'}
+          </p>
+        )}
         {script && (
           <div className="synctext" aria-live="polite" data-testid="sync-text">
             {shownGuide && <p className="guide">{shownGuide.text}</p>}

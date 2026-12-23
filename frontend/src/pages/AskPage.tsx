@@ -506,6 +506,7 @@ function AnswerCard({ a, question, en, from, onPlay, voice, playing, loading, on
               <p key={c.id} className={c.kind}>{c.text}<Markers ids={c.citationIds} /></p>
             ))}
           </div>
+          <PathNote a={a} en={en} />
           {a.citations.length > 0 && (
             <div className="chips">{a.citations.map((c) => <CitationChip key={c.id} c={c} from={from} compact />)}</div>
           )}
@@ -564,9 +565,28 @@ function AnswerCard({ a, question, en, from, onPlay, voice, playing, loading, on
 
 function PathNote({ a, en }: { a: Answer; en: boolean }) {
   const g = a.generation
-  if (!g || a.status !== 'direct') return null
+  // online static copy: the card is a frozen answer from an older run, not produced now; say which commit it came from
+  const [frozenFrom, setFrozenFrom] = useState<string | null>(null)
+  useEffect(() => {
+    if (!STATIC_DEMO) return
+    staticIndex()
+      .then((ix) => setFrozenFrom(/提交 (\w+)/.exec(ix.answersFrom)?.[1] || ix.git))
+      .catch(() => setFrozenFrom(null))
+  }, [])
+  if (STATIC_DEMO) {
+    return (
+      <p className="pathnote frozen" data-testid="answer-path" data-path="frozen">
+        {en ? `Frozen replay of an earlier real run (older version ${frozenFrom || '…'}) · not generated now` : `冻结回放（旧版 ${frozenFrom || '…'} 的真实回答）· 非现场生成`}
+      </p>
+    )
+  }
+  if (!g) return null
   const text: Record<string, [string, string]> = {
-    saig: ['SAIG 理解问题并写出回答 · 每句已核对出处', 'Read and answered by SAIG · every sentence checked against its sources'],
+    saig: a.status === 'unknown'
+      ? [`大模型${g.model ? `（${g.model}）` : ''}读题后判定资料不足 · 说明句已核对不含新史实`, `The model${g.model ? ` (${g.model})` : ''} found no reliable record · its note was checked to add no new facts`]
+      : a.status === 'clarify'
+        ? [`大模型${g.model ? `（${g.model}）` : ''}读题后请你确认是哪一栋`, `The model${g.model ? ` (${g.model})` : ''} asks which building you mean`]
+        : [`大模型${g.model ? `（${g.model}）` : ''}理解问题并写出回答 · 每句已核对出处`, `Read and answered by the model${g.model ? ` (${g.model})` : ''} · every sentence checked against its sources`],
     saig_nlu_template: ['SAIG 理解问题 · 措辞为审定原句', 'Question read by SAIG · reviewed wording'],
     rule_fallback: ['模型暂不可用 · 已用规则检索回答', 'Model unavailable · answered by rule retrieval'],
     rule: ['规则检索 · 审定原句', 'Rule retrieval · reviewed wording'],

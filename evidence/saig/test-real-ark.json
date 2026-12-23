@@ -1,0 +1,34 @@
+{
+ "provider": "ark",
+ "model": "doubao-seed-2-1-pro-260628",
+ "tests": [
+  {
+   "name": "test_R01_probe_reply",
+   "result": "passed"
+  },
+  {
+   "name": "test_R02_question_understanding",
+   "result": "passed"
+  },
+  {
+   "name": "test_R03_direct_answer_through_saig",
+   "result": "passed"
+  },
+  {
+   "name": "test_R04_refusal_stays_a_refusal",
+   "result": "passed"
+  },
+  {
+   "name": "test_R05_bad_key_is_auth_and_not_retried",
+   "result": "passed"
+  }
+ ],
+ "gateway_calls": 7,
+ "calls_per_test_logged": [
+  1,
+  1,
+  2,
+  2
+ ],
+ "exit": 0
+}

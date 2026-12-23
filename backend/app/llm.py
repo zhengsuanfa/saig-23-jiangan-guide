@@ -36,6 +36,7 @@ class LLMConfig:
     base_url: str
     model: str
     has_key: bool
+    provider: str = "saig"           # LLM_PROVIDER: saig (SAIG gateway) | ark (Volcengine Ark, 火山方舟)
     timeout_s: float = 20.0          # SAIG_TIMEOUT_S: per HTTP attempt
     budget_s: float = 40.0           # SAIG_BUDGET_S: whole call incl. retries
     max_retries: int = 2             # SAIG_MAX_RETRIES: extra attempts for 429 / 5xx / timeout / network
@@ -55,22 +56,44 @@ class LLMConfig:
         return "configured"
 
 
+# Both providers speak OpenAI-compatible chat completions; only the address, the key's variable and the model differ.
+PROVIDERS = {
+    "saig": {"name": "SAIG 网关", "name_en": "SAIG gateway", "env": ["SAIG_BASE_URL", "SAIG_API_KEY", "SAIG_MODEL"]},
+    "ark": {"name": "火山方舟", "name_en": "Volcengine Ark", "env": ["VOLC_ARK_API_KEY", "VOLC_ARK_MODEL", "VOLC_ARK_BASE_URL"]},
+}
+ARK_BASE_URL = "https://ark.cn-beijing.volces.com/api/v3"
+ARK_MODEL = "doubao-seed-2-1-pro-260628"
+
+
+def _provider() -> str:
+    p = os.environ.get("LLM_PROVIDER", "saig").strip().lower() or "saig"
+    return p if p in PROVIDERS else "saig"
+
+
 def _key() -> str:
-    return os.environ.get("SAIG_API_KEY", "").strip()
+    return os.environ.get("VOLC_ARK_API_KEY" if _provider() == "ark" else "SAIG_API_KEY", "").strip()
 
 
 def load_config() -> LLMConfig:
     get_settings()  # loads .env into the environment
     env = os.environ.get("APP_ENV", "development")
+    provider = _provider()
     disabled = None
     if env == "test" and os.environ.get("SAIG_IN_TESTS") != "1":
         disabled = "test environment: paid gateway disabled (set SAIG_IN_TESTS=1 only in scripts/test-real.sh)"
     if os.environ.get("SAIG_DISABLED") == "1":
         disabled = "SAIG_DISABLED=1"
+    if provider == "ark":
+        base_url = (os.environ.get("VOLC_ARK_BASE_URL", "").strip() or ARK_BASE_URL).rstrip("/")
+        model = os.environ.get("VOLC_ARK_MODEL", "").strip() or ARK_MODEL
+    else:
+        base_url = os.environ.get("SAIG_BASE_URL", "").strip().rstrip("/")
+        model = os.environ.get("SAIG_MODEL", "").strip()
     return LLMConfig(
-        base_url=os.environ.get("SAIG_BASE_URL", "").strip().rstrip("/"),
-        model=os.environ.get("SAIG_MODEL", "").strip(),
+        base_url=base_url,
+        model=model,
         has_key=bool(_key()),
+        provider=provider,
         timeout_s=float(os.environ.get("SAIG_TIMEOUT_S", "20")),
         budget_s=float(os.environ.get("SAIG_BUDGET_S", "40")),
         max_retries=max(0, min(4, int(os.environ.get("SAIG_MAX_RETRIES", "2")))),
@@ -163,8 +186,9 @@ def _now() -> str:
 def status() -> dict:
     """What /ready and the judge page show. real = the last call worked; upstream_error = the last call failed."""
     cfg = load_config()
-    out = {"provider": "SAIG gateway (OpenAI-compatible chat completions)", "model": cfg.model or None,
-           "env": ["SAIG_BASE_URL", "SAIG_API_KEY", "SAIG_MODEL"], "json_mode": cfg.json_mode,
+    prov = PROVIDERS[cfg.provider]
+    out = {"provider": f"{prov['name_en']} (OpenAI-compatible chat completions)", "providerId": cfg.provider,
+           "providerName": prov["name"], "model": cfg.model or None, "env": ["LLM_PROVIDER"] + prov["env"], "json_mode": cfg.json_mode,
            "limits": {"timeout_s": cfg.timeout_s, "max_retries": cfg.max_retries, "max_concurrency": cfg.max_concurrency,
                       "rate_per_min": cfg.rate_per_min, "max_repairs": cfg.max_repairs},
            "calls_since_start": HEALTH.calls, "failures_since_start": HEALTH.failures,
@@ -249,12 +273,14 @@ def chat(messages: List[dict], *, system: Optional[str] = None, purpose: str = "
     """deadline: time.monotonic() value by which the whole call (retries included) must end."""
     cfg = load_config()
     if cfg.state == "not_configured":
-        raise LLMError("not_configured", "SAIG gateway not configured")
+        raise LLMError("not_configured", f"{PROVIDERS[cfg.provider]['name_en']} not configured")
     if cfg.state == "disabled":
         raise LLMError("disabled", cfg.disabled_reason or "disabled")
     rid = request_id or f"req_{uuid.uuid4().hex[:16]}"
     msgs = ([{"role": "system", "content": system}] if system else []) + messages
     payload: Dict[str, Any] = {"model": cfg.model, "messages": msgs, "temperature": cfg.temperature, "max_tokens": max_tokens}
+    if cfg.provider == "ark":
+        payload["thinking"] = {"type": "disabled"}   # Doubao seed models think by default: slower, and not needed here
     if json_mode and cfg.json_mode == "json_object":
         payload["response_format"] = {"type": "json_object"}
     prompt_text = json.dumps(msgs, ensure_ascii=False)

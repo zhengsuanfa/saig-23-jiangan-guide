@@ -70,6 +70,7 @@ def main():
     wrong_refusal = false_answer = 0
     paths = Counter()
     llm_calls = 0
+    models: set = set()
     only_source = 0       # every check passed except "cites the source named in the key" (reported apart, not counted as pass)
     for it in frozen["items"]:
         k = keys[it["id"]]
@@ -77,6 +78,8 @@ def main():
         r = it["response"] or {}
         paths[(r.get("generation") or {}).get("path", "rule" if r else "error")] += 1
         llm_calls += int((r.get("generation") or {}).get("llmCalls") or 0)
+        if (r.get("generation") or {}).get("model") and (r.get("generation") or {}).get("llmCalls"):
+            models.add(r["generation"]["model"])
         failed = [c for c in checks if c["ok"] is False]
         if verdict == "fail" and failed and all("source named in the key" in c["detail"] for c in failed):
             only_source += 1
@@ -102,7 +105,7 @@ def main():
           "题目由未接触实现的子代理依据公开来源编写（见 tests/blind/README.md）。先由 `scripts/run_blind.py` 只发送问题并冻结真实回答，",
           "再由 `scripts/score_blind.py` 独立读取答案表评分。自动判定只看客观项；需要判断的标“待人工”。**这不是老师打分，也不预示现场成绩。**", "",
           f"- 冻结时间：{frozen['frozenAt']} · 环境：{frozen['env']} · 知识库：{frozen['knowledge'].get('version')} · 模式：{frozen['mode']} · 请求路径：{frozen.get('engine', 'auto')}",
-          f"- 实际回答路径：" + " · ".join(f"{k} {v}" for k, v in sorted(paths.items())) + f" · 本次 SAIG 网关调用 {llm_calls} 次",
+          f"- 实际回答路径：" + " · ".join(f"{k} {v}" for k, v in sorted(paths.items())) + f" · 本次大模型调用 {llm_calls} 次" + (f"（{'、'.join(sorted(models))}）" if models else ""),
           f"- 结果：通过 {tot['pass']} · 失败 {tot['fail']} · 待人工 {tot['needs_review']} · 阻塞 {tot['blocked']}",
           f"- 错误拒答（应答却拒答）：{wrong_refusal} · 越界作答（应拒答/澄清却直接作答）：{false_answer}",
           f"- 其中“只因未引用答案表指定的那一篇来源”而失败：{only_source} 题（仍计为失败，单列供人工复核）",

@@ -49,12 +49,20 @@ NLU_SYSTEM = """你是“江岸听街”老建筑导览的问题解析器。你�
 - rewritten：把问题改写成一句意思完整的中文问句（指代换成楼名），不得加入问题里没有的信息。
 只输出 JSON 对象：{{"building_ids": [], "ambiguous": false, "other_site": "", "clarify": "", "rewritten": ""}}"""
 
+# the wording of a refusal's second sentence, in the answer's own language (a Chinese example is copied into English answers)
+NO_RECORD = {"zh": "本导览收录的资料里没有<问题所问的内容>的记载，不作推测。",
+             "en": "The sources collected in this guide do not record <what was asked>, and it does not speculate."}
+OUT_OF_SCOPE = {"zh": "本导览只收录江岸区 10 栋老建筑，没有<照问题原话写出所问的内容，如某地有几处某物>的资料。",
+                "en": "This guide only covers ten old buildings in Jiang'an District and has nothing on <what was asked, in the question's own words, e.g. how many of something a city has>."}
+DISAGREE = {"zh": "本导览收录的资料对<问题所问的内容>说法不一，无法确定。",
+            "en": "The sources collected in this guide disagree on <what was asked>, so it cannot be settled."}
+
 ANSWER_SYSTEM = """你是“江岸听街”老建筑导览的讲解员，回答站在老房子前的游客。你只能依据下面列出的“事实”回答。每条事实都摘自公开的地方志、文物保护公告、政府或媒体资料，已经人工核验；事实以外的任何内容，你都当作不知道。
 
 先判断这些事实能不能回答游客的问题，再写回答：
 1. 能回答：status 为 "direct"。只挑回答这个问题真正需要的事实（通常 1–3 条），不要把无关的事实搬上来。问的是几栋楼的比较，就分别给出各楼的记载。
 2. 问题带着错误前提（年份、层数、级别、地址、人物等说错了），而事实能说明实际情况：status 仍为 "direct"。第一句用一句话指出这个说法与资料记载不符（这一句 fact_ids 为空，不得含任何数字或史实），后面的句子给出资料记载。问题里的说法与资料一致时，可以先用一句简短的话确认（fact_ids 为空）。
-3. 不能回答：事实里没有这项内容；或问题要求猜测、编故事、讲传说或灵异、谈人物私生活、给出精确到日或时分的细节；或几条事实对所问内容说法不一、无法判断哪个对。这时 status 为 "unknown"。第一句必须是“{refusal}”；第二句用问题里的原词说明现有资料没有记载什么，例如“现有公开资料没有记载<问题所问的内容>，本导览不作推测。”（fact_ids 为空，不得含任何年份、数字、人名、地名或史实）。如果有与问题直接相关、带出处的事实（例如说法不一的几条记载），可以再补充 1–3 句，并列出 fact_ids。
+3. 不能回答：事实里没有这项内容；或问题要求猜测、编故事、讲传说或灵异、谈人物私生活、给出精确到日或时分的细节；或几条事实对所问内容说法不一、无法判断哪个对。这时 status 为 "unknown"。第一句必须是“{refusal}”；第二句用问题里的原词说明本导览收录的资料里没有什么，例如“{no_record}”不要写成“公开资料没有记载”：资料也许存在，只是本导览没有收录。如果是几条事实说法不一，它们就是记载，不能说没有记载，第二句改为“{disagree}”，再把各条说法连同出处列出来。如果输入注明问题问的是本导览没有收录的地点或范围，第二句改为说明本导览只收录江岸区 10 栋老建筑、没有所问内容的资料，例如“{out_of_scope}”（第二句 fact_ids 为空，不加引号，不得含任何年份、人名或史实）。如果有与问题直接相关、带出处的事实（例如说法不一的几条记载），可以再补充 1–3 句，并列出 fact_ids。
 写作规则：
 - 有 fact_ids 的句子只能复述所引事实已有的内容：不得增加任何新的年份、数字、人名、机构、地名、评价或推测，不用“据说、可能、也许、大概”这类说法；引号里的原文必须一字不差；尽量沿用事实的原话。
 - 有 fact_ids 的句子要写出楼名，并保留出处说法（如“据……记载”“……报道称”）。
@@ -176,6 +184,14 @@ def _names_building(kb: KB, text: str, facts: List[Fact], lang: str) -> bool:
     return any(n and norm(n) in t for n in names)
 
 
+def _wrong_language(kb: KB, text: str, question: str, lang: str) -> Optional[str]:
+    """An English answer may carry Chinese characters only as a name or as the question wrote them."""
+    if lang == "zh":
+        return None
+    known = set(_cjk(question + _all_names(kb)))
+    return "not in English; write the whole sentence in English" if any(c not in known for c in _cjk(text)) else None
+
+
 def check_sentence(kb: KB, text: str, facts: List[Fact], lang: str) -> Optional[str]:
     """None when the sentence is supported by the cited facts, else the reason it is not."""
     if not facts:
@@ -207,7 +223,10 @@ def check_sentence(kb: KB, text: str, facts: List[Fact], lang: str) -> Optional[
             if covered / len(bigrams) < 0.8:
                 return f"too little of the wording comes from the cited facts ({covered}/{len(bigrams)})"
     else:
-        sup_stems = {_stem(w) for w in _words(support)}
+        if len(_cjk(text)) > len(_words(text)):
+            return "not in English; write the whole sentence in English"
+        # the cited sources' own English names are supported wording too (numbers above still come from the evidence only)
+        sup_stems = {_stem(w) for w in _words(support + " " + " ".join(_support_names(kb, f) for f in facts))}
         novel = []
         for i, w in enumerate(_words(text)):
             s = _stem(w)
@@ -226,7 +245,8 @@ def _keeps_content(kb: KB, fact: Fact, texts: List[str], lang: str) -> bool:
     (Chinese: the characters of its value; English: the content words of its reviewed statement, leaving out
     the names of the source and the building). A sentence that cites a fact but drops its content does not cover it."""
     joined = " ".join(texts)
-    if not numbers_in(fact.value) <= numbers_in(joined):
+    # a number the reviewed statement itself leaves out (a document number, say) is not asked of the rewording either
+    if not numbers_in(fact.value) & numbers_in(fact.statement_zh if lang == "zh" else fact.statement_en) <= numbers_in(joined):
         return False
     if lang == "zh":
         core = [c for c in _cjk(fact.value) if c not in ZH_FUNCTION]
@@ -273,13 +293,14 @@ ZH_NUMERAL = re.compile(r"[〇零一二三四五六七八九十百千两]+[年�
 # the vocabulary of talking about sources (not about history): what a refusal, correction or question is made of
 META_ZH = set("暂无确切资料现有公开已收录记载来源出处依据可靠可查找到提及说明本导览不作推测猜测编造虚构无法确定判断说法与不符符合"
               "一致相符同相关信息内容细节问题方面关于没有未尚能可以请您你换问了解查询提供以下包括确认目前回答具体记录文献史料档案准确"
-              "属实正确错误误哪栋座楼名字告诉只覆盖范围之内外地点建筑处想知道选择其中些清楚讲述涉及给出明确肯定说法情况")
+              "属实正确错误误哪栋座楼名字告诉只覆盖范围之内外地点建筑处想知道选择其中些清楚讲述涉及给出明确肯定说法情况"
+              "江岸区老十里")
 META_EN = set("""reliable information currently available public collected record recorded records mention mentions mentioned detail details
 guide speculate speculation guess invent answer answers question questions known document documented documents confirm confirmed
 cover covers covered include includes included only claim claims statement match matches consistent correct incorrect premise
 say says anything something sure certain material materials list lists none nothing cannot unable does do did specific exact precise
-particular we you your please name tell ask mean choose pick among ten one which reliably settle settled disagree differ give gives
-evidence sourced here our this that sources source building buildings site sites""".split())
+particular we you your please name tell ask mean choose pick among ten one which reliably settle settled disagree differ give gives yes
+evidence sourced here our this that sources source building buildings site sites jiang'an district old historic""".split())
 
 
 def _all_names(kb: KB) -> str:
@@ -290,12 +311,26 @@ def _all_names(kb: KB) -> str:
     return " ".join(parts)
 
 
+# "Public records do not record X" is a claim about every source in the world; this guide can only say what the sources it
+# collected do not record.
+OVERCLAIM_ZH = re.compile(r"(现有|已有|目前的?)?(公开)?(资料|史料|文献|记录|记载)(中|里|上)?(都|均|并|也)?(没有|未|无)(记载|记录|提及|提到|说明)")
+SCOPED_ZH = re.compile(r"收录|本导览(的|所用)?资料|已收集")
+OVERCLAIM_EN = re.compile(r"\b(existing|available|public|historical)\b[\w\s]{0,20}\b(records?|sources?|documents?)\b[\w\s]{0,12}\b(do not|don't|does not|doesn't|never|fail to)\b", re.I)
+SCOPED_EN = re.compile(r"\b(collected|gathered|in this guide|this guide's|(sources|records|materials) (here|used here))\b", re.I)
+
+NO_RECORD_ZH = re.compile(r"(没有|未|无)[^，。；]{0,60}(记载|记录|提及|提到|说明|资料)")
+NO_RECORD_EN = re.compile(r"\b(do not|don't|does not|doesn't)\s+(record|mention|say|state|give|document)|\bnothing on\b|\bno records?\b", re.I)
+
+
 def check_note(kb: KB, text: str, question: str, lang: str) -> Optional[str]:
     """None when a sentence that cites no fact says nothing about history (a refusal, a correction, a confirmation or a
     clarifying question built from the question's own words and the guide's building names), else why it may not stand."""
     t = text.strip()
     if not t:
         return "empty"
+    wrong = _wrong_language(kb, t, question, lang)
+    if wrong:
+        return wrong
     if len(t) > (90 if lang == "zh" else 260):
         return "too long for a sentence that cites no source"
     extra = numbers_in(t) - numbers_in(question) - {len(kb.buildings)}
@@ -311,6 +346,8 @@ def check_note(kb: KB, text: str, question: str, lang: str) -> Optional[str]:
         return f"speculative wording: {hm.group(0)}"
     if not (NOTE_MARK_ZH if lang == "zh" else NOTE_MARK_EN).search(t):
         return "states something without citing a fact; cite fact_ids or only refuse / correct / ask"
+    if (OVERCLAIM_ZH if lang == "zh" else OVERCLAIM_EN).search(t) and not (SCOPED_ZH if lang == "zh" else SCOPED_EN).search(t):
+        return "says no public source records it; say only what this guide's collected sources do not record"
     names = _all_names(kb)
     if lang == "zh":
         allowed = set(_cjk(question + names)) | META_ZH | ZH_FUNCTION
@@ -333,13 +370,27 @@ def check_note(kb: KB, text: str, question: str, lang: str) -> Optional[str]:
 
 
 def _premise_check(kb: KB, note: str, question: str, cited: List[Fact], lang: str) -> Optional[str]:
-    """A confirmation or correction of a number in the question must agree with the cited evidence."""
+    """A confirmation ("是的 / Yes, …") may only repeat what the cited facts say, never the question's own wording; a
+    confirmation or correction of a number in the question must agree with the cited evidence."""
+    deny = (DENY_ZH if lang == "zh" else DENY_EN).search(note)
+    confirm = (CONFIRM_ZH if lang == "zh" else CONFIRM_EN).search(note)
+    if confirm and not deny:
+        if not cited:
+            return "confirms something without citing a fact"
+        sup = _support_text(kb, cited)
+        if lang == "zh":
+            have = set(_cjk(sup)) | META_ZH | ZH_FUNCTION
+            novel = list(dict.fromkeys(c for c in _cjk(note) if c not in have))
+        else:
+            have = {_stem(w) for w in _words(sup)}
+            novel = [w for w in _words(note) if _stem(w) not in have and w.lower() not in EN_STOP and _stem(w) not in EN_STOP
+                     and w.lower() not in META_EN and _stem(w) not in META_EN]
+        if novel:
+            return f"confirms what the cited facts do not say: {''.join(novel)[:12] if lang == 'zh' else ', '.join(novel[:4])}"
     asked = numbers_in(question)
     if not asked or not cited:
         return None
     have = numbers_in(_support_text(kb, cited))
-    deny = (DENY_ZH if lang == "zh" else DENY_EN).search(note)
-    confirm = (CONFIRM_ZH if lang == "zh" else CONFIRM_EN).search(note)
     if confirm and not deny and not asked <= have:
         return "confirms a number the cited sources do not give"
     if deny and asked <= have:
@@ -430,6 +481,12 @@ def _check(kb: KB, raw: dict, question: str, lang: str, candidates: Optional[Lis
         missing = sorted({o for x in s["fact_ids"] for o in dis.get(x, []) if o not in cited_ok})
         if missing:
             s["problem"] = f"cites one of several sources that disagree; also cite {', '.join(missing)} or refuse"
+    # sources that disagree are records: a refusal that shows them may not say there is none
+    cited_ok = {x for s in sentences if not s["problem"] for x in s["fact_ids"]}
+    if status == "unknown" and any(o in cited_ok for x in cited_ok for o in dis.get(x, [])):
+        for s in sentences:
+            if not s["problem"] and not s["fact_ids"] and not s.get("refusal") and (NO_RECORD_ZH if lang == "zh" else NO_RECORD_EN).search(s["text"]):
+                s["problem"] = "says there is no record, but the cited sources do record it and disagree; say that they disagree"
     problems = [f"第{i}句“{s['text'][:40]}”：{s['problem']}" for i, s in enumerate(sentences, 1) if s["problem"]]
     return _Checked(status, sentences, problems)
 
@@ -464,7 +521,7 @@ def _facts_block(kb: KB, facts: List[Fact], lang: str) -> str:
 def write_answer(kb: KB, question: str, rewritten: str, lang: str, facts: List[Fact], note: str, history: List[dict],
                  request_id: str, conversation_id: Optional[str], deadline: Optional[float]) -> Tuple[_Checked, dict, List[llm.ChatResult]]:
     """The model's answer, checked sentence by sentence (one repair round for the sentences that fail)."""
-    system = ANSWER_SYSTEM.format(refusal=REFUSAL[lang], lang_name="中文" if lang == "zh" else "英文（English）")
+    system = ANSWER_SYSTEM.format(refusal=REFUSAL[lang], no_record=NO_RECORD[lang], out_of_scope=OUT_OF_SCOPE[lang], disagree=DISAGREE[lang], lang_name="中文" if lang == "zh" else "英文（English）")
     parts = [f"游客的问题：{question}"]
     if rewritten and rewritten != question:
         parts.append(f"（理解为：{rewritten}）")
@@ -482,7 +539,7 @@ def write_answer(kb: KB, question: str, rewritten: str, lang: str, facts: List[F
     if checked.problems and (deadline is None or deadline - time.monotonic() > 6):
         feedback = ("下面这些句子没有通过出处核对：\n" + "\n".join(checked.problems) +
                     "\n有 fact_ids 的句子请沿用所引事实的原话，并写出楼名和出处；不带 fact_ids 的句子只能拒答、指出说法与资料不符或确认，"
-                    "只用问题里的原词和“现有资料没有记载……，本导览不作推测”这类说法，不能含任何数字、引号、人名或史实。"
+                    f"只用问题里的原词和“{NO_RECORD[lang]}”“{DISAGREE[lang]}”或“{OUT_OF_SCOPE[lang]}”这类说法，不能含任何年份、引号、人名或史实。"
                     "改不好的句子直接删掉。请输出修改后的完整 JSON。")
         try:
             raw2, calls2 = llm.chat_json(msgs + [{"role": "assistant", "content": calls[-1].text[:3000]}, {"role": "user", "content": feedback}],
@@ -595,7 +652,7 @@ def answer_question(kb: KB, *, question: str, lang: str, request_building: Optio
     if single and base and single != base:
         reset = True
     facts = [f for b in buildings for f in kb.facts_by_building.get(b, [])]
-    note = f"（本导览没有收录“{other}”，没有关于它的事实。）" if other and not buildings else ""
+    note = f"（问题问的是本导览没有收录的地点或范围：{other}。本导览只收录江岸区 10 栋老建筑，没有关于它的事实。）" if other and not buildings else ""
     retrieval.update(building_id=single, building_source=source, buildings=buildings, out_of_scope=(other or None) if not buildings else None,
                      candidate_fact_ids=[f.id for f in facts], context_reset=reset)
     try:

@@ -16,9 +16,9 @@ from .textnorm import numbers_in
 
 T = {
     "unknown": {"zh": "暂无确切资料。", "en": "No reliable information is currently available."},
-    "unknown_attr": {"zh": "现有公开资料未记载{name}的{label}。", "en": "The public sources collected here do not record {label} for {name}."},
-    "unknown_generic": {"zh": "现有公开资料没有记载这一细节，本导览不作推测。", "en": "The public sources collected here do not record this detail, and this guide does not speculate."},
-    "unknown_topic": {"zh": "现有公开资料未记载{topic}，本导览不作推测。", "en": "The public sources collected here do not record {topic}, and this guide does not speculate."},
+    "unknown_attr": {"zh": "本导览收录的公开资料里没有{name}{label}的记载。", "en": "The public sources collected here do not record {label} for {name}."},
+    "unknown_generic": {"zh": "本导览收录的公开资料里没有这一细节的记载，不作推测。", "en": "The public sources collected here do not record this detail, and this guide does not speculate."},
+    "unknown_topic": {"zh": "本导览收录的公开资料里没有{topic}的记载，不作推测。", "en": "The public sources collected here do not record {topic}, and this guide does not speculate."},
     "unknown_no_attr": {"zh": "这个问题在已收录的资料里找不到可靠依据，本导览不作推测。", "en": "Nothing in the collected sources answers this reliably, and this guide does not speculate."},
     "superlative": {"zh": "现有资料没有作出“{word}”这样的判断。", "en": "The sources make no claim about being the “{word}”."},
     "superlative_note": {"zh": "现有资料没有作出“{word}”这样的判断；资料原文记载如下：", "en": "The sources make no claim that it is the “{word}”; here is what they do record:"},

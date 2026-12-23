@@ -42,7 +42,7 @@ LEXICON: Dict[str, Tuple[List[str], List[str]]] = {
     "style": (["风格", "样式", "建筑风格", "外观", "立面", "什么式", "哪种建筑", "什么建筑形式", "哥特", "罗马式", "巴洛克", "古典主义", "新古典"],
               ["style", "architectural style", "look like", "facade", "façade", "gothic", "romanesque", "baroque", "neoclassical",
                "neo-classical", "classical", "kind of architecture", "type of architecture"]),
-    "builder": (["营造厂", "承建", "施工方", "哪家施工", "谁施工", "谁建", "谁造", "建造者", "谁盖", "业主", "主人", "谁修建", "由谁", "谁出资", "谁的房子", "谁投资", "谁建造", "大巴公是谁", "小巴公是谁"],
+    "builder": (["营造厂", "承建", "施工方", "哪家施工", "谁施工", "谁建", "谁造", "建造者", "谁盖", "业主", "主人", "谁修建", "由谁", "谁出资", "谁的房子", "谁投资", "谁建造"],
                 ["who built", "built by", "who constructed", "constructed by", "owner", "whose", "who owned", "who had it built", "had it built", "builder", "commissioned",
                  "contractor", "construction firm", "construction company", "building firm"]),
     "architect": (["设计", "设计师", "建筑师", "谁设计", "设计洋行", "出自谁手"], ["architect", "architects", "designed", "designer", "design",
@@ -65,7 +65,7 @@ LEXICON: Dict[str, Tuple[List[str], List[str]]] = {
                         ["world heritage", "tentative list", "historic building", "outstanding historic", "heritage titles", "titles"]),
     "shape": (["形状", "三角", "尖顶", "缠头尖", "塔楼", "尖阁", "屋顶", "平面"], ["shape", "triangular", "tower", "spire", "roof", "plan"]),
     "layout": (["几套", "套公寓", "房间", "多少间", "商铺", "布局", "户型", "多少户"], ["apartments", "rooms", "layout", "units", "shops", "flats"]),
-    "two_parts": (["大巴公", "小巴公", "两座", "连体", "两部分"], ["big bagong", "little bagong", "two parts", "two blocks", "two buildings"]),
+    "two_parts": (["两座", "连体", "两部分", "两栋", "哪两"], ["two parts", "two blocks", "two buildings"]),
     "bricks": (["多少块砖", "几块砖", "多少砖", "砖的数量", "多少万块"], ["how many bricks", "number of bricks"]),
     "wall_thickness": (["多厚", "厚度", "墙厚"], ["thick", "thickness"]),
     "renovation": (["修缮", "修复", "维修", "改造", "翻修", "整修"], ["renovation", "renovated", "restoration", "restored", "repair", "repaired", "refurbished"]),
@@ -294,7 +294,7 @@ ALL_CUES = None
 
 def _mask_names(kb: KB, qn: str, mentions: List[dict]) -> Tuple[str, str]:
     """Remove the matched building names from the question text, except names that are themselves attribute cues
-    (e.g. 大巴公/小巴公 also ask about the two parts)."""
+    (an alias that is also an attribute cue keeps asking for that attribute)."""
     global ALL_CUES
     if ALL_CUES is None:
         ALL_CUES = {norm(c).replace(" ", "") for zh, en in LEXICON.values() for c in zh + en}

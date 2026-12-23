@@ -179,6 +179,8 @@ export interface Narration {
   language: 'zh' | 'en'
   segments: NarrationSeg[]
   citations: Citation[]
+  // who wrote the script: the language model from the reviewed facts (each sentence checked), or the prewritten one
+  generation?: { source: 'model' | 'prewritten'; model?: string; provider?: string; reason?: string; cached?: boolean }
 }
 export interface AudioMeta {
   audioId: string
@@ -210,14 +212,15 @@ export interface Transcript {
 export const api = {
   buildings: (q?: string) => request<{ items: BuildingSummary[]; outOfScope?: string | null }>('/api/v1/buildings' + (q ? `?q=${encodeURIComponent(q)}` : '')),
   building: (id: string) => request<BuildingSummary & { facts: unknown[] }>(`/api/v1/buildings/${encodeURIComponent(id)}`),
-  narration: (id: string, lang: string) => request<Narration>(`/api/v1/narrations?building_id=${encodeURIComponent(id)}&lang=${lang}`),
+  // the first request for a building and language may wait for the model to write the script (server budget 40 s)
+  narration: (id: string, lang: string) => request<Narration>(`/api/v1/narrations?building_id=${encodeURIComponent(id)}&lang=${lang}`, { timeoutMs: 60000 }),
   source: (id: string) => request<Record<string, unknown>>(`/api/v1/sources/${encodeURIComponent(id)}`),
   ask: (body: Record<string, unknown>, conv: { id: string; token: string } | null, signal?: AbortSignal) =>
     request<Answer>('/api/v1/questions', {
       method: 'POST',
       body: { ...body, conversation_id: conv?.id },
       headers: { 'Idempotency-Key': crypto.randomUUID(), ...(conv ? { 'X-Conversation-Token': conv.token } : {}) },
-      timeoutMs: 35000,   // the SAIG path has a 24 s server-side budget before it falls back to the rule path
+      timeoutMs: 45000,   // the model path has a 30 s server-side budget before it falls back to the rule path
       retries: 1,
       signal,
     }),

@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import sqlite3
+import threading
 import time
 from pathlib import Path
 from typing import Optional
@@ -47,16 +48,68 @@ def building_detail(kb: kbmod.KB, bid: str) -> dict:
     return out
 
 
-def narration(conn: sqlite3.Connection, bid: str, lang: str) -> dict:
+_NARR_LOCKS: dict = {}
+_NARR_LOCKS_GUARD = threading.Lock()
+NARRATION_BUDGET_S = 40.0
+
+
+def _narr_lock(key) -> threading.Lock:
+    with _NARR_LOCKS_GUARD:
+        return _NARR_LOCKS.setdefault(key, threading.Lock())
+
+
+def _model_script(conn: sqlite3.Connection, kb, bid: str, lang: str) -> tuple:
+    """(rows [{kind, text, fact_ids}] or None, generation info). The script the language model wrote from this building's
+    reviewed facts, cached per building, language, knowledge-base version and model; None when the model is not
+    configured, fails or leaves too few sentences that pass the evidence checks (the caller then uses the prewritten
+    script and says so)."""
+    from . import llm, narration_gen
+    st = llm.status()
+    if st["state"] not in ("real", "configured_unchecked", "upstream_error"):
+        return None, {"source": "prewritten", "reason": f"model {st['state']}"}
+    model = st["model"] or ""
+    key = (bid, lang, kb.version, model)
+    with _narr_lock(key):
+        row = conn.execute("SELECT * FROM narration_cache WHERE building_id=? AND lang=? AND kb_version=? AND model=?", key).fetchone()
+        if row:
+            info = json.loads(row["info_json"])
+            info.update(source="model", cached=True)
+            return json.loads(row["segments_json"]), info
+        t0 = time.monotonic()
+        try:
+            sents, ginfo, calls = narration_gen.generate(kb, bid, lang, deadline=t0 + NARRATION_BUDGET_S)
+        except llm.LLMError as e:
+            return None, {"source": "prewritten", "reason": f"model call failed: {e.category}", "model": model}
+        base = {"model": model, "provider": st.get("providerName"), "calls": len(calls),
+                "latencyMs": int((time.monotonic() - t0) * 1000), "repaired": ginfo.get("repaired"),
+                "dropped": ginfo.get("dropped", [])}
+        if not sents:
+            return None, dict(base, source="prewritten", reason=f"only {ginfo.get('kept', 0)} sentences passed the evidence checks")
+        rows = [{"kind": "fact", "text": s["text"], "fact_ids": s["fact_ids"]} for s in sents]
+        conn.execute("INSERT OR REPLACE INTO narration_cache (building_id, lang, kb_version, model, provider, created_at, segments_json, info_json) "
+                     "VALUES (?,?,?,?,?,?,?,?)", (bid, lang, kb.version, model, st.get("providerId") or "", now_iso(),
+                                                  json.dumps(rows, ensure_ascii=False), json.dumps(base, ensure_ascii=False)))
+        conn.commit()
+        return rows, dict(base, source="model", cached=False)
+
+
+def narration(conn: sqlite3.Connection, bid: str, lang: str, use_model: bool = True) -> dict:
     kb = kbmod.load(conn)
     if bid not in kb.buildings:
         raise ApiError(404, "NOT_FOUND", "建筑不存在 / building not found")
-    rows = conn.execute("SELECT * FROM narration_segment WHERE building_id=? AND lang=? ORDER BY seq", (bid, lang)).fetchall()
+    pre = [{"kind": r["kind"], "text": r["text"], "fact_ids": [r["fact_id"]] if r["fact_id"] else []}
+           for r in conn.execute("SELECT * FROM narration_segment WHERE building_id=? AND lang=? ORDER BY seq", (bid, lang)).fetchall()]
+    rows, gen = (_model_script(conn, kb, bid, lang) if use_model else (None, {"source": "prewritten", "reason": "not requested"}))
+    if rows:
+        # the guide's opening and closing lines carry no historical claim; the middle is the model's checked sentences
+        rows = [pre[0]] + rows + [pre[-1]] if pre and pre[0]["kind"] == "guide" and pre[-1]["kind"] == "guide" else rows
+    else:
+        rows = pre
     citations, marker_of, segs = [], {}, []
-    for r in rows:
+    for seq, r in enumerate(rows):
         markers = []
-        if r["fact_id"]:
-            f = kb.facts[r["fact_id"]]
+        for fid in r["fact_ids"]:
+            f = kb.facts[fid]
             for eid in f.evidence_ids:
                 if eid not in marker_of:
                     marker_of[eid] = len(marker_of) + 1
@@ -65,9 +118,11 @@ def narration(conn: sqlite3.Connection, bid: str, lang: str) -> dict:
                     citations.append({"id": marker_of[eid], "fact_id": f.id, "evidence_id": eid, "source_id": src["id"], "title": src["title"],
                                       "org": src["org"], "platform": src["platform"], "url": src["url"], "published_at": src["published_at"],
                                       "locator": ev["locator"], "excerpt": ev["excerpt"], "verified_at": ev["verified_at"], "verify_ok": ev["verify_ok"]})
-                markers.append(marker_of[eid])
-        segs.append({"seq": r["seq"], "kind": r["kind"], "text": r["text"], "factId": r["fact_id"], "citationIds": markers})
-    return {"buildingId": bid, "language": lang, "segments": segs, "citations": citations, "kbVersion": kb.version}
+                if marker_of[eid] not in markers:
+                    markers.append(marker_of[eid])
+        segs.append({"seq": seq, "kind": r["kind"], "text": r["text"], "factId": r["fact_ids"][0] if r["fact_ids"] else None,
+                     "factIds": r["fact_ids"], "citationIds": markers})
+    return {"buildingId": bid, "language": lang, "segments": segs, "citations": citations, "kbVersion": kb.version, "generation": gen}
 
 
 def _cache_key(engine: str, voice: str, texts) -> str:

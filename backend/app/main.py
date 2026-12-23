@@ -340,8 +340,12 @@ def ready(conn=Depends(get_conn)):
     checks["worker"] = {"state": "alive" if alive else "not_running", "heartbeat": hb}
     saig = llm.status()
     if saig["state"] in ("real", "configured_unchecked", "upstream_error"):
-        checks["generation"] = {"state": "saig", "detail": "默认走 SAIG 路径：模型理解问题、在已检索事实内组织措辞，逐句核对证据；模型失败时回落规则模板并在回答 generation.path 标明 / "
-                                "SAIG path by default (model reads the question and words the retrieved facts, each sentence checked against evidence); falls back to the rule templates, marked in generation.path"}
+        who = f"{saig['providerName']} {saig['model']}"
+        checks["generation"] = {"state": "model", "provider": saig["providerId"], "model": saig["model"],
+                                "detail": f"默认由大模型（{who}）判断问的是哪栋楼，依据该楼全部已核验事实写出回答（含拒答），服务器逐句核对证据；"
+                                          "模型不可用或没有能通过核对的句子时改用规则路径，并在回答 generation.path 标明 / "
+                                          f"by default the model ({saig['provider'].split(' (')[0]} {saig['model']}) reads the question and writes the answer from "
+                                          "every reviewed fact of the building, each sentence checked against the evidence; otherwise the rule path answers, marked in generation.path"}
     else:
         checks["generation"] = {"state": "template", "detail": "回答由已核验事实的审定陈述句组成，未调用大模型 / answers are composed from reviewed fact statements; no LLM"}
     checks["external"] = {
@@ -545,10 +549,13 @@ OVERVIEW = {
     "deliverables": ["可用的问答页", "出处清单", "现场演示 5 分钟＋5 张关键截图"],
     "rubric": [["导师 20 问答对 ≥17 问", 35], ["每条史实有出处", 30], ["不编造", 20], ["说明完整", 15]],
     "redlines": ["不编造史实、不戏说历史人物"],
-    "scope_done": ["十栋建筑目录、中英讲解（本机 TTS 朗读，可暂停/±15 秒/调速）", "中英文文字与语音问答（本机 Whisper 识别 → 编辑确认 → 问答 → 朗读）",
+    "scope_done": ["十栋建筑目录、中英讲解：讲稿由大模型依据已核验事实写出、服务器逐句核对出处（模型不可用时用预写讲稿并标明）；豆包云端 TTS 朗读（失败回落本机语音），可暂停/±15 秒/调速",
+                   "中英文文字与语音问答（本机 Whisper 识别 → 编辑确认 → 大模型读题并写答、服务器逐句核对 → 朗读）；模型不可用时走规则路径并标明",
                    "逐句引用与出处详情（原文短摘、定位、在线核验时间）", "暂无确切资料拒答、同名消歧、跨楼切换、错误前提纠正、来源冲突拒答",
                    "评委页：盲测批量执行→冻结→独立评分→人工复核→导出 JSON/CSV/打印报告"],
-    "not_done": ["未接入付费大模型或云端 TTS（未获授权，界面显示“未配置”）", "建筑图片为 AI 示意，不是历史照片"],
+    "not_done": ["大模型、云端 TTS 是否真实可用以右侧“当前状态”为准（真实可用 / 已配置未调用 / 上游故障 / 未配置）",
+                 "豆包云端语音识别未开通（同一 Key 返回 403），识别用本机 Whisper",
+                 "线上静态版只回放旧版的冻结回答，不连后端、不调用模型", "建筑图片为 AI 示意，不是历史照片"],
     "script": [
         {"minute": "0:00–1:00", "screen": "01 建筑目录", "action": "从十栋建筑选巴公房子", "path": "/"},
         {"minute": "1:00–2:00", "screen": "02 沉浸讲解播放器", "action": "试听讲解，检查暂停与切换", "path": "/b/bagong"},

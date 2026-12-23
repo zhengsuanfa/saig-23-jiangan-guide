@@ -1,10 +1,10 @@
-"""REAL SAIG gateway checks (R01-R05). Paid calls: skipped unless SAIG_REAL=1, which only scripts/test-real.sh sets.
+"""REAL model service checks (R01-R05), against the provider LLM_PROVIDER selects (SAIG or Ark). Paid calls: skipped unless SAIG_REAL=1, which only scripts/test-real.sh sets.
 Each test records how many gateway calls it made (llm_calls table) so the report can state the exact count."""
 import os
 
 import pytest
 
-pytestmark = pytest.mark.skipif(os.environ.get("SAIG_REAL") != "1", reason="real SAIG checks run only in scripts/test-real.sh")
+pytestmark = pytest.mark.skipif(os.environ.get("SAIG_REAL") != "1", reason="real model checks run only in scripts/test-real.sh")
 
 
 @pytest.fixture()
@@ -15,7 +15,7 @@ def real(monkeypatch, tmp_path):
     from app import kb as kbmod
     config.get_settings.cache_clear()
     if llm.load_config().state != "configured":
-        pytest.skip("SAIG not configured in .env")
+        pytest.skip("model service not configured in .env")
     conn = db.connect()
     db.migrate(conn)
     kbmod.seed(conn)
@@ -64,7 +64,7 @@ def test_R04_refusal_stays_a_refusal(real):
 
 def test_R05_bad_key_is_auth_and_not_retried(real, monkeypatch):
     from app import llm
-    monkeypatch.setenv("SAIG_API_KEY", "invalid-key-for-test")
+    monkeypatch.setenv("VOLC_ARK_API_KEY" if llm.load_config().provider == "ark" else "SAIG_API_KEY", "invalid-key-for-test")
     before = _calls(real)
     with pytest.raises(llm.LLMError) as e:
         llm.chat([{"role": "user", "content": "hi"}], purpose="auth:test-real", max_tokens=5)

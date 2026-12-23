@@ -12,6 +12,7 @@ import json
 import logging
 import signal
 import sys
+import threading
 import time
 from typing import Optional
 
@@ -113,6 +114,26 @@ def process_one(conn, client: Optional[httpx.Client] = None) -> Optional[str]:
         return jobs.fail(conn, job["id"], f"{type(exc).__name__}: {exc}")
 
 
+HEARTBEAT_EVERY_S = 5.0
+
+
+def _beat(conn) -> None:
+    conn.execute("INSERT INTO kb_meta(key, value) VALUES ('worker_heartbeat', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (now_iso(),))
+
+
+def _heartbeat_loop() -> None:
+    """Keep the worker's heartbeat fresh while a long job runs (a model-path eval question can take ~30 s), so /ready
+    does not report a busy worker as not running. Own connection; stops with the worker."""
+    hb = connect()
+    while not _stop:
+        try:
+            _beat(hb)
+        except Exception:
+            log.exception("heartbeat write failed")
+        time.sleep(HEARTBEAT_EVERY_S)
+    hb.close()
+
+
 def main() -> int:
     global _stop
     logging.basicConfig(level=logging.INFO, format="%(asctime)s worker %(levelname)s %(message)s")
@@ -127,12 +148,13 @@ def main() -> int:
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
     last_cleanup = 0.0
+    threading.Thread(target=_heartbeat_loop, name="worker-heartbeat", daemon=True).start()
     while not _stop:
         try:
             n = jobs.recover_stale(conn)
             if n:
                 log.info("re-queued %d stale job(s)", n)
-            conn.execute("INSERT INTO kb_meta(key, value) VALUES ('worker_heartbeat', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (now_iso(),))
+            _beat(conn)
             if time.time() - last_cleanup > 600:
                 with tx(conn):
                     jobs.enqueue(conn, "files.cleanup", {}, max_attempts=1)

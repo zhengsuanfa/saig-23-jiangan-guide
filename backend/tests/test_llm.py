@@ -1,5 +1,5 @@
 """SAIG gateway client and SAIG answer path, against a fake gateway (no paid call; the default suite never sets a real
-transport). L01-L19."""
+transport). L01-L26."""
 import json
 import re
 
@@ -12,6 +12,7 @@ from app import db, llm
 @pytest.fixture()
 def gw(monkeypatch, tmp_path):
     monkeypatch.setenv("SAIG_IN_TESTS", "1")
+    monkeypatch.setenv("LLM_PROVIDER", "saig")
     monkeypatch.setenv("SAIG_BASE_URL", "https://gateway.invalid/v1")
     monkeypatch.setenv("SAIG_API_KEY", "test-key-not-real-0000")
     monkeypatch.setenv("SAIG_MODEL", "fake-model")
@@ -200,11 +201,11 @@ def test_L10_model_writes_the_answer_and_every_sentence_is_cited(gw):
 def test_L11_the_refusal_is_written_by_the_model_and_cannot_smuggle_history(gw):
     install, _ = gw
     install(_router({**NLU0, "building_ids": ["bagong"]}, lambda ids, p: {"status": "unknown", "sentences": [
-        {"text": "暂无确切资料。", "fact_ids": []}, {"text": "现有公开资料没有记载巴公房子闹鬼的事，本导览不作推测。", "fact_ids": []}]}))
+        {"text": "暂无确切资料。", "fact_ids": []}, {"text": "本导览收录的资料里没有巴公房子闹鬼的记载，不作推测。", "fact_ids": []}]}))
     with db.db() as conn:
         out = _qa(conn, "巴公房子半夜闹鬼的故事讲一个？")
     assert out["status"] == "unknown" and out["generation"]["path"] == "saig" and not out["citationIds"]
-    assert out["answer"].startswith("暂无确切资料。") and "闹鬼的事" in out["answer"] and {c["kind"] for c in out["claims"]} == {"note"}
+    assert out["answer"].startswith("暂无确切资料。") and "闹鬼的记载" in out["answer"] and {c["kind"] for c in out["claims"]} == {"note"}
     # a refusal that slips in an unsourced claim keeps only the required refusal sentence
     install(_router({**NLU0, "building_ids": ["bagong"]}, lambda ids, p: {"status": "unknown", "sentences": [
         {"text": "暂无确切资料，不过据说第一块砖是巴公亲手铺的。", "fact_ids": []}]}))
@@ -213,10 +214,10 @@ def test_L11_the_refusal_is_written_by_the_model_and_cannot_smuggle_history(gw):
     assert out["status"] == "unknown" and out["answer"] == "暂无确切资料。" and "据说" in out["generation"]["compose"]["dropped"][0]["reason"]
     # and a refusal without the required first sentence gets it
     install(_router({**NLU0, "building_ids": ["bagong"]}, lambda ids, p: {"status": "unknown", "sentences": [
-        {"text": "现有公开资料没有记载第一块砖是谁铺的，本导览不作推测。", "fact_ids": []}]}))
+        {"text": "本导览收录的资料里没有第一块砖是谁铺的记载，不作推测。", "fact_ids": []}]}))
     with db.db() as conn:
         out = _qa(conn, "巴公房子第一块砖是谁铺的？")
-    assert out["answer"].startswith("暂无确切资料。现有公开资料没有记载")
+    assert out["answer"].startswith("暂无确切资料。本导览收录的资料里没有")
 
 
 def test_L12_gateway_down_falls_back_to_rule_path_and_says_so(gw):
@@ -342,3 +343,133 @@ def test_L19_answer_for_the_current_building_is_written_while_the_question_is_re
         out = _qa(conn, "汇丰银行旧址有几层？", building_id="xintai")
     assert out["generation"]["path"] == "saig" and out["retrieval"]["fact_ids"] == [g.id] and out["generation"]["compose"]["discardedEarlyAnswer"] == "xintai"
     assert out["building"]["id"] == "hsbc" and "written" not in out["generation"]["compose"]
+
+
+def test_L20_a_confirmation_may_only_repeat_the_cited_evidence(gw):
+    install, _ = gw
+    f = _fact("protection_level", "catholic")
+    # the question's own (wrong) level repeated as a "yes": dropped; the sourced sentence stays
+    install(_router({**NLU0, "building_ids": ["catholic"]}, lambda ids, p: _direct(
+        ("Yes, the Catholic church on Shanghai Road is a national heritage site.", []), (f.statement_en, [f.id]))))
+    with db.db() as conn:
+        out = _qa(conn, "Is the Catholic church on Shanghai Road a national heritage site?")
+    assert "national heritage site." not in out["answer"] and f.statement_en in out["answer"]
+    assert "confirms what the cited facts do not say" in out["generation"]["compose"]["dropped"][0]["reason"]
+
+
+def test_L21_narration_is_written_by_the_model_checked_and_cached(gw):
+    install, calls = gw
+    from app import kb as kbmod
+    from app.main_services import narration
+    with db.db() as conn:
+        facts = kbmod.load(conn).facts_by_building["hsbc"]
+    good = [(f.statement_zh, [f.id]) for f in facts[:4]]
+    install(lambda n, p: ok(json.dumps(_direct(*good, ("汇丰银行旧址曾是全城最高的建筑。", [facts[0].id])), ensure_ascii=False)))
+    with db.db() as conn:
+        out = narration(conn, "hsbc", "zh")
+        again = narration(conn, "hsbc", "zh")
+    g = out["generation"]
+    assert g["source"] == "model" and g["model"] == "fake-model" and not g["cached"]
+    texts = [s["text"] for s in out["segments"]]
+    # the guide lines stay; the model's checked sentences in between; the unsupported one never reaches the script
+    assert out["segments"][0]["kind"] == "guide" and out["segments"][-1]["kind"] == "guide"
+    assert texts[1:-1] == [s for s, _ in good] and "全城最高" not in "".join(texts)
+    assert all(s["citationIds"] for s in out["segments"][1:-1])
+    assert again["generation"]["cached"] and [s["text"] for s in again["segments"]] == texts
+    assert len([c for c in calls if c["payload"]["messages"]]) == len(calls) and len(calls) <= 2   # one write (+ one recheck), then cache
+
+
+def test_L22_narration_falls_back_to_the_prewritten_script_and_says_so(gw):
+    install, _ = gw
+    from app.main_services import narration
+    install(lambda n, p: (503, {"error": {"message": "busy"}}, {}))
+    with db.db() as conn:
+        out = narration(conn, "deming", "en")
+        pre = conn.execute("SELECT text FROM narration_segment WHERE building_id='deming' AND lang='en' ORDER BY seq").fetchall()
+    assert out["generation"]["source"] == "prewritten" and "failed" in out["generation"]["reason"]
+    assert [s["text"] for s in out["segments"]] == [r[0] for r in pre]
+
+
+def test_L23_a_note_may_not_claim_that_no_public_source_records_it(gw):
+    install, _ = gw
+    # out of scope (a city-wide question): the reader names it; "public sources do not record" overclaims (sources may
+    # exist, the guide just did not collect them), so that note is dropped; the scoped wording stands
+    install(_router({**NLU0, "other_site": "武汉的文物保护单位"}, lambda ids, p: {"status": "unknown", "sentences": [
+        {"text": "暂无确切资料。", "fact_ids": []}, {"text": "现有公开资料没有记载武汉有几个文物保护单位，本导览不作推测。", "fact_ids": []}]}))
+    with db.db() as conn:
+        out = _qa(conn, "武汉有几个文物保护单位")
+    assert out["status"] == "unknown" and out["answer"] == "暂无确切资料。" and out["retrieval"]["out_of_scope"] == "武汉的文物保护单位"
+    assert "no public source" in out["generation"]["compose"]["dropped"][0]["reason"]
+    install(_router({**NLU0, "other_site": "武汉的文物保护单位"}, lambda ids, p: {"status": "unknown", "sentences": [
+        {"text": "暂无确切资料。", "fact_ids": []}, {"text": "本导览只收录江岸区 10 栋老建筑，不包括武汉全市的文物保护单位。", "fact_ids": []}]}))
+    with db.db() as conn:
+        out = _qa(conn, "武汉有几个文物保护单位")
+    assert out["answer"] == "暂无确切资料。本导览只收录江岸区 10 栋老建筑，不包括武汉全市的文物保护单位。"
+    install(_router({**NLU0, "building_ids": ["zanyu"]}, lambda ids, p: {"status": "unknown", "sentences": [
+        {"text": "No reliable information is currently available.", "fact_ids": []},
+        {"text": "Existing public records do not document what Zanyu Pharmacy sold.", "fact_ids": []}]}))
+    with db.db() as conn:
+        out = _qa(conn, "What did the Zanyu Pharmacy sell?")
+    assert out["answer"] == "No reliable information is currently available."
+
+
+def test_L24_an_english_refusal_is_guided_and_written_in_english(gw):
+    install, calls = gw
+    # the prompt's example wording is in the answer's language, so the model has no Chinese sentence to copy
+    install(_router({**NLU0, "building_ids": ["jingming"]}, lambda ids, p: {"status": "unknown", "sentences": [
+        {"text": "No reliable information is currently available.", "fact_ids": []},
+        {"text": "本导览收录的资料里没有 an elevator 的记载，不作推测。", "fact_ids": []}]}))
+    with db.db() as conn:
+        out = _qa(conn, "Did the Jingming Building have an elevator?")
+    assert out["answer"] == "No reliable information is currently available."
+    assert "not in English" in out["generation"]["compose"]["dropped"][0]["reason"]
+    systems = [m["content"] for c in calls for m in c["payload"]["messages"] if m["role"] == "system"]
+    assert any("The sources collected in this guide do not record" in m for m in systems)
+    assert not any("例如“本导览收录的资料里没有" in m for m in systems)
+    install(_router({**NLU0, "building_ids": ["jingming"]}, lambda ids, p: {"status": "unknown", "sentences": [
+        {"text": "No reliable information is currently available.", "fact_ids": []},
+        {"text": "The sources collected in this guide do not record whether the Jingming Building had an elevator, and it does not speculate.", "fact_ids": []}]}))
+    with db.db() as conn:
+        out = _qa(conn, "Did the Jingming Building have an elevator?")
+    assert out["answer"].endswith("had an elevator, and it does not speculate.") and not out["generation"]["compose"]["dropped"]
+
+
+def test_L25_sources_that_disagree_are_not_called_no_record(gw):
+    install, _ = gw
+    from app import kb as kbmod
+    with db.db() as conn:
+        facts = kbmod.load(conn, force=True).facts
+    versions = [{"text": facts[i].statement_zh, "fact_ids": [i]} for i in ("deming.floors.media", "deming.floors3.jcw13")]
+
+    def answer(note):
+        install(_router({**NLU0, "building_ids": ["deming"]}, lambda ids, p: {"status": "unknown", "sentences": [
+            {"text": "暂无确切资料。", "fact_ids": []}, {"text": note, "fact_ids": []}, *versions]}))
+        with db.db() as conn:
+            return _qa(conn, "德明饭店一共几层？")
+
+    out = answer("本导览收录的资料里没有德明饭店一共几层的记载，不作推测。")
+    assert out["status"] == "unknown" and "没有德明饭店" not in out["answer"]
+    assert "do record it and disagree" in out["generation"]["compose"]["dropped"][0]["reason"]
+    assert [c["kind"] for c in out["claims"]] == ["note", "generated", "generated"]      # both versions stay, with sources
+    out = answer("本导览收录的资料对德明饭店一共几层说法不一，无法确定。")
+    assert "说法不一，无法确定。" in out["answer"] and not out["generation"]["compose"]["dropped"]
+
+
+def test_L26_a_reviewed_statement_and_its_source_name_pass_the_checks(gw):
+    from app import kb as kbmod, saig_qa
+    with db.db() as conn:
+        kb = kbmod.load(conn, force=True)
+    level, prov = kb.facts["xintai.level.list"], next(f for f in kb.facts.values() if f.building_id == "xintai" and "〔2008〕16号" in f.value)
+    good = "The Jiang'an District heritage list classifies Xintai Building as a national-level protected heritage site."
+    assert saig_qa.check_sentence(kb, good, [level], "en") is None and saig_qa._keeps_content(kb, level, [good], "en")
+    # the year must be there; the document number, which the reviewed English statement leaves out too, need not be
+    said = "The Hubei provincial heritage list places Xintai Building in the fifth batch of Hubei provincial protected sites (27 March 2008)."
+    assert saig_qa._keeps_content(kb, prov, [said], "en")
+    assert not saig_qa._keeps_content(kb, prov, [said.replace(" (27 March 2008)", "")], "en")
+    # every reviewed statement passes the checks its own rewording has to pass
+    for f in kb.facts.values():
+        for lang, text in (("zh", f.statement_zh), ("en", f.statement_en)):
+            assert saig_qa._keeps_content(kb, f, [text], lang), (f.id, lang)
+    # still refused: a name that is neither in the evidence nor the cited source's, and a number with no evidence
+    assert "Yangtze" in saig_qa.check_sentence(kb, good.replace("Jiang'an District", "Yangtze River"), [level], "en")
+    assert "numbers" in saig_qa.check_sentence(kb, "The Hubei list of 4,321 entries places Xintai Building in the fifth batch (27 March 2008).", [prov], "en")

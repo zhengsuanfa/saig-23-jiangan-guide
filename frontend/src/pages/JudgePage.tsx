@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ApiError, errorText, request } from '../api'
+import { ApiError, api, errorText, request } from '../api'
 import { Icon, Logo } from '../components/ui'
 import { useRecorder } from '../components/recorder'
 import { STATIC_DEMO } from '../staticDemo'
@@ -89,10 +89,6 @@ interface Demo {
   materials: number
 }
 
-const BNAMES: Record<string, string> = {
-  bagong: '巴公房子', deming: '德明饭店', jingming: '景明大楼', xintai: '新泰大楼', zanyu: '赞育药房',
-  telephone: '电话局旧址', citibank: '花旗银行大楼', hsbc: '汇丰银行旧址', yokohama: '横滨正金银行旧址', catholic: '上海路天主堂',
-}
 const TYPES: Record<string, string> = { year: '建成年份', address: '地址', level: '保护级别', floors: '层数', refusal: '拒答（证据不足）', other: '其他' }
 const VLABEL: Record<string, string> = { pass: '通过', fail: '失败', needs_review: '待人工', blocked: '阻塞', untested: '未测' }
 
@@ -110,11 +106,11 @@ async function download(url: string, filename: string, token: string | null) {
 }
 
 function StatusPill({ state }: { state: string }) {
-  const cls = ['ok', 'ready', 'real', 'saig', 'template', 'alive'].includes(state) ? 'ok' : ['not_configured', 'disabled', 'configured_unused'].includes(state) ? 'off'
+  const cls = ['ok', 'ready', 'real', 'saig', 'model', 'template', 'alive'].includes(state) ? 'ok' : ['not_configured', 'disabled', 'configured_unused'].includes(state) ? 'off'
     : ['degraded', 'stale', 'configured_unchecked'].includes(state) ? 'warn' : 'bad'
   const label: Record<string, string> = {
     ok: '正常', ready: '就绪', not_configured: '未配置', degraded: '降级', stale: '心跳超时', down: '不可用', missing: '缺失', error: '错误',
-    alive: '运行中', not_running: '未运行', real: '真实可用', upstream_error: '上游故障', configured_unchecked: '已配置·未调用', disabled: '已配置·本环境停用', configured_unused: '已配置·未接入', saig: 'SAIG', template: '规则模板',
+    alive: '运行中', not_running: '未运行', real: '真实可用', upstream_error: '上游故障', configured_unchecked: '已配置·未调用', disabled: '已配置·本环境停用', configured_unused: '已配置·未接入', saig: 'SAIG', model: '大模型', template: '规则模板',
   }
   return <span className={`pill ${cls}`}>{label[state] || state}</span>
 }
@@ -130,7 +126,7 @@ function ttsText(t: Record<string, unknown> | undefined): string {
   return `本机 say · ${String(t.mode || '')}` + (why ? ` · 豆包${why.label || ''}${why.detail ? `（${why.detail}）` : ''}` : '')
 }
 
-type ExtState = { state: string; label?: string; detail?: string; model?: string; last_error?: string | null; calls_since_start?: number }
+type ExtState = { state: string; label?: string; detail?: string; model?: string; providerName?: string; last_error?: string | null; calls_since_start?: number }
 type ProbeOut = { ok: boolean; reply?: string; model?: string; latencyMs?: number; requestId?: string; upstreamId?: string | null; error?: string }
 
 export default function JudgePage() {
@@ -138,6 +134,11 @@ export default function JudgePage() {
   const [ov, setOv] = useState<Overview | null>(null)
   const [ovErr, setOvErr] = useState<string | null>(null)
   const [cases, setCases] = useState<CaseRow[]>([])
+  // building names come from the API (the knowledge base), never from a list in this page
+  const [bnames, setBnames] = useState<Record<string, string>>({})
+  useEffect(() => {
+    api.buildings().then((r) => setBnames(Object.fromEntries(r.items.map((b) => [b.id, b.name_zh])))).catch(() => setBnames({}))
+  }, [])
   const [demoId, setDemoId] = useState<string | null>(() => sp.get('demo') || sessionStorage.getItem('jg.demo'))
   const token = demoId ? localStorage.getItem(`jg.demo.${demoId}`) : null
   const [demo, setDemo] = useState<Demo | null>(null)
@@ -502,7 +503,7 @@ export default function JudgePage() {
                 <tr><td>后台任务</td><td><StatusPill state={String(checks.worker?.state || 'down')} /> {String(checks.worker?.detail || checks.worker?.last_heartbeat || '')}</td></tr>
                 {Object.entries((checks.external as Record<string, ExtState> | undefined) || {}).map(([k, v]) => (
                   <tr key={k} data-testid={`ext-${k}`}>
-                    <td>{EXT_NAME[k] || k}</td>
+                    <td>{k === 'saig_llm_gateway' ? `大模型 · ${v.providerName || 'SAIG 网关'}` : EXT_NAME[k] || k}</td>
                     <td>
                       <StatusPill state={v.state} /> {[v.model, v.detail, EXT_NOTE[k]].filter(Boolean).join(' · ')}
                       {v.last_error ? ` · 最近错误：${v.last_error}` : ''}
@@ -514,7 +515,7 @@ export default function JudgePage() {
             </table>
             <div className="probe" data-testid="saig-probe">
               <button className="btn ghost" onClick={probeSaig} disabled={!token || busy === 'probe'} data-testid="saig-probe-run">
-                {busy === 'probe' ? '调用中…' : '实测 SAIG 连通（1 次付费调用）'}
+                {busy === 'probe' ? '调用中…' : '实测大模型连通（1 次付费调用）'}
               </button>
               <span className="muted">{token ? '经本后端发送固定语句“只回复 SAIG OK”，返回真实回复、模型、请求 ID 与耗时。' : '需先创建演示会话；限每分钟 3 次。'}</span>
               {probe && (
@@ -582,7 +583,7 @@ export default function JudgePage() {
           <div className="row gap wrap">
             <select value={fb.building} onChange={(e) => setFb({ ...fb, building: e.target.value })} aria-label="按楼筛选" data-testid="filter-building">
               <option value="">全部建筑</option>
-              {Object.entries(BNAMES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              {Object.entries(bnames).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
             <select value={fb.language} onChange={(e) => setFb({ ...fb, language: e.target.value })} aria-label="按语言筛选" data-testid="filter-language">
               <option value="">全部语言</option>
@@ -633,7 +634,7 @@ export default function JudgePage() {
                   <tr key={c.id} data-testid={`case-${c.id}`}>
                     <td className="nowrap">
                       <b>{c.id}</b>
-                      <div className="muted small">{c.language === 'zh' ? '中文' : '英文'} · {c.building_id ? BNAMES[c.building_id] : '—'} · {TYPES[c.type]}</div>
+                      <div className="muted small">{c.language === 'zh' ? '中文' : '英文'} · {c.building_id ? bnames[c.building_id] || c.building_id : '—'} · {TYPES[c.type]}</div>
                       <div className="muted small">{c.tag}</div>
                     </td>
                     <td className="q">

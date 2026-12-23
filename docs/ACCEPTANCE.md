@@ -18,6 +18,7 @@
 | 01 目录 · 播放 / 行内播放 | POST `/api/v1/speech/synthesize` {kind:narration} → GET `/api/v1/audio/:id` | → audioId、sha256、分段时间、engine（doubao / macos_say）、mode → WAV 字节（支持 Range） | audio；`var/<env>/files/audio/`；豆包逐句缓存 `files/tts-cache/`；`tts_calls` | 豆包失败 → 本机语音并返回 fallbackFrom/fallbackReason；两者都不可用 → 502/504/429；24 h 到期清理 | A13, S03, F04, E02, V02, V03, V05, V10 |
 | 01 目录 · 出处清单 | 前端路由 `/sources`、`/sources/S-JA-LIST` | GET `/api/v1/sources` | source, evidence | — | A12, R* |
 | 02 讲解 · 文本同步 | GET `/api/v1/narrations?building_id=&lang=` | → segments[{text, fact_id, citations}] | narration_segment, fact_evidence | 未知楼 → 404 | A05, E02 |
+| 02 讲解 · 讲稿由模型生成 | 同上 | 首次请求时大模型依据该楼全部已核验事实写讲稿，每句列事实 id，服务器按问答同一套核对规则逐句检查（`narration_gen.py`）；修正一轮后仍不合格的句子删掉；合格句不足 3 句、模型未配置或调用失败时用预写讲稿。返回 generation{source: model/prewritten, model, reason}，页面 `script-source` 行写明 | narration_cache（按楼、语言、知识库版本、模型缓存），narration_segment | 模型失败 → 预写讲稿并标明 | L21, L22 |
 | 02 讲解 · 播放/暂停、±15 s、语速、进度条 | 本地单一播放器（`audio.ts`） | — | — | 切楼/离开页面释放，不叠音 | E02 |
 | 02 讲解 · 引用 [n] | 路由 `/sources/:id?evidence=&fact=&from=` | GET `/api/v1/sources/:id` | evidence | 返回仅接受站内路径 | E02, E03 |
 | 03 问答 · 键盘提问 | POST `/api/v1/questions`（Idempotency-Key） | {question, building_id, lang, conversation_id?} → {answer, language, status, claims, citationIds, sources, …} | conversation, turn, citation | 422 校验；重复提交同 key 只生成一个回答；网络失败 ≠ 暂无确切资料 | A07, A08, A10, A11, E03, E08 |
@@ -31,7 +32,8 @@
 | 05 暂无确切资料 · 你可以问 | POST `/api/v1/questions` | → unknown，无引用；建议问题可直接再问 | turn | 诱导编造、精确到时分、鬼故事、原因臆测 | U11, U27, E04 |
 | 05 暂无确切资料 · 拒答说明点名的槽位 | POST `/api/v1/questions` | 说明里点名的槽位必须与所问一致（现状用途/原始用途、高度/层数、入住人物…），识别不出或多个槽位时用通用拒答 | — | 楼名中的词（Hotel、药房）不作为槽位线索 | U30–U33 |
 | 03 问答 · 游客常问项 | POST `/api/v1/questions` | 建成年份、设计者、原/现用途、风格、层数/高度、曾用名、后来用途按资料直答；报道年份与名录“时代”栏不同时并列给出 | knowledge.json（supplement-visitor.json） | 英文别名（Panoff Mansion、Jianghan Hotel、St. Joseph's）、“X 是什么？”概览、询问人物私生活一律拒答 | U35–U42 |
-| 03 问答 · 回答路径标注 | POST `/api/v1/questions` {engine: auto/rule/saig} | → generation{path, nlu, compose, model, llmCalls, llmLatencyMs, llmRequestIds}，requestId；path=saig 为模型判断楼栋并写出回答，rule_fallback 为改用规则路径 | turn（generation 随轮次保存）；llm_calls | SAIG 不可用/超时，或没有能通过核对的句子 → rule_fallback 并标明 | L09–L19, R02–R05 |
+| 03 问答 · 回答路径标注 | POST `/api/v1/questions` {engine: auto/rule/saig} | → generation{path, nlu, compose, model, llmCalls, llmLatencyMs, llmRequestIds}，requestId；path=saig 为模型判断楼栋并写出回答，rule_fallback 为改用规则路径 | turn（generation 随轮次保存）；llm_calls | SAIG 不可用/超时，或没有能通过核对的句子 → rule_fallback 并标明 | L09–L20, R02–R05 |
+| 05 暂无确切资料 · 拒答只说本导览的资料 | 同上 | 说明句只能说“本导览收录的资料里没有……”或“本导览只收录江岸区 10 栋老建筑……”；资料说法不一时说“说法不一”并列出各条 | turn（generation.compose.dropped 记录被删的句子和原因） | 说成“没有公开记载”、把说法不一说成没有记载、英文回答混入中文句子 → 先让模型重写，仍不合格即删除 | L23–L26 |
 | 03 问答 · 模型主导回答 | 同上 | 模型先判断问哪栋楼（可澄清、可识别未收录地点），再拿到该楼全部已核验事实，自己判断能否回答并写出每一句，包括拒答、前提更正和反问；当前所在楼的回答与判断楼栋同时写，楼栋不同则作废重写 | turn.retrieval（candidate_fact_ids、fact_ids、rewritten） | 不带引用的句子只能拒答/更正/确认/反问：不得含数字、引号、人名、“据说”类说法或问题与楼名以外的内容；确认/更正问题里的数字必须与所引证据一致；几份资料说法不一时不得只引其一；不合格句先让模型重写一次，仍不合格即删除 | L10, L11, L15–L19 |
 | 03 问答 · 最高级问法（最早/第一/最大） | 同上 | 资料有明确年份/事实时直答，并说明资料没有作出该排名判断 | — | 资料本身有“最早…”时照资料说 | U43 |
 | 03 问答 · 句句可独立阅读 | 同上 | 不出现“该文同时称/此楼/The same report…” | knowledge.json 构建检查 | SAIG 写出回指句：先让模型重写，仍不合格即删除 | U44, L13 |
